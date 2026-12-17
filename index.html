@@ -8,137 +8,53 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- ========================================================= -->
-  <!-- ONESIGNAL SDK INTEGRATION (USERS KO SUBSCRIBE KARNE KE LIYE) -->
+  <!-- ONESIGNAL SDK INTEGRATION (AUTO SUBSCRIBE BANNER ON LOAD) -->
   <!-- ========================================================= -->
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
     window.OneSignalDeferred = window.OneSignalDeferred || [];
-    let onesignalReady = false;
-    let onesignalInitError = "";
-
-    function withTimeout(promise, ms, label) {
-      return Promise.race([
-        promise,
-        new Promise((_, reject) =>
-          setTimeout(() => reject(new Error((label || "Operation") + " timed out")), ms)
-        )
-      ]);
-    }
-
-    async function refreshPushStatus() {
-      const badge = document.getElementById("pushStatusText");
-      const subIdBox = document.getElementById("pushSubId");
-      if (!badge || !subIdBox) return;
-
-      if (onesignalInitError) {
-        badge.innerText = "Init Failed";
-        badge.style.color = "#991b1b";
-        subIdBox.innerText = onesignalInitError;
-        return;
-      }
-
-      if (!onesignalReady) {
-        badge.innerText = "SDK Initializing...";
-        badge.style.color = "#92400e";
-        subIdBox.innerText = "OneSignal SDK load ho raha hai...";
-        return;
-      }
-
-      try {
-        await withTimeout(new Promise((resolve) => {
-          window.OneSignalDeferred.push(function(OneSignal) {
-            const subObj = OneSignal.User && OneSignal.User.PushSubscription;
-            const isOptedIn = !!(subObj && subObj.optedIn);
-            const subId = (subObj && subObj.id) || "";
-            const perm = (OneSignal.Notifications && OneSignal.Notifications.permission) || "default";
-
-            if (isOptedIn && subId) {
-              badge.innerText = "Subscribed (Active)";
-              badge.style.color = "#166534";
-              subIdBox.innerText = "Subscription ID: " + subId;
-            } else {
-              badge.innerText = "Not Subscribed (Permission: " + perm + ")";
-              badge.style.color = "#991b1b";
-              subIdBox.innerText = subId ? ("Subscription ID: " + subId) : "Subscription ID abhi nahi bana hai";
-            }
-            resolve();
-          });
-        }), 5000, "Status check");
-      } catch (e) {
-        badge.innerText = "Check Timeout";
-        badge.style.color = "#991b1b";
-        subIdBox.innerText = e && e.message ? e.message : "Status check mein der ho rahi hai";
-      }
-    }
-
-    async function enablePushNotifications() {
-      const btn = document.getElementById("enablePushBtn");
-      const subIdBox = document.getElementById("pushSubId");
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
-      }
-
-      try {
-        await withTimeout(new Promise((resolve, reject) => {
-          window.OneSignalDeferred.push(async function(OneSignal) {
-            try {
-              if (!OneSignal.Notifications.permission) {
-                await OneSignal.Notifications.requestPermission();
-              }
-              if (OneSignal.User && OneSignal.User.PushSubscription) {
-                await OneSignal.User.PushSubscription.optIn();
-              }
-              await new Promise(r => setTimeout(r, 1200));
-              resolve();
-            } catch (err) {
-              reject(err);
-            }
-          });
-        }), 12000, "Subscribe");
-
-        await refreshPushStatus();
-      } catch (err) {
-        if (subIdBox) {
-          subIdBox.innerText = "Subscribe Error: " + (err && err.message ? err.message : err);
-        }
-        await refreshPushStatus();
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = '<i class="fas fa-bell"></i> Enable Notifications';
-        }
-      }
-    }
-
     OneSignalDeferred.push(async function(OneSignal) {
-      try {
-        await withTimeout(OneSignal.init({
-          appId: "d17a0b69-d2c9-4575-aff8-db59cf9a8110",
-          serviceWorkerParam: { scope: "/SmartGrow/" },
-          serviceWorkerPath: "/SmartGrow/OneSignalSDKWorker.js",
-          allowLocalhostAsSecureOrigin: true
-        }), 10000, "OneSignal.init");
-
-        onesignalReady = true;
-        await refreshPushStatus();
-
-        if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.addEventListener) {
-          OneSignal.User.PushSubscription.addEventListener("change", function() {
-            refreshPushStatus();
-          });
+      await OneSignal.init({
+        appId: "d17a0b69-d2c9-4575-aff8-db59cf9a8110",
+        serviceWorkerParam: { scope: "/SmartGrow/" },
+        serviceWorkerPath: "/SmartGrow/OneSignalSDKWorker.js",
+        allowLocalhostAsSecureOrigin: true,
+        promptOptions: {
+          slidedown: {
+            prompts: [
+              {
+                type: "push",
+                autoPrompt: true,
+                text: {
+                  actionMessage: "SmartGrow ke naye updates aur alerts paane ke liye Subscribe karein!",
+                  acceptButton: "Allow",
+                  cancelButton: "Cancel"
+                },
+                delay: {
+                  pageViews: 1,
+                  timeDelay: 0
+                }
+              }
+            ]
+          }
         }
-      } catch (err) {
-        onesignalInitError = "Init Error: " + (err && err.message ? err.message : err);
-        await refreshPushStatus();
+      });
+
+      // Page open hote hi agar user subscribed nahi hai toh turant Subscribe Banner trigger hoga
+      const isOptedIn = !!(
+        OneSignal.User &&
+        OneSignal.User.PushSubscription &&
+        OneSignal.User.PushSubscription.optedIn
+      );
+
+      if (!isOptedIn) {
+        try {
+          await OneSignal.Slidedown.promptPush({ force: true });
+        } catch (err) {
+          console.warn("OneSignal Slidedown prompt error:", err);
+        }
       }
     });
-
-    setTimeout(() => {
-      if (!onesignalReady && !onesignalInitError) {
-        refreshPushStatus();
-      }
-    }, 5000);
   </script>
   <!-- ========================================================= -->
 
@@ -260,49 +176,21 @@
     /* User Dashboard Welcome Card */
     .welcome-card {
       background: #fff;
-      padding: 22px;
+      padding: 24px;
       border-radius: 10px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       border-left: 4px solid #3b82f6;
       margin-top: 15px;
     }
     .welcome-card h3 {
-      font-size: 20px;
+      font-size: 22px;
       color: #0f172a;
       font-weight: 700;
-    }
-    .push-box {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid #e2e8f0;
-    }
-    .push-status-row {
-      font-size: 14px;
-      font-weight: 600;
       margin-bottom: 6px;
     }
-    .push-sub-id {
-      font-size: 12px;
-      color: #64748b;
-      word-break: break-all;
-      margin-bottom: 12px;
-    }
-    .btn-push {
-      background-color: #10b981;
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
+    .welcome-card p {
       font-size: 14px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .btn-push:hover {
-      background-color: #059669;
-    }
-    .btn-push:disabled {
-      background-color: #94a3b8;
-      cursor: not-allowed;
+      color: #64748b;
     }
 
     /* Admin Overview Cards */
@@ -429,20 +317,12 @@
 
   <!-- Main Content -->
   <div class="main-content">
-    
+
     <!-- User Dashboard Section -->
     <div id="dashboard" class="section active">
       <div class="welcome-card">
         <h3>Welcome to SmartGrow</h3>
-        <div class="push-box">
-          <div class="push-status-row">
-            Notification Status: <span id="pushStatusText">Checking...</span>
-          </div>
-          <div class="push-sub-id" id="pushSubId">Subscription ID check ho raha hai...</div>
-          <button type="button" class="btn-push" id="enablePushBtn" onclick="enablePushNotifications()">
-            <i class="fas fa-bell"></i> Enable Notifications
-          </button>
-        </div>
+        <p>Smart Earning ke saath apni journey shuru karein.</p>
       </div>
     </div>
 
