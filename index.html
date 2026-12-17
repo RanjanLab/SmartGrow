@@ -4,8 +4,104 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SmartGrow - Smart Earning</title>
+
+  <!-- PWA Theme & Mobile App Meta Tags -->
+  <meta name="theme-color" content="#1e293b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SmartGrow">
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="">
+  <link id="appTouchIcon" rel="apple-touch-icon" href="">
+  <link id="appManifest" rel="manifest" href="">
+
   <!-- Font Awesome Icons ke liye -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- ========================================================= -->
+  <!-- SINGLE-FILE LOGO & DYNAMIC PWA MANIFEST GENERATOR         -->
+  <!-- ========================================================= -->
+  <script>
+    const SMARTGROW_LOGO_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+          <linearGradient id="greenGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#059669"/>
+            <stop offset="100%" stop-color="#34d399"/>
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#fde047"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+        <circle cx="256" cy="256" r="185" fill="#10b981" opacity="0.08"/>
+        <rect x="116" y="292" width="56" height="104" rx="16" fill="url(#greenGrad)" opacity="0.85"/>
+        <rect x="200" y="232" width="56" height="164" rx="16" fill="url(#greenGrad)" opacity="0.95"/>
+        <rect x="284" y="168" width="56" height="228" rx="16" fill="url(#greenGrad)"/>
+        <path d="M112 246 L214 176 L278 212 L386 112" fill="none" stroke="url(#goldGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M328 106 L396 104 L390 172" fill="none" stroke="url(#goldGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="386" cy="240" r="12" fill="#34d399"/>
+      </svg>
+    `.trim();
+
+    const SMARTGROW_LOGO_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(SMARTGROW_LOGO_SVG);
+
+    function createPngIcon(size) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, size, size);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.onerror = function() {
+          resolve(SMARTGROW_LOGO_URI);
+        };
+        img.src = SMARTGROW_LOGO_URI;
+      });
+    }
+
+    async function setupSingleFilePWA() {
+      const fav = document.getElementById("appFavicon");
+      const touch = document.getElementById("appTouchIcon");
+      if (fav) fav.href = SMARTGROW_LOGO_URI;
+
+      const icon192 = await createPngIcon(192);
+      const icon512 = await createPngIcon(512);
+      if (touch) touch.href = icon192;
+
+      const manifestData = {
+        name: "SmartGrow - Smart Earning",
+        short_name: "SmartGrow",
+        description: "SmartGrow - Smart Earning App",
+        start_url: "https://ranjanlab.github.io/SmartGrow/",
+        scope: "/SmartGrow/",
+        display: "standalone",
+        background_color: "#f4f7f6",
+        theme_color: "#1e293b",
+        orientation: "portrait",
+        icons: [
+          { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+          { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+      const manifestUrl = URL.createObjectURL(manifestBlob);
+      const manifestLink = document.getElementById("appManifest");
+      if (manifestLink) manifestLink.href = manifestUrl;
+    }
+
+    setupSingleFilePWA();
+  </script>
 
   <!-- ========================================================= -->
   <!-- ONESIGNAL SDK INTEGRATION (USERS KO SUBSCRIBE KARNE KE LIYE) -->
@@ -162,7 +258,8 @@
       height: 60px;
       display: flex;
       align-items: center;
-      padding: 0 20px;
+      justify-content: space-between;
+      padding: 0 16px;
       position: fixed;
       top: 0;
       left: 0;
@@ -170,11 +267,22 @@
       z-index: 1000;
       box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     }
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
     .hamburger {
-      font-size: 24px;
+      font-size: 22px;
       cursor: pointer;
-      margin-right: 20px;
+      margin-right: 14px;
       user-select: none;
+    }
+    .header-logo {
+      width: 34px;
+      height: 34px;
+      margin-right: 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
     }
     .brand-box {
       display: flex;
@@ -182,13 +290,29 @@
       line-height: 1.15;
     }
     .header-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
     }
     .header-tagline {
       font-size: 11px;
       color: #94a3b8;
       letter-spacing: 0.4px;
+    }
+    .btn-header-install {
+      display: none;
+      background-color: #10b981;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-header-install:hover {
+      background-color: #059669;
     }
 
     /* Left Sidebar Menu */
@@ -255,6 +379,53 @@
     }
     .section.active {
       display: block;
+    }
+
+    /* PWA Install Banner Card */
+    .install-banner {
+      display: none;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      padding: 16px 18px;
+      border-radius: 10px;
+      margin-top: 15px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .install-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .install-banner-left img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+    }
+    .install-banner-text h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .install-banner-text p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .btn-install-now {
+      background-color: #10b981;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-install-now:hover {
+      background-color: #059669;
     }
 
     /* User Dashboard Welcome Card */
@@ -405,13 +576,19 @@
 
   <!-- Header -->
   <header>
-    <div class="hamburger" onclick="toggleMenu()">
-      <i class="fas fa-bars"></i>
+    <div class="header-left">
+      <div class="hamburger" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </div>
+      <img id="headerLogoImg" src="" alt="SmartGrow Logo" class="header-logo">
+      <div class="brand-box">
+        <div class="header-title">SmartGrow</div>
+        <div class="header-tagline">Smart Earning</div>
+      </div>
     </div>
-    <div class="brand-box">
-      <div class="header-title">SmartGrow</div>
-      <div class="header-tagline">Smart Earning</div>
-    </div>
+    <button type="button" class="btn-header-install" id="headerInstallBtn" onclick="installPWA()">
+      <i class="fas fa-download"></i> Install
+    </button>
   </header>
 
   <!-- Overlay -->
@@ -425,10 +602,27 @@
     <a onclick="showSection('admin', this)">
       <i class="fas fa-bell"></i> Admin Panel
     </a>
+    <a id="sidebarInstallLink" style="display: none;" onclick="installPWA()">
+      <i class="fas fa-mobile-alt"></i> Install App
+    </a>
   </nav>
 
   <!-- Main Content -->
   <div class="main-content">
+
+    <!-- PWA Install Banner -->
+    <div class="install-banner" id="installBanner">
+      <div class="install-banner-left">
+        <img id="bannerLogoImg" src="" alt="SmartGrow">
+        <div class="install-banner-text">
+          <h4>SmartGrow App Install Karein</h4>
+          <p>Fast access aur instant alerts ke liye</p>
+        </div>
+      </div>
+      <button type="button" class="btn-install-now" onclick="installPWA()">
+        <i class="fas fa-download"></i> Install
+      </button>
+    </div>
     
     <!-- User Dashboard Section -->
     <div id="dashboard" class="section active">
@@ -486,7 +680,57 @@
   </div>
 
   <script>
-    // Yahan apna deployed Google Apps Script Web App URL (/exec) paste karein
+    // Header aur Banner mein inline logo set karna
+    document.getElementById("headerLogoImg").src = SMARTGROW_LOGO_URI;
+    document.getElementById("bannerLogoImg").src = SMARTGROW_LOGO_URI;
+
+    // =========================================================
+    // PWA INSTALL LOGIC
+    // =========================================================
+    let deferredPrompt = null;
+
+    function showInstallUI() {
+      const banner = document.getElementById("installBanner");
+      const headerBtn = document.getElementById("headerInstallBtn");
+      const sidebarLink = document.getElementById("sidebarInstallLink");
+      if (banner) banner.style.display = "flex";
+      if (headerBtn) headerBtn.style.display = "inline-flex";
+      if (sidebarLink) sidebarLink.style.display = "flex";
+    }
+
+    function hideInstallUI() {
+      const banner = document.getElementById("installBanner");
+      const headerBtn = document.getElementById("headerInstallBtn");
+      const sidebarLink = document.getElementById("sidebarInstallLink");
+      if (banner) banner.style.display = "none";
+      if (headerBtn) headerBtn.style.display = "none";
+      if (sidebarLink) sidebarLink.style.display = "none";
+    }
+
+    window.addEventListener("beforeinstallprompt", function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      showInstallUI();
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === "accepted") {
+        hideInstallUI();
+      }
+      deferredPrompt = null;
+    }
+
+    window.addEventListener("appinstalled", function() {
+      hideInstallUI();
+      deferredPrompt = null;
+    });
+
+    // =========================================================
+    // SMARTGROW MAIN APP LOGIC
+    // =========================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVhTdlMN3sTBg7MeGsCqoUp6LkOxtm3ThafSMR8C38xsSeMFdp4DS81GYhmtMf5WxszA/exec";
 
     // Browser visitor ID taaki ek hi user ka count baar-baar na badhe
