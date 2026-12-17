@@ -13,17 +13,43 @@
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
     window.OneSignalDeferred = window.OneSignalDeferred || [];
+    let onesignalReady = false;
+    let onesignalInitError = "";
+
+    function withTimeout(promise, ms, label) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error((label || "Operation") + " timed out")), ms)
+        )
+      ]);
+    }
 
     async function refreshPushStatus() {
       const badge = document.getElementById("pushStatusText");
       const subIdBox = document.getElementById("pushSubId");
       if (!badge || !subIdBox) return;
 
+      if (onesignalInitError) {
+        badge.innerText = "Init Failed";
+        badge.style.color = "#991b1b";
+        subIdBox.innerText = onesignalInitError;
+        return;
+      }
+
+      if (!onesignalReady) {
+        badge.innerText = "SDK Initializing...";
+        badge.style.color = "#92400e";
+        subIdBox.innerText = "OneSignal SDK load ho raha hai...";
+        return;
+      }
+
       try {
-        await new Promise((resolve) => {
+        await withTimeout(new Promise((resolve) => {
           window.OneSignalDeferred.push(function(OneSignal) {
-            const isOptedIn = !!(OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn);
-            const subId = (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.id) || "";
+            const subObj = OneSignal.User && OneSignal.User.PushSubscription;
+            const isOptedIn = !!(subObj && subObj.optedIn);
+            const subId = (subObj && subObj.id) || "";
             const perm = (OneSignal.Notifications && OneSignal.Notifications.permission) || "default";
 
             if (isOptedIn && subId) {
@@ -37,9 +63,11 @@
             }
             resolve();
           });
-        });
+        }), 5000, "Status check");
       } catch (e) {
-        badge.innerText = "Status check error";
+        badge.innerText = "Check Timeout";
+        badge.style.color = "#991b1b";
+        subIdBox.innerText = e && e.message ? e.message : "Status check mein der ho rahi hai";
       }
     }
 
@@ -51,38 +79,48 @@
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
       }
 
-      window.OneSignalDeferred.push(async function(OneSignal) {
-        try {
-          if (!OneSignal.Notifications.permission) {
-            await OneSignal.Notifications.requestPermission();
-          }
-          if (OneSignal.User && OneSignal.User.PushSubscription) {
-            await OneSignal.User.PushSubscription.optIn();
-          }
-          await new Promise(r => setTimeout(r, 1200));
-          await refreshPushStatus();
-        } catch (err) {
-          if (subIdBox) {
-            subIdBox.innerText = "Error: " + (err && err.message ? err.message : err);
-          }
-        } finally {
-          if (btn) {
-            btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-bell"></i> Enable Notifications';
-          }
+      try {
+        await withTimeout(new Promise((resolve, reject) => {
+          window.OneSignalDeferred.push(async function(OneSignal) {
+            try {
+              if (!OneSignal.Notifications.permission) {
+                await OneSignal.Notifications.requestPermission();
+              }
+              if (OneSignal.User && OneSignal.User.PushSubscription) {
+                await OneSignal.User.PushSubscription.optIn();
+              }
+              await new Promise(r => setTimeout(r, 1200));
+              resolve();
+            } catch (err) {
+              reject(err);
+            }
+          });
+        }), 12000, "Subscribe");
+
+        await refreshPushStatus();
+      } catch (err) {
+        if (subIdBox) {
+          subIdBox.innerText = "Subscribe Error: " + (err && err.message ? err.message : err);
         }
-      });
+        await refreshPushStatus();
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-bell"></i> Enable Notifications';
+        }
+      }
     }
 
     OneSignalDeferred.push(async function(OneSignal) {
       try {
-        await OneSignal.init({
+        await withTimeout(OneSignal.init({
           appId: "d17a0b69-d2c9-4575-aff8-db59cf9a8110",
           serviceWorkerParam: { scope: "/SmartGrow/" },
           serviceWorkerPath: "/SmartGrow/OneSignalSDKWorker.js",
           allowLocalhostAsSecureOrigin: true
-        });
+        }), 10000, "OneSignal.init");
 
+        onesignalReady = true;
         await refreshPushStatus();
 
         if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.addEventListener) {
@@ -91,12 +129,16 @@
           });
         }
       } catch (err) {
-        const subIdBox = document.getElementById("pushSubId");
-        if (subIdBox) {
-          subIdBox.innerText = "Init Error: " + (err && err.message ? err.message : err);
-        }
+        onesignalInitError = "Init Error: " + (err && err.message ? err.message : err);
+        await refreshPushStatus();
       }
     });
+
+    setTimeout(() => {
+      if (!onesignalReady && !onesignalInitError) {
+        refreshPushStatus();
+      }
+    }, 5000);
   </script>
   <!-- ========================================================= -->
 
