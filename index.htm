@@ -16,6 +16,8 @@
     OneSignalDeferred.push(async function(OneSignal) {
       await OneSignal.init({
         appId: "d17a0b69-d2c9-4575-aff8-db59cf9a8110",
+        serviceWorkerParam: { scope: "/SmartGrow/" },
+        serviceWorkerPath: "SmartGrow/OneSignalSDKWorker.js",
         allowLocalhostAsSecureOrigin: true
       });
     });
