@@ -15,7 +15,7 @@
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     OneSignalDeferred.push(async function(OneSignal) {
       await OneSignal.init({
-        appId: "AAPKA_ONESIGNAL_APP_ID", // <-- Yahan apna OneSignal App ID dalein
+        appId: "d17a0b69-d2c9-4575-aff8-db59cf9a8110",
         allowLocalhostAsSecureOrigin: true
       });
     });
@@ -324,74 +324,107 @@
   </div>
 
   <script>
+    // Yahan apna deployed Google Apps Script Web App URL (/exec) paste karein
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9dq_WsYrMt6J4RrxhQ-RlfjRz8pA600hanFYL3JQbEmW0Wub7MQ7kzvmGiKh5kmh47w/exec";
+
+    // Browser visitor ID taaki ek hi user ka count baar-baar na badhe
+    function getVisitorId() {
+      let id = localStorage.getItem("smartgrow_visitor_id");
+      if (!id) {
+        id = "sg_" + Date.now() + "_" + Math.random().toString(36).substring(2, 10);
+        localStorage.setItem("smartgrow_visitor_id", id);
+      }
+      return id;
+    }
+
+    function updateStatsUI(data) {
+      if (!data) return;
+      if (typeof data.totalUsers !== "undefined") {
+        document.getElementById("totalUsersCount").innerText = data.totalUsers;
+      }
+      if (typeof data.activeSubscribers !== "undefined") {
+        document.getElementById("activeSubscribersCount").innerText = data.activeSubscribers;
+      }
+      if (typeof data.notificationsSent !== "undefined") {
+        document.getElementById("sentCount").innerText = data.notificationsSent;
+      }
+    }
+
     // Page load par user aane ka record aur Admin Overview ke numbers update karna
-    window.addEventListener('DOMContentLoaded', function() {
-      google.script.run
-        .withSuccessHandler(function(data) {
-          document.getElementById('totalUsersCount').innerText = data.totalUsers;
-          document.getElementById('activeSubscribersCount').innerText = data.activeSubscribers;
-          document.getElementById('sentCount').innerText = data.notificationsSent;
-        })
-        .recordUserArrival();
+    window.addEventListener("DOMContentLoaded", function() {
+      const visitorId = getVisitorId();
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "arrival", visitorId: visitorId })
+      })
+      .then(res => res.json())
+      .then(data => updateStatsUI(data))
+      .catch(() => {});
     });
 
     // Hamburger Menu Toggle
     function toggleMenu() {
-      document.getElementById('sidebar').classList.toggle('active');
-      document.getElementById('overlay').classList.toggle('active');
+      document.getElementById("sidebar").classList.toggle("active");
+      document.getElementById("overlay").classList.toggle("active");
     }
 
     // Section Switch (Dashboard <-> Admin Panel)
     function showSection(sectionId, element) {
-      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-      document.getElementById(sectionId).classList.add('active');
+      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(sectionId).classList.add("active");
 
-      document.querySelectorAll('.sidebar a').forEach(link => link.classList.remove('active-link'));
-      element.classList.add('active-link');
+      document.querySelectorAll(".sidebar a").forEach(link => link.classList.remove("active-link"));
+      element.classList.add("active-link");
 
-      // Mobile/Desktop par click karne ke baad menu band kar dein
       toggleMenu();
     }
 
-    // Google Apps Script ko Notification bhejne ke liye call karna
+    // Google Apps Script ke zariye OneSignal Notification bhejna
     function sendMessage(e) {
       e.preventDefault();
-      
-      const title = document.getElementById('title').value.trim();
-      const message = document.getElementById('message').value.trim();
-      const btn = document.getElementById('sendBtn');
-      const statusDiv = document.getElementById('status');
+
+      const title = document.getElementById("title").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const btn = document.getElementById("sendBtn");
+      const statusDiv = document.getElementById("status");
 
       btn.disabled = true;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Bheja ja raha hai...';
-      statusDiv.style.display = 'none';
+      statusDiv.style.display = "none";
 
-      google.script.run
-        .withSuccessHandler(function(response) {
-          btn.disabled = false;
-          btn.innerHTML = '<i class="fas fa-paper-plane"></i> Sabhi Users Ko Bhejein';
-          statusDiv.style.display = 'block';
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "sendNotification",
+          title: title,
+          message: message
+        })
+      })
+      .then(res => res.json())
+      .then(function(response) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Sabhi Users Ko Bhejein';
+        statusDiv.style.display = "block";
 
-          if (response.success) {
-            statusDiv.className = 'success';
-            statusDiv.innerText = response.message;
-            document.getElementById('notifForm').reset();
-            if (typeof response.notificationsSent !== 'undefined') {
-              document.getElementById('sentCount').innerText = response.notificationsSent;
-            }
-          } else {
-            statusDiv.className = 'error';
-            statusDiv.innerText = response.message;
-          }
-        })
-        .withFailureHandler(function(error) {
-          btn.disabled = false;
-          btn.innerHTML = '<i class="fas fa-paper-plane"></i> Sabhi Users Ko Bhejein';
-          statusDiv.style.display = 'block';
-          statusDiv.className = 'error';
-          statusDiv.innerText = "Error: " + error.message;
-        })
-        .sendPushNotification(title, message);
+        if (response.success) {
+          statusDiv.className = "success";
+          statusDiv.innerText = response.message;
+          document.getElementById("notifForm").reset();
+          updateStatsUI(response);
+        } else {
+          statusDiv.className = "error";
+          statusDiv.innerText = response.message;
+        }
+      })
+      .catch(function(error) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Sabhi Users Ko Bhejein';
+        statusDiv.style.display = "block";
+        statusDiv.className = "error";
+        statusDiv.innerText = "Error: " + error.message;
+      });
     }
   </script>
 
