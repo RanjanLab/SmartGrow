@@ -121,6 +121,25 @@
       ]);
     }
 
+    // Bottom Sheet Notification Banner Show/Hide Functions
+    function showPushSheet() {
+      if (sessionStorage.getItem("sg_push_later") === "1") return;
+      const backdrop = document.getElementById("pushSheetBackdrop");
+      const sheet = document.getElementById("pushSheet");
+      if (backdrop) backdrop.classList.add("active");
+      if (sheet) sheet.classList.add("active");
+    }
+
+    function hidePushSheet(markLater) {
+      if (markLater) {
+        sessionStorage.setItem("sg_push_later", "1");
+      }
+      const backdrop = document.getElementById("pushSheetBackdrop");
+      const sheet = document.getElementById("pushSheet");
+      if (backdrop) backdrop.classList.remove("active");
+      if (sheet) sheet.classList.remove("active");
+    }
+
     async function refreshPushStatus() {
       const badge = document.getElementById("pushStatusText");
       const subIdBox = document.getElementById("pushSubId");
@@ -152,10 +171,13 @@
               badge.innerText = "Subscribed (Active)";
               badge.style.color = "#166534";
               subIdBox.innerText = "Subscription ID: " + subId;
+              hidePushSheet(false);
             } else {
               badge.innerText = "Not Subscribed (Permission: " + perm + ")";
               badge.style.color = "#991b1b";
               subIdBox.innerText = subId ? ("Subscription ID: " + subId) : "Subscription ID abhi nahi bana hai";
+              // Agar user subscribed nahi hai toh niche se banner slide-up karein
+              setTimeout(() => showPushSheet(), 700);
             }
             resolve();
           });
@@ -169,10 +191,16 @@
 
     async function enablePushNotifications() {
       const btn = document.getElementById("enablePushBtn");
+      const sheetAllowBtn = document.getElementById("sheetAllowBtn");
       const subIdBox = document.getElementById("pushSubId");
+
       if (btn) {
         btn.disabled = true;
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
+      }
+      if (sheetAllowBtn) {
+        sheetAllowBtn.disabled = true;
+        sheetAllowBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Allowing...';
       }
 
       try {
@@ -193,6 +221,7 @@
           });
         }), 12000, "Subscribe");
 
+        hidePushSheet(false);
         await refreshPushStatus();
       } catch (err) {
         if (subIdBox) {
@@ -203,6 +232,10 @@
         if (btn) {
           btn.disabled = false;
           btn.innerHTML = '<i class="fas fa-bell"></i> Enable Notifications';
+        }
+        if (sheetAllowBtn) {
+          sheetAllowBtn.disabled = false;
+          sheetAllowBtn.innerHTML = '<i class="fas fa-bell"></i> Allow';
         }
       }
     }
@@ -570,6 +603,130 @@
       color: #991b1b;
       border: 1px solid #fca5a5;
     }
+
+    /* ========================================================= */
+    /* MOBILE APP STYLE BOTTOM SHEET NOTIFICATION BANNER         */
+    /* ========================================================= */
+    .push-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .push-sheet-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .push-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 100%);
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 22px 22px 0 0;
+      padding: 14px 20px 24px;
+      z-index: 2001;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .push-sheet.active {
+      transform: translate(-50%, 0);
+    }
+    .push-sheet-handle {
+      width: 42px;
+      height: 5px;
+      background: #cbd5e1;
+      border-radius: 99px;
+      margin: 0 auto 16px;
+    }
+    .push-sheet-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .push-sheet-icon-wrap {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+    }
+    .push-sheet-icon-wrap img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+    }
+    .push-sheet-bell-badge {
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      width: 22px;
+      height: 22px;
+      background: #10b981;
+      color: #fff;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+    .push-sheet-text h4 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .push-sheet-text p {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+    .push-sheet-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .btn-sheet-later {
+      flex: 1;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sheet-later:hover {
+      background: #e2e8f0;
+    }
+    .btn-sheet-allow {
+      flex: 1.3;
+      background: #10b981;
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-sheet-allow:hover {
+      background: #059669;
+    }
+    .btn-sheet-allow:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
@@ -679,10 +836,35 @@
 
   </div>
 
+  <!-- Mobile App Style Bottom-Sheet Notification Prompt -->
+  <div class="push-sheet-backdrop" id="pushSheetBackdrop" onclick="hidePushSheet(true)"></div>
+  <div class="push-sheet" id="pushSheet">
+    <div class="push-sheet-handle"></div>
+    <div class="push-sheet-header">
+      <div class="push-sheet-icon-wrap">
+        <img id="sheetLogoImg" src="" alt="SmartGrow">
+        <div class="push-sheet-bell-badge">
+          <i class="fas fa-bell"></i>
+        </div>
+      </div>
+      <div class="push-sheet-text">
+        <h4>Notifications Allow Karein</h4>
+        <p>SmartGrow ke naye updates aur important alerts seedhe apne phone par paayein.</p>
+      </div>
+    </div>
+    <div class="push-sheet-actions">
+      <button type="button" class="btn-sheet-later" onclick="hidePushSheet(true)">Later</button>
+      <button type="button" class="btn-sheet-allow" id="sheetAllowBtn" onclick="enablePushNotifications()">
+        <i class="fas fa-bell"></i> Allow
+      </button>
+    </div>
+  </div>
+
   <script>
-    // Header aur Banner mein inline logo set karna
+    // Header, Banner aur Bottom Sheet mein inline logo set karna
     document.getElementById("headerLogoImg").src = SMARTGROW_LOGO_URI;
     document.getElementById("bannerLogoImg").src = SMARTGROW_LOGO_URI;
+    document.getElementById("sheetLogoImg").src = SMARTGROW_LOGO_URI;
 
     // =========================================================
     // PWA INSTALL LOGIC
