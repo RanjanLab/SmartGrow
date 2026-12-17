@@ -4,104 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SmartGrow - Smart Earning</title>
-
-  <!-- PWA Theme & Mobile App Meta Tags -->
-  <meta name="theme-color" content="#1e293b">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="SmartGrow">
-  <link id="appFavicon" rel="icon" type="image/svg+xml" href="">
-  <link id="appTouchIcon" rel="apple-touch-icon" href="">
-  <link id="appManifest" rel="manifest" href="">
-
   <!-- Font Awesome Icons ke liye -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- ========================================================= -->
-  <!-- SINGLE-FILE LOGO & DYNAMIC PWA MANIFEST GENERATOR         -->
-  <!-- ========================================================= -->
-  <script>
-    const SMARTGROW_LOGO_SVG = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <defs>
-          <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#0f172a"/>
-            <stop offset="100%" stop-color="#1e293b"/>
-          </linearGradient>
-          <linearGradient id="greenGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#059669"/>
-            <stop offset="100%" stop-color="#34d399"/>
-          </linearGradient>
-          <linearGradient id="goldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#f59e0b"/>
-            <stop offset="100%" stop-color="#fde047"/>
-          </linearGradient>
-        </defs>
-        <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-        <circle cx="256" cy="256" r="185" fill="#10b981" opacity="0.08"/>
-        <rect x="116" y="292" width="56" height="104" rx="16" fill="url(#greenGrad)" opacity="0.85"/>
-        <rect x="200" y="232" width="56" height="164" rx="16" fill="url(#greenGrad)" opacity="0.95"/>
-        <rect x="284" y="168" width="56" height="228" rx="16" fill="url(#greenGrad)"/>
-        <path d="M112 246 L214 176 L278 212 L386 112" fill="none" stroke="url(#goldGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M328 106 L396 104 L390 172" fill="none" stroke="url(#goldGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="386" cy="240" r="12" fill="#34d399"/>
-      </svg>
-    `.trim();
-
-    const SMARTGROW_LOGO_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(SMARTGROW_LOGO_SVG);
-
-    function createPngIcon(size) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, size, size);
-          resolve(canvas.toDataURL("image/png"));
-        };
-        img.onerror = function() {
-          resolve(SMARTGROW_LOGO_URI);
-        };
-        img.src = SMARTGROW_LOGO_URI;
-      });
-    }
-
-    async function setupSingleFilePWA() {
-      const fav = document.getElementById("appFavicon");
-      const touch = document.getElementById("appTouchIcon");
-      if (fav) fav.href = SMARTGROW_LOGO_URI;
-
-      const icon192 = await createPngIcon(192);
-      const icon512 = await createPngIcon(512);
-      if (touch) touch.href = icon192;
-
-      const manifestData = {
-        name: "SmartGrow - Smart Earning",
-        short_name: "SmartGrow",
-        description: "SmartGrow - Smart Earning App",
-        start_url: "https://ranjanlab.github.io/SmartGrow/",
-        scope: "/SmartGrow/",
-        display: "standalone",
-        background_color: "#f4f7f6",
-        theme_color: "#1e293b",
-        orientation: "portrait",
-        icons: [
-          { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
-          { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-        ]
-      };
-
-      const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
-      const manifestUrl = URL.createObjectURL(manifestBlob);
-      const manifestLink = document.getElementById("appManifest");
-      if (manifestLink) manifestLink.href = manifestUrl;
-    }
-
-    setupSingleFilePWA();
-  </script>
 
   <!-- ========================================================= -->
   <!-- ONESIGNAL SDK INTEGRATION (USERS KO SUBSCRIBE KARNE KE LIYE) -->
@@ -119,25 +23,6 @@
           setTimeout(() => reject(new Error((label || "Operation") + " timed out")), ms)
         )
       ]);
-    }
-
-    // Bottom Sheet Notification Banner Show/Hide Functions
-    function showPushSheet() {
-      if (sessionStorage.getItem("sg_push_later") === "1") return;
-      const backdrop = document.getElementById("pushSheetBackdrop");
-      const sheet = document.getElementById("pushSheet");
-      if (backdrop) backdrop.classList.add("active");
-      if (sheet) sheet.classList.add("active");
-    }
-
-    function hidePushSheet(markLater) {
-      if (markLater) {
-        sessionStorage.setItem("sg_push_later", "1");
-      }
-      const backdrop = document.getElementById("pushSheetBackdrop");
-      const sheet = document.getElementById("pushSheet");
-      if (backdrop) backdrop.classList.remove("active");
-      if (sheet) sheet.classList.remove("active");
     }
 
     async function refreshPushStatus() {
@@ -171,13 +56,10 @@
               badge.innerText = "Subscribed (Active)";
               badge.style.color = "#166534";
               subIdBox.innerText = "Subscription ID: " + subId;
-              hidePushSheet(false);
             } else {
               badge.innerText = "Not Subscribed (Permission: " + perm + ")";
               badge.style.color = "#991b1b";
               subIdBox.innerText = subId ? ("Subscription ID: " + subId) : "Subscription ID abhi nahi bana hai";
-              // Agar user subscribed nahi hai toh niche se banner slide-up karein
-              setTimeout(() => showPushSheet(), 700);
             }
             resolve();
           });
@@ -191,16 +73,10 @@
 
     async function enablePushNotifications() {
       const btn = document.getElementById("enablePushBtn");
-      const sheetAllowBtn = document.getElementById("sheetAllowBtn");
       const subIdBox = document.getElementById("pushSubId");
-
       if (btn) {
         btn.disabled = true;
         btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
-      }
-      if (sheetAllowBtn) {
-        sheetAllowBtn.disabled = true;
-        sheetAllowBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Allowing...';
       }
 
       try {
@@ -221,7 +97,6 @@
           });
         }), 12000, "Subscribe");
 
-        hidePushSheet(false);
         await refreshPushStatus();
       } catch (err) {
         if (subIdBox) {
@@ -232,10 +107,6 @@
         if (btn) {
           btn.disabled = false;
           btn.innerHTML = '<i class="fas fa-bell"></i> Enable Notifications';
-        }
-        if (sheetAllowBtn) {
-          sheetAllowBtn.disabled = false;
-          sheetAllowBtn.innerHTML = '<i class="fas fa-bell"></i> Allow';
         }
       }
     }
@@ -291,8 +162,7 @@
       height: 60px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
+      padding: 0 20px;
       position: fixed;
       top: 0;
       left: 0;
@@ -300,22 +170,11 @@
       z-index: 1000;
       box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     }
-    .header-left {
-      display: flex;
-      align-items: center;
-    }
     .hamburger {
-      font-size: 22px;
+      font-size: 24px;
       cursor: pointer;
-      margin-right: 14px;
+      margin-right: 20px;
       user-select: none;
-    }
-    .header-logo {
-      width: 34px;
-      height: 34px;
-      margin-right: 10px;
-      border-radius: 8px;
-      flex-shrink: 0;
     }
     .brand-box {
       display: flex;
@@ -323,29 +182,13 @@
       line-height: 1.15;
     }
     .header-title {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 700;
     }
     .header-tagline {
       font-size: 11px;
       color: #94a3b8;
       letter-spacing: 0.4px;
-    }
-    .btn-header-install {
-      display: none;
-      background-color: #10b981;
-      color: #fff;
-      border: none;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-header-install:hover {
-      background-color: #059669;
     }
 
     /* Left Sidebar Menu */
@@ -412,53 +255,6 @@
     }
     .section.active {
       display: block;
-    }
-
-    /* PWA Install Banner Card */
-    .install-banner {
-      display: none;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: #fff;
-      padding: 16px 18px;
-      border-radius: 10px;
-      margin-top: 15px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
-    }
-    .install-banner-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .install-banner-left img {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-    }
-    .install-banner-text h4 {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-    .install-banner-text p {
-      font-size: 12px;
-      color: #cbd5e1;
-    }
-    .btn-install-now {
-      background-color: #10b981;
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-install-now:hover {
-      background-color: #059669;
     }
 
     /* User Dashboard Welcome Card */
@@ -603,149 +399,19 @@
       color: #991b1b;
       border: 1px solid #fca5a5;
     }
-
-    /* ========================================================= */
-    /* MOBILE APP STYLE BOTTOM SHEET NOTIFICATION BANNER         */
-    /* ========================================================= */
-    .push-sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      z-index: 2000;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-    .push-sheet-backdrop.active {
-      opacity: 1;
-      visibility: visible;
-    }
-    .push-sheet {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translate(-50%, 100%);
-      width: 100%;
-      max-width: 480px;
-      background: #ffffff;
-      border-radius: 22px 22px 0 0;
-      padding: 14px 20px 24px;
-      z-index: 2001;
-      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .push-sheet.active {
-      transform: translate(-50%, 0);
-    }
-    .push-sheet-handle {
-      width: 42px;
-      height: 5px;
-      background: #cbd5e1;
-      border-radius: 99px;
-      margin: 0 auto 16px;
-    }
-    .push-sheet-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .push-sheet-icon-wrap {
-      position: relative;
-      width: 52px;
-      height: 52px;
-      flex-shrink: 0;
-    }
-    .push-sheet-icon-wrap img {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-    }
-    .push-sheet-bell-badge {
-      position: absolute;
-      right: -4px;
-      bottom: -4px;
-      width: 22px;
-      height: 22px;
-      background: #10b981;
-      color: #fff;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-    }
-    .push-sheet-text h4 {
-      font-size: 17px;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
-    }
-    .push-sheet-text p {
-      font-size: 13px;
-      color: #64748b;
-      line-height: 1.4;
-    }
-    .push-sheet-actions {
-      display: flex;
-      gap: 12px;
-    }
-    .btn-sheet-later {
-      flex: 1;
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #cbd5e1;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-sheet-later:hover {
-      background: #e2e8f0;
-    }
-    .btn-sheet-allow {
-      flex: 1.3;
-      background: #10b981;
-      color: #fff;
-      border: none;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .btn-sheet-allow:hover {
-      background: #059669;
-    }
-    .btn-sheet-allow:disabled {
-      background: #94a3b8;
-      cursor: not-allowed;
-    }
   </style>
 </head>
 <body>
 
   <!-- Header -->
   <header>
-    <div class="header-left">
-      <div class="hamburger" onclick="toggleMenu()">
-        <i class="fas fa-bars"></i>
-      </div>
-      <img id="headerLogoImg" src="" alt="SmartGrow Logo" class="header-logo">
-      <div class="brand-box">
-        <div class="header-title">SmartGrow</div>
-        <div class="header-tagline">Smart Earning</div>
-      </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
     </div>
-    <button type="button" class="btn-header-install" id="headerInstallBtn" onclick="installPWA()">
-      <i class="fas fa-download"></i> Install
-    </button>
+    <div class="brand-box">
+      <div class="header-title">SmartGrow</div>
+      <div class="header-tagline">Smart Earning</div>
+    </div>
   </header>
 
   <!-- Overlay -->
@@ -759,27 +425,10 @@
     <a onclick="showSection('admin', this)">
       <i class="fas fa-bell"></i> Admin Panel
     </a>
-    <a id="sidebarInstallLink" style="display: none;" onclick="installPWA()">
-      <i class="fas fa-mobile-alt"></i> Install App
-    </a>
   </nav>
 
   <!-- Main Content -->
   <div class="main-content">
-
-    <!-- PWA Install Banner -->
-    <div class="install-banner" id="installBanner">
-      <div class="install-banner-left">
-        <img id="bannerLogoImg" src="" alt="SmartGrow">
-        <div class="install-banner-text">
-          <h4>SmartGrow App Install Karein</h4>
-          <p>Fast access aur instant alerts ke liye</p>
-        </div>
-      </div>
-      <button type="button" class="btn-install-now" onclick="installPWA()">
-        <i class="fas fa-download"></i> Install
-      </button>
-    </div>
     
     <!-- User Dashboard Section -->
     <div id="dashboard" class="section active">
@@ -836,83 +485,8 @@
 
   </div>
 
-  <!-- Mobile App Style Bottom-Sheet Notification Prompt -->
-  <div class="push-sheet-backdrop" id="pushSheetBackdrop" onclick="hidePushSheet(true)"></div>
-  <div class="push-sheet" id="pushSheet">
-    <div class="push-sheet-handle"></div>
-    <div class="push-sheet-header">
-      <div class="push-sheet-icon-wrap">
-        <img id="sheetLogoImg" src="" alt="SmartGrow">
-        <div class="push-sheet-bell-badge">
-          <i class="fas fa-bell"></i>
-        </div>
-      </div>
-      <div class="push-sheet-text">
-        <h4>Notifications Allow Karein</h4>
-        <p>SmartGrow ke naye updates aur important alerts seedhe apne phone par paayein.</p>
-      </div>
-    </div>
-    <div class="push-sheet-actions">
-      <button type="button" class="btn-sheet-later" onclick="hidePushSheet(true)">Later</button>
-      <button type="button" class="btn-sheet-allow" id="sheetAllowBtn" onclick="enablePushNotifications()">
-        <i class="fas fa-bell"></i> Allow
-      </button>
-    </div>
-  </div>
-
   <script>
-    // Header, Banner aur Bottom Sheet mein inline logo set karna
-    document.getElementById("headerLogoImg").src = SMARTGROW_LOGO_URI;
-    document.getElementById("bannerLogoImg").src = SMARTGROW_LOGO_URI;
-    document.getElementById("sheetLogoImg").src = SMARTGROW_LOGO_URI;
-
-    // =========================================================
-    // PWA INSTALL LOGIC
-    // =========================================================
-    let deferredPrompt = null;
-
-    function showInstallUI() {
-      const banner = document.getElementById("installBanner");
-      const headerBtn = document.getElementById("headerInstallBtn");
-      const sidebarLink = document.getElementById("sidebarInstallLink");
-      if (banner) banner.style.display = "flex";
-      if (headerBtn) headerBtn.style.display = "inline-flex";
-      if (sidebarLink) sidebarLink.style.display = "flex";
-    }
-
-    function hideInstallUI() {
-      const banner = document.getElementById("installBanner");
-      const headerBtn = document.getElementById("headerInstallBtn");
-      const sidebarLink = document.getElementById("sidebarInstallLink");
-      if (banner) banner.style.display = "none";
-      if (headerBtn) headerBtn.style.display = "none";
-      if (sidebarLink) sidebarLink.style.display = "none";
-    }
-
-    window.addEventListener("beforeinstallprompt", function(e) {
-      e.preventDefault();
-      deferredPrompt = e;
-      showInstallUI();
-    });
-
-    async function installPWA() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === "accepted") {
-        hideInstallUI();
-      }
-      deferredPrompt = null;
-    }
-
-    window.addEventListener("appinstalled", function() {
-      hideInstallUI();
-      deferredPrompt = null;
-    });
-
-    // =========================================================
-    // SMARTGROW MAIN APP LOGIC
-    // =========================================================
+    // Yahan apna deployed Google Apps Script Web App URL (/exec) paste karein
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxVhTdlMN3sTBg7MeGsCqoUp6LkOxtm3ThafSMR8C38xsSeMFdp4DS81GYhmtMf5WxszA/exec";
 
     // Browser visitor ID taaki ek hi user ka count baar-baar na badhe
