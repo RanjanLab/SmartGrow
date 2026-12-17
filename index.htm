@@ -13,13 +13,89 @@
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
     window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.init({
-        appId: "d17a0b69-d2c9-4575-aff8-db59cf9a8110",
-        serviceWorkerParam: { scope: "/SmartGrow/" },
-        serviceWorkerPath: "/SmartGrow/OneSignalSDKWorker.js",
-        allowLocalhostAsSecureOrigin: true
+
+    async function refreshPushStatus() {
+      const badge = document.getElementById("pushStatusText");
+      const subIdBox = document.getElementById("pushSubId");
+      if (!badge || !subIdBox) return;
+
+      try {
+        await new Promise((resolve) => {
+          window.OneSignalDeferred.push(function(OneSignal) {
+            const isOptedIn = !!(OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.optedIn);
+            const subId = (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.id) || "";
+            const perm = (OneSignal.Notifications && OneSignal.Notifications.permission) || "default";
+
+            if (isOptedIn && subId) {
+              badge.innerText = "Subscribed (Active)";
+              badge.style.color = "#166534";
+              subIdBox.innerText = "Subscription ID: " + subId;
+            } else {
+              badge.innerText = "Not Subscribed (Permission: " + perm + ")";
+              badge.style.color = "#991b1b";
+              subIdBox.innerText = subId ? ("Subscription ID: " + subId) : "Subscription ID abhi nahi bana hai";
+            }
+            resolve();
+          });
+        });
+      } catch (e) {
+        badge.innerText = "Status check error";
+      }
+    }
+
+    async function enablePushNotifications() {
+      const btn = document.getElementById("enablePushBtn");
+      const subIdBox = document.getElementById("pushSubId");
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
+      }
+
+      window.OneSignalDeferred.push(async function(OneSignal) {
+        try {
+          if (!OneSignal.Notifications.permission) {
+            await OneSignal.Notifications.requestPermission();
+          }
+          if (OneSignal.User && OneSignal.User.PushSubscription) {
+            await OneSignal.User.PushSubscription.optIn();
+          }
+          await new Promise(r => setTimeout(r, 1200));
+          await refreshPushStatus();
+        } catch (err) {
+          if (subIdBox) {
+            subIdBox.innerText = "Error: " + (err && err.message ? err.message : err);
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-bell"></i> Enable Notifications';
+          }
+        }
       });
+    }
+
+    OneSignalDeferred.push(async function(OneSignal) {
+      try {
+        await OneSignal.init({
+          appId: "d17a0b69-d2c9-4575-aff8-db59cf9a8110",
+          serviceWorkerParam: { scope: "/SmartGrow/" },
+          serviceWorkerPath: "/SmartGrow/OneSignalSDKWorker.js",
+          allowLocalhostAsSecureOrigin: true
+        });
+
+        await refreshPushStatus();
+
+        if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.addEventListener) {
+          OneSignal.User.PushSubscription.addEventListener("change", function() {
+            refreshPushStatus();
+          });
+        }
+      } catch (err) {
+        const subIdBox = document.getElementById("pushSubId");
+        if (subIdBox) {
+          subIdBox.innerText = "Init Error: " + (err && err.message ? err.message : err);
+        }
+      }
     });
   </script>
   <!-- ========================================================= -->
@@ -153,6 +229,39 @@
       color: #0f172a;
       font-weight: 700;
     }
+    .push-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .push-status-row {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .push-sub-id {
+      font-size: 12px;
+      color: #64748b;
+      word-break: break-all;
+      margin-bottom: 12px;
+    }
+    .btn-push {
+      background-color: #10b981;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-push:hover {
+      background-color: #059669;
+    }
+    .btn-push:disabled {
+      background-color: #94a3b8;
+      cursor: not-allowed;
+    }
 
     /* Admin Overview Cards */
     .cards {
@@ -283,6 +392,15 @@
     <div id="dashboard" class="section active">
       <div class="welcome-card">
         <h3>Welcome to SmartGrow</h3>
+        <div class="push-box">
+          <div class="push-status-row">
+            Notification Status: <span id="pushStatusText">Checking...</span>
+          </div>
+          <div class="push-sub-id" id="pushSubId">Subscription ID check ho raha hai...</div>
+          <button type="button" class="btn-push" id="enablePushBtn" onclick="enablePushNotifications()">
+            <i class="fas fa-bell"></i> Enable Notifications
+          </button>
+        </div>
       </div>
     </div>
 
