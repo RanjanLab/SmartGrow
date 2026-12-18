@@ -287,6 +287,24 @@
       color: #991b1b;
       border: 1px solid #fca5a5;
     }
+
+    /* Footer Privacy Link */
+    .site-footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+    }
+    .site-footer a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -312,6 +330,9 @@
     </a>
     <a onclick="showSection('admin', this)">
       <i class="fas fa-bell"></i> Admin Panel
+    </a>
+    <a href="privacy.html">
+      <i class="fas fa-lock"></i> Privacy Policy
     </a>
   </nav>
 
@@ -362,6 +383,10 @@
         <div id="status"></div>
       </div>
     </div>
+
+    <footer class="site-footer">
+      <a href="privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+    </footer>
 
   </div>
 
