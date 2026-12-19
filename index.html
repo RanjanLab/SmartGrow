@@ -9,9 +9,12 @@
   <meta name="apple-mobile-web-app-title" content="SmartGrow">
   <title>SmartGrow - Smart Earning</title>
 
-  <!-- Inline Professional SVG Favicon & Apple Touch Icon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='42' fill='url(%23g)'/%3E%3Cpath d='M42 134L78 98l26 22 46-54' fill='none' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M122 66h28v28' fill='none' stroke='%23fde047' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='98' r='7' fill='%23fde047'/%3E%3Ccircle cx='104' cy='120' r='7' fill='%23ffffff'/%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='42' fill='url(%23g)'/%3E%3Cpath d='M42 134L78 98l26 22 46-54' fill='none' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M122 66h28v28' fill='none' stroke='%23fde047' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='98' r='7' fill='%23fde047'/%3E%3Ccircle cx='104' cy='120' r='7' fill='%23ffffff'/%3E%3C/svg%3E">
+  <!-- Web App Manifest for GitHub Pages + Dynamic PNG Icon Fallback -->
+  <link id="sgManifestLink" rel="manifest" href="manifest.json">
+
+  <!-- Inline Professional Rupee SVG Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='rg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23rg)'/%3E%3Ccircle cx='96' cy='96' r='64' fill='rgba(255,255,255,0.12)' stroke='%23fde047' stroke-width='5'/%3E%3Cpath d='M64 58h64M64 82h64M94 58c24 0 24 44-30 44l38 32' fill='none' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link id="sgAppleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='rg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23rg)'/%3E%3Ccircle cx='96' cy='96' r='64' fill='rgba(255,255,255,0.12)' stroke='%23fde047' stroke-width='5'/%3E%3Cpath d='M64 58h64M64 82h64M94 58c24 0 24 44-30 44l38 32' fill='none' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -102,100 +105,6 @@
     }
     .hidden { display: none !important; }
 
-    /* ================= TOP APP INSTALL POP-UP BANNER ================= */
-    #pwaInstallBanner {
-      position: fixed;
-      top: 12px;
-      left: 50%;
-      transform: translate(-50%, -160%);
-      width: calc(100% - 24px);
-      max-width: 440px;
-      background: #ffffff;
-      border: 1px solid #dbeafe;
-      border-radius: 16px;
-      padding: 13px 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      z-index: 4000;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22), 0 4px 10px rgba(37, 99, 235, 0.12);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-      opacity: 0;
-      pointer-events: none;
-    }
-    #pwaInstallBanner.show {
-      transform: translate(-50%, 0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .pwa-logo-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      flex-shrink: 0;
-      overflow: hidden;
-      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.28);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .pwa-logo-box svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .pwa-banner-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .pwa-banner-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .pwa-banner-sub {
-      font-size: 11.5px;
-      color: #64748b;
-      margin-top: 2px;
-      line-height: 1.3;
-    }
-    .pwa-banner-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .pwa-btn-install {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 9px;
-      padding: 7px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
-    }
-    .pwa-btn-install:active { transform: scale(0.96); }
-    .pwa-btn-later {
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
     /* ================= SHIMMER LOADING SCREEN ================= */
     #shimmerLoader {
       position: fixed;
@@ -242,6 +151,14 @@
     @keyframes shimmerSweep { 100% { transform: translateX(100%); } }
     @keyframes rotate { 100% { transform: rotate(360deg); } }
     @keyframes buyBtnShine { 0% { left: -80%; } 45%, 100% { left: 145%; } }
+    @keyframes coinsGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.45), 0 1px 6px rgba(245, 158, 11, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 9px 2px rgba(253, 224, 71, 0.8), 0 2px 10px rgba(245, 158, 11, 0.6);
+      }
+    }
     .shimmer-hero-card {
       background: #ffffff;
       border-radius: 14px;
@@ -332,21 +249,47 @@
     }
     .auth-step.active { display: flex; }
     .auth-top { flex: 1; }
-    .auth-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .auth-brand-info { flex: 1; min-width: 0; }
     .auth-logo {
       width: 42px;
       height: 42px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #1e293b, #2563eb);
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #10b981 100%);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 20px;
       font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
     }
     .auth-brand-name { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.1; }
     .auth-brand-tag { font-size: 11px; color: #64748b; letter-spacing: 0.4px; }
+    .auth-download-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1.5px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-left: auto;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .auth-download-btn:active { transform: scale(0.94); background: #dbeafe; }
+
     .auth-heading { font-size: 24px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
     .auth-sub { font-size: 14px; color: #64748b; margin-bottom: 24px; line-height: 1.4; }
     .locked-mobile-chip {
@@ -399,6 +342,8 @@
     }
     .inline-err { font-size: 13px; color: #dc2626; margin-top: 8px; font-weight: 500; display: none; }
     .inline-err.show { display: block; }
+    .inline-hint { font-size: 12.5px; color: #1e40af; margin-top: 8px; font-weight: 600; display: none; }
+    .inline-hint.show { display: block; }
     .forgot-pin-wrap { margin-top: 10px; text-align: right; display: none; }
     .forgot-pin-wrap.show { display: block; }
     .auth-bottom { padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
@@ -467,6 +412,7 @@
     #appContainer { min-height: 100dvh; padding-bottom: 78px; }
     #appContainer.no-header header { display: none !important; }
     #appContainer.no-header .main-content { margin-top: 0; }
+    #appContainer.admin-fullscreen { padding-bottom: 24px; min-height: 100dvh; background: #f4f7f6; }
 
     /* Header (Only on Home Page) */
     header {
@@ -486,11 +432,15 @@
     }
     .header-left { display: flex; align-items: center; min-width: 0; flex: 1; }
     .hamburger {
-      font-size: 22px;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
       cursor: pointer;
-      margin-right: 14px;
+      margin-right: 12px;
       user-select: none;
-      padding: 6px;
       flex-shrink: 0;
     }
     .brand-box { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
@@ -501,36 +451,81 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .header-rewards-btn {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fde047;
-      border-radius: 20px;
-      padding: 7px 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      position: relative;
-      flex-shrink: 0;
-      margin-left: 10px;
-    }
-    .header-rewards-btn .reward-dot {
-      position: absolute;
-      top: -2px;
-      right: -2px;
-      width: 10px;
-      height: 10px;
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-left: 8px; }
+    .header-install-btn {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: #ef4444;
-      border: 2px solid #1e293b;
-      display: none;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #93c5fd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      cursor: pointer;
     }
-    .header-rewards-btn .reward-dot.show { display: block; }
+    .header-coin-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .header-coin-circle {
+      position: relative;
+      overflow: hidden;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fef9c3 0%, #facc15 55%, #ca8a04 100%);
+      border: 1.5px solid #fef08a;
+      color: #422006;
+      font-size: 13.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      animation: coinsGlowPulse 2.1s ease-in-out infinite;
+    }
+    .header-coin-circle::after {
+      content: "";
+      position: absolute;
+      top: -25%;
+      left: -85%;
+      width: 65%;
+      height: 150%;
+      background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-24deg);
+      animation: buyBtnShine 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .header-reward-count {
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #ffffff;
+      border: 1.5px solid #1e293b;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .header-reward-count.show { display: inline-flex; }
 
-    /* Clean Slide Menu (No Brand Logo, No User Name/Mobile) */
+    /* Clean Slide Menu */
     .sidebar {
       position: fixed;
       top: 60px;
@@ -626,20 +621,30 @@
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #ffffff;
       border-radius: 16px;
-      padding: 22px 20px;
+      padding: 20px;
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
       margin-bottom: 18px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
+      flex-direction: column;
       cursor: pointer;
       transition: transform 0.15s ease;
     }
     .balance-card:active { transform: scale(0.985); }
+    .balance-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
     .bal-label { font-size: 12px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600; }
     .bal-total { font-size: 32px; font-weight: 800; margin-top: 4px; line-height: 1.1; }
-    .bal-sub-hint { font-size: 12px; color: #93c5fd; margin-top: 6px; display: inline-flex; align-items: center; gap: 5px; }
+    .bal-divider {
+      height: 1px;
+      width: calc(100% + 40px);
+      margin: 14px -20px 10px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .bal-sub-hint { font-size: 12px; color: #93c5fd; display: inline-flex; align-items: center; gap: 5px; }
     .bal-cta-chip {
       background: #10b981;
       color: #ffffff;
@@ -797,8 +802,6 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .my-pkg-days-pill.process { background: #fef3c7; color: #b45309; border-color: #fde68a; }
-    .my-pkg-days-pill.failed { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
     .pkg-progress-wrap { margin-top: 12px; }
     .pkg-progress-meta {
       display: flex;
@@ -926,7 +929,7 @@
       margin-bottom: 16px;
     }
 
-    /* ================= REWARDS: SINGLE COINS CARD + SCRATCH GRID + SCRATCH POPUP ================= */
+    /* ================= REWARDS ================= */
     .coins-card {
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
       color: #fff;
@@ -1101,30 +1104,99 @@
     .scratch-tile.unscratched .st-tile-pill { background: #fde047; color: #0f172a; }
     .scratch-tile.scratched .st-tile-pill { background: #dcfce7; color: #166534; }
 
-    /* Scratch Card Pop-up Modal Canvas */
-    .scratch-box-wrap { display: flex; flex-direction: column; align-items: center; padding: 6px 0; }
-    .scratch-card-frame {
+    /* ================= PROFESSIONAL VERTICAL SCRATCH CARD POP-UP ================= */
+    .scratch-modal-box {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 22px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.45);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      text-align: center;
       position: relative;
-      width: 270px;
-      height: 175px;
+    }
+    .scratch-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .scratch-modal-close:active { transform: scale(0.92); background: rgba(239, 68, 68, 0.85); }
+    .scratch-modal-header { margin-bottom: 14px; padding-right: 24px; }
+    .scratch-modal-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #fde047;
+    }
+    .scratch-modal-title { font-size: 19px; font-weight: 800; color: #ffffff; margin-top: 2px; }
+    .scratch-box-wrap { display: flex; flex-direction: column; align-items: center; }
+    .scratch-card-frame.vertical {
+      position: relative;
+      width: 240px;
+      height: 340px;
       max-width: 100%;
-      border-radius: 14px;
+      border-radius: 18px;
       overflow: hidden;
-      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-      border: 2px dashed #10b981;
+      background: radial-gradient(circle at 50% 25%, #fef9c3 0%, #dcfce7 55%, #bbf7d0 100%);
+      border: 2px solid #fde047;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       user-select: none;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), inset 0 0 0 2px rgba(255, 255, 255, 0.65);
     }
-    .scratch-prize .sp-badge { font-size: 12px; font-weight: 700; color: #047857; text-transform: uppercase; letter-spacing: 0.5px; }
-    .scratch-prize .sp-coins { font-size: 34px; font-weight: 800; color: #065f46; margin: 4px 0; }
-    .scratch-prize .sp-sub { font-size: 12px; color: #047857; }
-    #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: none; }
-    .scratch-hint { font-size: 12.5px; color: #64748b; margin-top: 10px; text-align: center; }
+    .scratch-prize {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .scratch-prize .sp-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #065f46;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .scratch-prize .sp-coins {
+      font-size: 38px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 12px 0 6px;
+      line-height: 1.05;
+    }
+    .scratch-prize .sp-sub { font-size: 12.5px; font-weight: 600; color: #047857; max-width: 190px; }
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .scratch-hint { font-size: 12.5px; color: #cbd5e1; margin-top: 12px; text-align: center; min-height: 18px; }
 
     /* ================= ADMIN TOP NAV, USER SEARCH & PLAN POPUP ================= */
     .admin-top-nav {
@@ -1315,7 +1387,6 @@
       border: 1.5px solid #93c5fd;
       border-radius: 12px;
       padding: 16px;
-      margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1324,6 +1395,23 @@
     .coin-withdraw-banner .cwb-lbl { font-size: 12px; font-weight: 700; color: #1e40af; text-transform: uppercase; letter-spacing: 0.4px; }
     .coin-withdraw-banner .cwb-val { font-size: 26px; font-weight: 800; color: #0f172a; margin-top: 3px; }
     .coin-withdraw-banner .cwb-min { font-size: 11.5px; color: #475569; margin-top: 2px; }
+    .wdr-info-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid #60a5fa;
+      background: #ffffff;
+      color: #1d4ed8;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .wdr-info-btn:active { transform: scale(0.94); background: #eff6ff; }
     .wdr-summary { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin: 14px 0; }
     .wdr-row { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; color: #334155; }
     .wdr-row.net { border-top: 1px dashed #cbd5e1; margin-top: 6px; padding-top: 9px; font-size: 16px; font-weight: 800; color: #16a34a; }
@@ -1432,6 +1520,29 @@
     .card { background: #fff; padding: 16px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid #3b82f6; }
     .card h3 { font-size: 13px; color: #64748b; margin-bottom: 6px; }
     .card p { font-size: 24px; font-weight: bold; color: #0f172a; }
+    .card.clickable-stat {
+      position: relative;
+      cursor: pointer;
+      border: 1px solid #e2e8f0;
+      border-left-width: 4px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card.clickable-stat::after {
+      content: "\f054";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      top: 16px;
+      right: 14px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .card.clickable-stat:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.14);
+    }
+    .card.clickable-stat:active { transform: scale(0.97); }
+
     .admin-box { background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 18px; }
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #334155; font-size: 13px; text-align: left; }
@@ -1500,11 +1611,11 @@
     .bottom-nav button i { font-size: 18px; }
     .bottom-nav button.active { color: #2563eb; }
 
-    /* ================= CUSTOM POP-UP MODALS ================= */
+    /* ================= CUSTOM POP-UP MODALS (CENTER ALIGNED) ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.58);
+      background: rgba(15, 23, 42, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1551,60 +1662,33 @@
     .modal-icon.ok { background: #dcfce7; color: #16a34a; }
     .modal-icon.err { background: #fee2e2; color: #dc2626; }
     .modal-icon.info { background: #dbeafe; color: #2563eb; }
-    .modal-title { font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
-    .modal-body { font-size: 14px; color: #475569; line-height: 1.5; margin-bottom: 18px; text-align: left; }
+    .modal-title { font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 8px; text-align: center; }
+    .modal-body { font-size: 14px; color: #475569; line-height: 1.5; margin-bottom: 18px; text-align: center; }
     .modal-body .detail-row {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
       padding: 6px 0;
       border-bottom: 1px dashed #e2e8f0;
       font-size: 13px;
+      text-align: center;
     }
     .modal-body .detail-row:last-child { border-bottom: none; }
-    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; }
     .empty-state { text-align: center; padding: 26px 12px; color: #64748b; font-size: 13px; }
   </style>
 </head>
 <body>
 
-  <!-- ================= TOP APP INSTALL POP-UP BANNER ================= -->
-  <div id="pwaInstallBanner" role="dialog" aria-label="Install SmartGrow App">
-    <div class="pwa-logo-box">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" aria-hidden="true">
-        <defs>
-          <linearGradient id="sgLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#0f172a"/>
-            <stop offset="55%" stop-color="#1d4ed8"/>
-            <stop offset="100%" stop-color="#10b981"/>
-          </linearGradient>
-        </defs>
-        <rect width="192" height="192" rx="42" fill="url(#sgLogoGrad)"/>
-        <path d="M42 134L78 98l26 22 46-54" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M122 66h28v28" fill="none" stroke="#fde047" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="78" cy="98" r="7" fill="#fde047"/>
-        <circle cx="104" cy="120" r="7" fill="#ffffff"/>
-      </svg>
-    </div>
-    <div class="pwa-banner-info">
-      <div class="pwa-banner-title">Install SmartGrow App</div>
-      <div class="pwa-banner-sub">Fast access, daily scratch cards &amp; instant alerts!</div>
-    </div>
-    <div class="pwa-banner-actions">
-      <button type="button" class="pwa-btn-install" id="btnPwaInstall" onclick="triggerPwaInstall()">
-        <i class="fas fa-download"></i> Install
-      </button>
-      <button type="button" class="pwa-btn-later" onclick="dismissPwaBanner()">Later</button>
-    </div>
-  </div>
-
   <!-- ================= SHIMMER LOADING SCREEN ================= -->
   <div id="shimmerLoader">
     <div class="shimmer-header">
-      <div style="display:flex;align-items:center;gap:14px;">
-        <div class="shimmer-box dark" style="width:28px;height:28px;border-radius:6px;"></div>
-        <div class="shimmer-box dark" style="width:130px;height:18px;"></div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="shimmer-box dark" style="width:26px;height:26px;border-radius:6px;"></div>
+        <div class="shimmer-box dark" style="width:120px;height:17px;"></div>
       </div>
-      <div class="shimmer-box dark" style="width:88px;height:30px;border-radius:20px;"></div>
+      <div class="shimmer-box dark" style="width:26px;height:26px;border-radius:50%;"></div>
     </div>
 
     <div class="shimmer-body">
@@ -1669,11 +1753,14 @@
     <div id="auth-step-mobile" class="auth-step active">
       <div class="auth-top">
         <div class="auth-brand">
-          <div class="auth-logo">SG</div>
-          <div>
+          <div class="auth-logo">₹</div>
+          <div class="auth-brand-info">
             <div class="auth-brand-name">SmartGrow</div>
             <div class="auth-brand-tag">Smart Earning</div>
           </div>
+          <button type="button" class="auth-download-btn" onclick="triggerPwaInstall()" title="Install SmartGrow App" aria-label="Install SmartGrow App">
+            <i class="fas fa-download"></i>
+          </button>
         </div>
         <h1 class="auth-heading">Welcome to SmartGrow</h1>
         <p class="auth-sub">Enter your 10-digit mobile number to log in or create an account.</p>
@@ -1697,11 +1784,14 @@
     <div id="auth-step-google" class="auth-step">
       <div class="auth-top">
         <div class="auth-brand">
-          <div class="auth-logo">SG</div>
-          <div>
+          <div class="auth-logo">₹</div>
+          <div class="auth-brand-info">
             <div class="auth-brand-name">SmartGrow</div>
             <div class="auth-brand-tag">New Account Registration</div>
           </div>
+          <button type="button" class="auth-download-btn" onclick="triggerPwaInstall()" title="Install SmartGrow App" aria-label="Install SmartGrow App">
+            <i class="fas fa-download"></i>
+          </button>
         </div>
         <h1 class="auth-heading">Create New Account</h1>
         <p class="auth-sub">This number is not registered yet. Continue with Google to fetch your name and email.</p>
@@ -1797,11 +1887,14 @@
     <div id="auth-step-login" class="auth-step">
       <div class="auth-top">
         <div class="auth-brand">
-          <div class="auth-logo">SG</div>
-          <div>
+          <div class="auth-logo">₹</div>
+          <div class="auth-brand-info">
             <div class="auth-brand-name">SmartGrow</div>
             <div class="auth-brand-tag">Smart Earning</div>
           </div>
+          <button type="button" class="auth-download-btn" onclick="triggerPwaInstall()" title="Install SmartGrow App" aria-label="Install SmartGrow App">
+            <i class="fas fa-download"></i>
+          </button>
         </div>
         <h1 class="auth-heading">Welcome Back!</h1>
         <p class="auth-sub" id="loginWelcomeName">Enter your PIN to log in.</p>
@@ -1882,16 +1975,23 @@
           <div class="header-title" id="headerGreeting">Hi, User</div>
         </div>
       </div>
-      <button class="header-rewards-btn" onclick="openRewardsPage()" title="Daily Rewards">
-        <i class="fas fa-gift"></i> Rewards
-        <span class="reward-dot" id="headerRewardDot"></span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="header-install-btn" onclick="triggerPwaInstall()" title="Install SmartGrow App" aria-label="Install SmartGrow App">
+          <i class="fas fa-download"></i>
+        </button>
+        <div class="header-coin-wrap">
+          <span class="header-reward-count" id="headerRewardCount">0</span>
+          <button type="button" class="header-coin-circle" onclick="openRewardsPage()" title="Rewards & Scratch Card" aria-label="Rewards & Scratch Card">
+            ₹
+          </button>
+        </div>
+      </div>
     </header>
 
     <!-- Overlay -->
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
-    <!-- Clean Left Slide Menu (No SmartGrow Logo, No Name/Mobile; Privacy Policy ONLY here) -->
+    <!-- Clean Left Slide Menu -->
     <nav class="sidebar" id="sidebar">
       <a id="menu-profile" onclick="navigateTo('profile', true)">
         <i class="fas fa-user-circle"></i> Profile
@@ -1918,19 +2018,22 @@
         <button class="btn-sm" style="background:#d97706;color:#fff;" onclick="navigateTo('profile')">Set PIN</button>
       </div>
 
-      <!-- 1. DASHBOARD (Single Clickable Balance Card + Popular Plans) -->
+      <!-- 1. DASHBOARD -->
       <div id="dashboard" class="section active">
         <div class="balance-card" onclick="openWithdrawPage()" role="button" tabindex="0">
-          <div>
-            <div class="bal-label">Main Wallet Balance</div>
-            <div class="bal-total" id="dashTotalBal">₹0.00</div>
-            <div class="bal-sub-hint">
-              <i class="fas fa-coins" style="color:#fde047;"></i>
-              <span id="dashWithdrawableHint">Tap to withdraw eligible balance</span>
+          <div class="balance-card-top">
+            <div>
+              <div class="bal-label">Main Wallet Balance</div>
+              <div class="bal-total" id="dashTotalBal">₹0.00</div>
+            </div>
+            <div class="bal-cta-chip">
+              Withdraw <i class="fas fa-chevron-right"></i>
             </div>
           </div>
-          <div class="bal-cta-chip">
-            Withdraw <i class="fas fa-chevron-right"></i>
+          <div class="bal-divider"></div>
+          <div class="bal-sub-hint">
+            <i class="fas fa-coins" style="color:#fde047;"></i>
+            <span id="dashWithdrawableHint">Tap to withdraw eligible balance</span>
           </div>
         </div>
 
@@ -1947,14 +2050,13 @@
         </div>
       </div>
 
-      <!-- 2. REWARDS & SCRATCH CARD (Single Coins Card + Grid View Scratch Cards + Scratch Pop-up) -->
+      <!-- 2. REWARDS & SCRATCH CARD -->
       <div id="rewards" class="section">
         <div class="page-bar">
           <button class="back-btn" onclick="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
           <h2>Rewards &amp; Scratch Card</h2>
         </div>
 
-        <!-- Single Unified Coins Card -->
         <div class="coins-card">
           <div>
             <div class="c-lbl">Available Coins</div>
@@ -1962,7 +2064,6 @@
             <div class="c-rate" id="rewardRateHint">10 Coins = ₹1.00 Main Wallet</div>
           </div>
 
-          <!-- Convert to Wallet Button + Lifetime Earned Coins on the Right Side -->
           <div class="coins-action-row">
             <button class="btn-convert" id="btnConvertCoins" onclick="convertCoinsToCash()">
               <i class="fas fa-exchange-alt"></i> Convert to Main Wallet
@@ -1988,7 +2089,6 @@
           </div>
         </div>
 
-        <!-- Daily Scratch Cards Grid View -->
         <div class="panel-card">
           <div class="panel-title">
             <span>Daily Scratch Cards</span>
@@ -2003,7 +2103,7 @@
         </div>
       </div>
 
-      <!-- 3. WITHDRAW PAGE -->
+      <!-- 3. WITHDRAW PAGE (Separated Balance Card & Amount Form Card) -->
       <div id="withdraw" class="section">
         <div class="page-bar">
           <button class="back-btn" onclick="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
@@ -2017,19 +2117,24 @@
               <div class="cwb-val" id="wdrCoinAvailBal">₹0.00</div>
               <div class="cwb-min" id="wdrMainMin">Min Withdrawal: ₹10</div>
             </div>
-            <i class="fas fa-wallet" style="font-size:28px;color:#2563eb;"></i>
+            <button type="button" class="wdr-info-btn" id="wdrInfoBtn" onclick="toggleWithdrawInfo()" title="Withdrawable Balance Info" aria-label="Withdrawable Balance Info">
+              <i class="fas fa-info"></i>
+            </button>
           </div>
-          <div class="info-box" style="margin-bottom:14px;">
+          <div class="info-box hidden" id="wdrInfoBox" style="margin-top:12px;margin-bottom:0;">
             <i class="fas fa-circle-info"></i> Includes your <b>Converted Coins</b> and <b>Matured Package Returns</b>. Running package daily earnings automatically unlock here once maturity completes.
           </div>
+        </div>
 
+        <div class="panel-card">
           <div class="form-group">
-            <label for="wdrAmountInput" id="wdrAmountLabel">Withdrawal Amount (₹)</label>
+            <label for="wdrAmountInput">Enter Amount</label>
             <input type="number" id="wdrAmountInput" step="0.01" min="1" placeholder="Enter amount" oninput="updateWithdrawPreview()">
+            <div id="wdrAmountHint" class="inline-hint"></div>
             <div id="wdrInlineErr" class="inline-err"></div>
           </div>
 
-          <div class="wdr-summary">
+          <div class="wdr-summary hidden" id="wdrSummaryBox">
             <div class="wdr-row"><span>Selected Source</span><b>Main Wallet</b></div>
             <div class="wdr-row"><span>Withdrawal Amount</span><b id="wdrSumAmt">₹0.00</b></div>
             <div class="wdr-row"><span id="wdrSumChargeLbl">Withdrawal Charge (5%)</span><b style="color:#dc2626;" id="wdrSumCharge">- ₹0.00</b></div>
@@ -2044,7 +2149,7 @@
         </div>
       </div>
 
-      <!-- 4. MY PACKAGE -->
+      <!-- 4. MY PACKAGE (Only Running Active Packages) -->
       <div id="packages" class="section">
         <div class="page-bar">
           <h2>My Package</h2>
@@ -2053,7 +2158,7 @@
           <div class="panel-card">
             <div class="nav-loading-box">
               <div class="nav-spinner"></div>
-              <span>Loading your packages...</span>
+              <span>Loading your active packages...</span>
             </div>
           </div>
         </div>
@@ -2115,13 +2220,12 @@
         </div>
       </div>
 
-      <!-- 5. REFERRAL (Refer Code Card at TOP -> Stats -> Referred Users + WhatsApp) -->
+      <!-- 5. REFERRAL -->
       <div id="referral" class="section">
         <div class="page-bar">
           <h2>Refer &amp; Earn</h2>
         </div>
 
-        <!-- Refer Code & Share Card at TOP -->
         <div class="panel-card">
           <div style="font-size:14px;color:#475569;margin-bottom:8px;">
             Share your referral link with friends. Earn <b id="refBonusCoinsTxt">50 Coins</b> in your Coins Wallet for every new registration!
@@ -2140,7 +2244,6 @@
           </button>
         </div>
 
-        <!-- Total Referrals & Lifetime Earned Coins -->
         <div class="quick-grid">
           <div class="ref-stat-card">
             <div class="ref-stat-lbl">Total Referrals</div>
@@ -2158,7 +2261,6 @@
           </div>
         </div>
 
-        <!-- Referred Users Details + WhatsApp Redirect -->
         <div class="panel-card">
           <div class="panel-title">
             <span>Referred Users</span>
@@ -2293,7 +2395,7 @@
           <div class="panel-title"><span>FAQs</span></div>
           <div class="faq-item" onclick="this.classList.toggle('open')">
             <div class="faq-q">When do I receive a Daily Scratch Card? <i class="fas fa-chevron-down"></i></div>
-            <div class="faq-a">A new Daily Scratch Card becomes available every day at 12:00 AM (IST) inside the Rewards icon in the top header.</div>
+            <div class="faq-a">A new Daily Scratch Card becomes available every day at 12:00 AM (IST) inside the golden ₹ coin icon in the top header.</div>
           </div>
           <div class="faq-item" onclick="this.classList.toggle('open')">
             <div class="faq-q">How do I convert Coins into Main Wallet Cash? <i class="fas fa-chevron-down"></i></div>
@@ -2306,11 +2408,11 @@
         </div>
       </div>
 
-      <!-- 9. ADMIN PANEL -->
+      <!-- 9. ADMIN PANEL (Full New Page) -->
       <div id="admin" class="section">
         <div class="page-bar" style="justify-content:space-between;">
           <div style="display:flex;align-items:center;gap:10px;">
-            <button class="back-btn" onclick="navigateTo('dashboard')"><i class="fas fa-arrow-left"></i></button>
+            <button class="back-btn" onclick="exitAdminPanel()"><i class="fas fa-arrow-left"></i></button>
             <h2>Admin Panel</h2>
           </div>
           <button type="button" id="btnAdminLock" class="btn-sm btn-reject hidden" onclick="handleAdminLogout()">
@@ -2347,8 +2449,10 @@
         <div id="adminProtectedContent" class="hidden">
           <div class="admin-top-nav" id="adminTopNav">
             <button type="button" class="admin-nav-btn active" id="anav-overview" onclick="switchAdminTab('overview')"><i class="fas fa-chart-pie"></i> Overview</button>
+            <button type="button" class="admin-nav-btn" id="anav-users" onclick="switchAdminTab('users')"><i class="fas fa-users"></i> Users</button>
             <button type="button" class="admin-nav-btn" id="anav-packages" onclick="switchAdminTab('packages')"><i class="fas fa-box-open"></i> Package Requests</button>
             <button type="button" class="admin-nav-btn" id="anav-withdrawals" onclick="switchAdminTab('withdrawals')"><i class="fas fa-money-bill-transfer"></i> Withdrawals</button>
+            <button type="button" class="admin-nav-btn" id="anav-banks" onclick="switchAdminTab('banks')"><i class="fas fa-university"></i> Bank Requests</button>
             <button type="button" class="admin-nav-btn" id="anav-plans" onclick="switchAdminTab('plans')"><i class="fas fa-layer-group"></i> Plans</button>
             <button type="button" class="admin-nav-btn" id="anav-notify" onclick="switchAdminTab('notify')"><i class="fas fa-bell"></i> Notification</button>
             <button type="button" class="admin-nav-btn" id="anav-settings" onclick="switchAdminTab('settings')"><i class="fas fa-sliders"></i> Settings</button>
@@ -2357,24 +2461,37 @@
           <!-- Admin Tab 1: Overview -->
           <div id="atab-overview" class="admin-tab-pane active">
             <div class="cards">
-              <div class="card"><h3>Registered Users</h3><p id="registeredUsersCount">-</p></div>
-              <div class="card" style="border-left-color: #10b981;"><h3>Active Subscribers</h3><p id="activeSubscribersCount">-</p></div>
-              <div class="card" style="border-left-color: #f59e0b;"><h3>Notifications Sent</h3><p id="sentCount">-</p></div>
-            </div>
-
-            <div class="admin-box">
-              <div class="panel-title" style="margin-bottom:8px;">
-                <span><i class="fas fa-bolt" style="color:#10b981;"></i> Daily Earnings Trigger</span>
+              <div class="card clickable-stat" onclick="switchAdminTab('users')" role="button" tabindex="0">
+                <h3>Registered Users</h3>
+                <p id="registeredUsersCount">-</p>
               </div>
-              <button type="button" class="btn-send" style="background:#10b981;" onclick="triggerDailyEarnings()">
-                <i class="fas fa-play"></i> Run Daily Earnings Now
-              </button>
-            </div>
-
-            <div class="admin-box">
-              <div class="panel-title">
-                <span><i class="fas fa-magnifying-glass" style="color:#2563eb;"></i> Search Registered Users</span>
+              <div class="card clickable-stat" style="border-left-color: #10b981;" onclick="switchAdminTab('users')" role="button" tabindex="0">
+                <h3>Active Subscribers</h3>
+                <p id="activeSubscribersCount">-</p>
               </div>
+              <div class="card clickable-stat" style="border-left-color: #f59e0b;" onclick="switchAdminTab('notify')" role="button" tabindex="0">
+                <h3>Notifications Sent</h3>
+                <p id="sentCount">-</p>
+              </div>
+              <div class="card clickable-stat" style="border-left-color: #2563eb;" onclick="switchAdminTab('packages')" role="button" tabindex="0">
+                <h3>Package Buy Approval</h3>
+                <p id="pkgApprovalCount">0</p>
+              </div>
+              <div class="card clickable-stat" style="border-left-color: #16a34a;" onclick="switchAdminTab('withdrawals')" role="button" tabindex="0">
+                <h3>Withdrawal Approval</h3>
+                <p id="wdrApprovalCount">0</p>
+              </div>
+              <div class="card clickable-stat" style="border-left-color: #8b5cf6;" onclick="switchAdminTab('banks')" role="button" tabindex="0">
+                <h3>Bank Approval</h3>
+                <p id="bankApprovalCount">0</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Tab 1B: Users -->
+          <div id="atab-users" class="admin-tab-pane">
+            <h2 style="font-size:17px;margin-bottom:10px;">Registered Users</h2>
+            <div class="admin-box">
               <form class="search-row" onsubmit="searchAdminUsers(event)">
                 <input type="text" id="adminUserSearchInput" placeholder="Search by Name or Mobile Number...">
                 <button type="submit" id="btnAdminSearch"><i class="fas fa-search"></i> Search</button>
@@ -2389,6 +2506,10 @@
           <div id="atab-packages" class="admin-tab-pane">
             <h2 style="font-size:17px;margin-bottom:10px;">Package Requests (UTR Approval)</h2>
             <div class="admin-box">
+              <div class="search-row">
+                <input type="text" id="pkgRequestSearchInput" placeholder="Search by UTR or Mobile Number..." oninput="renderAdminPackageRequests()">
+                <button type="button" onclick="renderAdminPackageRequests()"><i class="fas fa-search"></i> Search</button>
+              </div>
               <div id="adminPackageRequestsList">
                 <div class="nav-loading-box"><div class="nav-spinner"></div><span>Loading package requests...</span></div>
               </div>
@@ -2399,13 +2520,31 @@
           <div id="atab-withdrawals" class="admin-tab-pane">
             <h2 style="font-size:17px;margin-bottom:10px;">Withdraw Requests</h2>
             <div class="admin-box">
+              <div class="search-row">
+                <input type="text" id="wdrRequestSearchInput" placeholder="Search by Transaction ID or Mobile Number..." oninput="renderAdminWithdrawals()">
+                <button type="button" onclick="renderAdminWithdrawals()"><i class="fas fa-search"></i> Search</button>
+              </div>
               <div id="adminWithdrawalsList">
                 <div class="nav-loading-box"><div class="nav-spinner"></div><span>Loading withdrawal requests...</span></div>
               </div>
             </div>
           </div>
 
-          <!-- Admin Tab 4: Manage Plans (Top ONLY "+ Add Plan" Button; Add/Edit/Delete via Pop-up) -->
+          <!-- Admin Tab 3B: Bank Requests -->
+          <div id="atab-banks" class="admin-tab-pane">
+            <h2 style="font-size:17px;margin-bottom:10px;">Bank Requests</h2>
+            <div class="admin-box">
+              <div class="search-row">
+                <input type="text" id="bankRequestSearchInput" placeholder="Search by Name or Mobile Number..." oninput="renderAdminBankRequests()">
+                <button type="button" onclick="renderAdminBankRequests()"><i class="fas fa-search"></i> Search</button>
+              </div>
+              <div id="adminBankRequestsList">
+                <div class="nav-loading-box"><div class="nav-spinner"></div><span>Loading bank requests...</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Tab 4: Manage Plans -->
           <div id="atab-plans" class="admin-tab-pane">
             <div class="admin-plans-header">
               <h2 style="font-size:17px;color:#0f172a;">Manage Plans</h2>
@@ -2480,26 +2619,28 @@
     </div>
   </div>
 
-  <!-- Scratch Card Pop-up Window (Opens when clicking a New Scratch Card in Grid) -->
+  <!-- Vertical Scratch Card Pop-up Window (Reveal ONLY by Scratching) -->
   <div class="modal-backdrop" id="scratchPopupModal">
-    <div class="modal-box">
-      <button type="button" class="modal-close-x" onclick="closeScratchPopup()" aria-label="Close"><i class="fas fa-times"></i></button>
-      <div class="modal-title" id="scratchPopupTitle">Daily Scratch Card</div>
+    <div class="scratch-modal-box">
+      <button type="button" class="scratch-modal-close" onclick="closeScratchPopup()" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="scratch-modal-header">
+        <div class="scratch-modal-kicker">SmartGrow Reward</div>
+        <div class="scratch-modal-title" id="scratchPopupTitle">Scratch Card</div>
+      </div>
       <div class="scratch-box-wrap">
-        <div class="scratch-card-frame" id="scratchCardFrame">
+        <div class="scratch-card-frame vertical" id="scratchCardFrame">
           <div class="scratch-prize">
-            <div class="sp-badge" id="scratchPrizeBadge">DAILY REWARD</div>
-            <div class="sp-coins" id="scratchPrizeCoins">Scratch!</div>
-            <div class="sp-sub" id="scratchPrizeSub">Your bonus coins are waiting</div>
+            <div class="sp-badge" id="scratchPrizeBadge">MYSTERY REWARD</div>
+            <div class="sp-coins" id="scratchPrizeCoins">•••</div>
+            <div class="sp-sub" id="scratchPrizeSub">Scratch card to see your reward</div>
           </div>
-          <canvas id="scratchCanvas" width="270" height="175"></canvas>
+          <canvas id="scratchCanvas" width="240" height="340"></canvas>
         </div>
-        <div class="scratch-hint" id="scratchHintText">Scratch above with your finger or mouse!</div>
+        <div class="scratch-hint" id="scratchHintText">Swipe your finger across the card to scratch</div>
       </div>
       <div class="modal-actions" style="margin-top:14px;">
-        <button type="button" class="btn-primary" id="btnRevealScratch" onclick="completeScratchReveal()">
-          <i class="fas fa-star"></i> Reveal Card
-        </button>
         <button type="button" class="btn-primary hidden" id="btnScratchDone" onclick="closeScratchPopup()">
           <i class="fas fa-check"></i> Done
         </button>
@@ -2509,9 +2650,9 @@
 
   <!-- Admin Plan Add / Edit Pop-up Window -->
   <div class="modal-backdrop" id="planFormModal">
-    <div class="modal-box" style="text-align:left;">
+    <div class="modal-box" style="text-align:center;">
       <button type="button" class="modal-close-x" onclick="closePlanModal()" aria-label="Close"><i class="fas fa-times"></i></button>
-      <div class="modal-title" id="planModalTitle" style="text-align:left;margin-bottom:14px;">Add New Plan</div>
+      <div class="modal-title" id="planModalTitle" style="text-align:center;margin-bottom:14px;">Add New Plan</div>
       <form id="adminPlanForm" onsubmit="saveAdminPlan(event)">
         <div class="form-group">
           <label for="planPkgAmount">Package Amount (₹)</label>
@@ -2550,7 +2691,7 @@
     // =========================================================
     // CONFIGURATION
     // =========================================================
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx2sE4DfQvJzXiYTd-x1vnCUVVPoqHhXFioriZ3M3eo-WHBdx3eZrrCDmbeJA4nZcQBCg/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyPiYu12LZnO9zcAVpep7iBR4Q8CTnQNRiqZqZswuD2VzayM-Jaf7JXdjMl-HH74PY5Fg/exec";
     const SITE_URL = "https://ranjanlab.github.io/SmartGrow/";
     const PAYMENT_MERCHANT_NAME = "SmartGrow";
     const GOOGLE_CLIENT_ID = "897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com";
@@ -2582,52 +2723,42 @@
       } catch (e) {}
     }
 
-    // ================= PWA INSTALL BANNER (TOP POP-UP) =================
+    // ================= PWA INSTALL =================
     let deferredInstallPrompt = null;
 
     function isStandaloneApp() {
       return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     }
 
-    function showPwaBanner() {
-      if (isStandaloneApp()) return;
-      if (sessionStorage.getItem("sg_pwa_dismissed") === "1") return;
-      const banner = document.getElementById("pwaInstallBanner");
-      if (banner) banner.classList.add("show");
-    }
-
-    function dismissPwaBanner() {
-      const banner = document.getElementById("pwaInstallBanner");
-      if (banner) banner.classList.remove("show");
-      sessionStorage.setItem("sg_pwa_dismissed", "1");
+    function updateInstallButtonsVisibility() {
+      const hide = isStandaloneApp();
+      document.querySelectorAll(".auth-download-btn, .header-install-btn").forEach(btn => {
+        btn.classList.toggle("hidden", hide);
+      });
     }
 
     async function triggerPwaInstall() {
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         try {
-          const choice = await deferredInstallPrompt.userChoice;
-          if (choice && choice.outcome === "accepted") {
-            dismissPwaBanner();
-          }
+          await deferredInstallPrompt.userChoice;
         } catch (e) {}
         deferredInstallPrompt = null;
         return;
       }
 
       const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-      dismissPwaBanner();
       if (isIos) {
         showModal({
           type: "info",
           title: "Install SmartGrow App",
-          html: "Tap the <b>Share</b> button in Safari and select <b>Add to Home Screen</b> to install SmartGrow on your phone."
+          html: "Safari me <b>Share</b> button tap karein aur <b>Add to Home Screen</b> chunein — <b>SmartGrow</b> aapke phone ke app list me aa jayega."
         });
       } else {
         showModal({
           type: "info",
           title: "Install SmartGrow App",
-          html: "Tap your browser menu (<b>⋮</b>) and choose <b>Install app</b> or <b>Add to Home screen</b> for one-tap access."
+          html: "Browser menu (<b>⋮</b>) se <b>Install app</b> ya <b>Add to Home screen</b> tap karein — <b>SmartGrow</b> phone ke app list me install ho jayega."
         });
       }
     }
@@ -2635,36 +2766,90 @@
     window.addEventListener("beforeinstallprompt", function(e) {
       e.preventDefault();
       deferredInstallPrompt = e;
-      showPwaBanner();
+      updateInstallButtonsVisibility();
     });
 
     window.addEventListener("appinstalled", function() {
       deferredInstallPrompt = null;
-      const banner = document.getElementById("pwaInstallBanner");
-      if (banner) banner.classList.remove("show");
+      updateInstallButtonsVisibility();
     });
 
-    // Inject lightweight inline Web App Manifest so browsers recognize SmartGrow with its SVG logo
-    (function injectInlineManifest() {
+    (function setupRupeePngAppIconsAndManifest() {
       try {
-        const svgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='42' fill='url(%23g)'/%3E%3Cpath d='M42 134L78 98l26 22 46-54' fill='none' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M122 66h28v28' fill='none' stroke='%23fde047' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='98' r='7' fill='%23fde047'/%3E%3Ccircle cx='104' cy='120' r='7' fill='%23ffffff'/%3E%3C/svg%3E";
-        const manifest = {
-          name: "SmartGrow - Smart Earning",
-          short_name: "SmartGrow",
-          start_url: "/SmartGrow/",
-          display: "standalone",
-          background_color: "#f4f7f6",
-          theme_color: "#1e293b",
-          icons: [
-            { src: svgIcon, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-            { src: svgIcon, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-        const link = document.createElement("link");
-        link.rel = "manifest";
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
+        function makeRupeePngIcon(size) {
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+
+          const r = size * 0.22;
+          ctx.beginPath();
+          ctx.moveTo(r, 0);
+          ctx.lineTo(size - r, 0);
+          ctx.quadraticCurveTo(size, 0, size, r);
+          ctx.lineTo(size, size - r);
+          ctx.quadraticCurveTo(size, size, size - r, size);
+          ctx.lineTo(r, size);
+          ctx.quadraticCurveTo(0, size, 0, size - r);
+          ctx.lineTo(0, r);
+          ctx.quadraticCurveTo(0, 0, r, 0);
+          ctx.closePath();
+
+          const grad = ctx.createLinearGradient(0, 0, size, size);
+          grad.addColorStop(0, "#0f172a");
+          grad.addColorStop(0.55, "#1d4ed8");
+          grad.addColorStop(1, "#10b981");
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(size * 0.5, size * 0.5, size * 0.34, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255,255,255,0.12)";
+          ctx.fill();
+          ctx.lineWidth = size * 0.028;
+          ctx.strokeStyle = "#fde047";
+          ctx.stroke();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold " + Math.round(size * 0.46) + "px 'Segoe UI', Arial, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("₹", size * 0.5, size * 0.53);
+
+          return canvas.toDataURL("image/png");
+        }
+
+        const icon192 = makeRupeePngIcon(192);
+        const icon512 = makeRupeePngIcon(512);
+
+        const appleIcon = document.getElementById("sgAppleIcon");
+        if (appleIcon) appleIcon.href = icon192;
+
+        const manifestLink = document.getElementById("sgManifestLink");
+        fetch("manifest.json", { cache: "no-store" })
+          .then(res => {
+            if (!res.ok) throw new Error("No manifest.json");
+            return res.json();
+          })
+          .catch(() => {
+            const manifest = {
+              id: "/SmartGrow/",
+              name: "SmartGrow",
+              short_name: "SmartGrow",
+              start_url: "/SmartGrow/",
+              scope: "/SmartGrow/",
+              display: "standalone",
+              orientation: "portrait",
+              background_color: "#f4f7f6",
+              theme_color: "#1e293b",
+              icons: [
+                { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
+                { src: icon512, sizes: "512x512", type: "image/png", purpose: "maskable" }
+              ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+            if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+          });
       } catch (e) {}
     })();
 
@@ -2690,6 +2875,9 @@
       conversionInfo: null,
       plans: [],
       myPackages: [],
+      adminPackages: [],
+      adminWithdrawals: [],
+      adminUsers: [],
       pendingActivationPlan: null,
       editingPlanId: null,
       allTransactions: [],
@@ -2699,6 +2887,7 @@
       todayCard: null,
       activeScratchCard: null,
       scratchRevealed: false,
+      scratchClaiming: false,
       bankMasked: true,
       prevSection: "dashboard",
       currentTxFilter: "ALL",
@@ -2871,9 +3060,7 @@
 
     window.addEventListener("DOMContentLoaded", function() {
       showShimmer();
-
-      // Show top Install App pop-up banner after brief delay if not installed
-      setTimeout(function() { showPwaBanner(); }, 1800);
+      updateInstallButtonsVisibility();
 
       const utrEl = document.getElementById("utrNumberInput");
       if (utrEl) {
@@ -2928,6 +3115,9 @@
       state.conversionInfo = null;
       state.plans = [];
       state.myPackages = [];
+      state.adminPackages = [];
+      state.adminWithdrawals = [];
+      state.adminUsers = [];
       state.allTransactions = [];
       state.referrals = [];
       state.lifetimeEarnedCoins = 0;
@@ -2958,6 +3148,30 @@
         const el = document.getElementById("sentCount");
         if (el) el.innerText = data.notificationsSent;
       }
+    }
+
+    function updateHeaderRewardBadge(count) {
+      const n = Math.max(0, Math.floor(Number(count) || 0));
+      const el = document.getElementById("headerRewardCount");
+      if (!el) return;
+      el.textContent = String(n);
+      el.classList.toggle("show", n > 0);
+    }
+
+    function updateAdminApprovalCounts() {
+      const pkgPending = (state.adminPackages || []).filter(p => String(p.status || "").toLowerCase() === "pending").length;
+      const wdrPending = (state.adminWithdrawals || []).filter(w => String(w.status || "").toLowerCase() === "pending").length;
+      const bankUsers = (state.adminUsers || []).filter(u => {
+        const b = u.bank || {};
+        return !!(b.accountNumber && b.ifsc) || !!b.upi;
+      }).length;
+
+      const pkgEl = document.getElementById("pkgApprovalCount");
+      const wdrEl = document.getElementById("wdrApprovalCount");
+      const bankEl = document.getElementById("bankApprovalCount");
+      if (pkgEl) pkgEl.innerText = pkgPending;
+      if (wdrEl) wdrEl.innerText = wdrPending;
+      if (bankEl) bankEl.innerText = bankUsers;
     }
 
     // ---------------- AUTH FLOW HANDLERS ----------------
@@ -3219,11 +3433,14 @@
       const target = document.getElementById(sectionId);
       if (target) target.classList.add("active");
 
+      const appEl = document.getElementById("appContainer");
       const isHome = sectionId === "dashboard";
-      document.getElementById("appContainer").classList.toggle("no-header", !isHome);
+      const isAdmin = sectionId === "admin";
+      appEl.classList.toggle("no-header", !isHome);
+      appEl.classList.toggle("admin-fullscreen", isAdmin);
 
-      const isPayment = sectionId === "paymentPage";
-      document.getElementById("bottomNav").classList.toggle("hidden", isPayment);
+      const hideBottomNav = sectionId === "paymentPage" || isAdmin;
+      document.getElementById("bottomNav").classList.toggle("hidden", hideBottomNav);
 
       document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
       const bnav = document.getElementById("bnav-" + sectionId);
@@ -3244,6 +3461,7 @@
       if (state.session) {
         document.getElementById("appContainer").classList.remove("hidden");
         hideShimmer();
+        updateInstallButtonsVisibility();
         window.scrollTo({ top: 0, behavior: "auto" });
       }
     }
@@ -3254,7 +3472,11 @@
     }
 
     function navigateTo(sectionId, fromSidebar) {
-      if (sectionId !== "paymentPage" && sectionId !== "withdraw") {
+      const wasInAdmin = state.prevSection === "admin" || document.getElementById("admin").classList.contains("active");
+      if (wasInAdmin && sectionId !== "admin" && state.adminToken) {
+        handleAdminLogout();
+      }
+      if (sectionId !== "paymentPage" && sectionId !== "withdraw" && sectionId !== "admin") {
         state.prevSection = sectionId;
       }
       activateSectionView(sectionId);
@@ -3343,7 +3565,7 @@
       document.getElementById("tempPinBanner").classList.toggle("hidden", !(state.session && state.session.isTempPin));
     }
 
-    function applyUserAndSettingsIfChanged(user, settings, hasUnscratchedCard, rewardsSummary, conversionInfo) {
+    function applyUserAndSettingsIfChanged(user, settings, unscratchedCount, rewardsSummary, conversionInfo) {
       const mergedSettings = settings ? Object.assign({}, state.settings, settings) : state.settings;
       const nextRewardsSummary = rewardsSummary !== undefined ? rewardsSummary : state.rewardsSummary;
       const nextConversionInfo = conversionInfo !== undefined ? conversionInfo : state.conversionInfo;
@@ -3351,7 +3573,7 @@
       const nextSnap = snapshotOf({
         user: user || state.user,
         settings: mergedSettings,
-        hasUnscratchedCard: hasUnscratchedCard,
+        unscratchedCount: unscratchedCount,
         rewardsSummary: nextRewardsSummary,
         conversionInfo: nextConversionInfo
       });
@@ -3366,8 +3588,9 @@
           state.lifetimeEarnedCoins = Number(rewardsSummary.lifetimeReferralCoins || 0);
         }
         syncUserUI();
-        if (typeof hasUnscratchedCard !== "undefined") {
-          document.getElementById("headerRewardDot").classList.toggle("show", !!hasUnscratchedCard);
+        if (typeof unscratchedCount !== "undefined") {
+          const countNum = typeof unscratchedCount === "boolean" ? (unscratchedCount ? 1 : 0) : Number(unscratchedCount || 0);
+          updateHeaderRewardBadge(countNum);
         }
         return true;
       }
@@ -3391,10 +3614,14 @@
         });
         if (!res.success) return;
 
+        const badgeCount = typeof res.unscratchedCount !== "undefined"
+          ? Number(res.unscratchedCount || 0)
+          : (res.hasUnscratchedCard ? 1 : 0);
+
         applyUserAndSettingsIfChanged(
           res.user,
           res.settings,
-          !!res.hasUnscratchedCard,
+          badgeCount,
           res.rewardsSummary,
           res.conversionInfo
         );
@@ -3577,14 +3804,14 @@
       }
     }
 
-    // ---------------- MY PACKAGE ----------------
+    // ---------------- MY PACKAGE (ONLY RUNNING ACTIVE PACKAGES) ----------------
 
     async function loadPackagesPage() {
       if (!state.session) return;
       const box = document.getElementById("myPackagesList");
 
       if (!state.loaded.packages) {
-        if (box) box.innerHTML = navLoaderHtml("Loading your packages...", true);
+        if (box) box.innerHTML = navLoaderHtml("Loading your active packages...", true);
       } else {
         renderMyPackages();
       }
@@ -3626,14 +3853,14 @@
       if (!box) return;
 
       const visible = (state.myPackages || []).filter(item => {
-        const st = String(item.status || "").toLowerCase();
-        return st !== "matured" && st !== "withdrawn";
+        const st = String(item.status || "").trim().toLowerCase();
+        return st === "running" || st === "active";
       });
 
       if (!visible.length) {
         box.innerHTML =
           '<div class="panel-card">' +
-            '<div class="empty-state">No active packages right now.<br><small style="color:#64748b;">Matured packages automatically unlock in your Main Wallet and appear in Transaction History.</small><br><br>' +
+            '<div class="empty-state">No running active packages right now.<br><br>' +
               '<button class="btn-primary" style="max-width:220px;margin:0 auto;" onclick="navigateTo(\'dashboard\')">Browse Popular Plans</button>' +
             '</div>' +
           '</div>';
@@ -3645,37 +3872,12 @@
         const totalRewardFormatted = fmtRs(item.total);
         const totalTenure = Math.max(1, Number(item.tenure) || 1);
         const daysLeft = item.daysLeft !== undefined ? Math.max(0, Number(item.daysLeft)) : totalTenure;
-        const stLow = String(item.status || "Pending").toLowerCase();
-
-        const isRunning = stLow === "running" || stLow === "active";
-        const isFailed = stLow === "failed" || stLow === "rejected";
-
-        let completedDays = 0;
-        let progressPercent = 0;
-        let startDateLabel = "Date:";
+        const completedDays = item.completedDays !== undefined ? Number(item.completedDays) : Math.max(0, Math.min(totalTenure, totalTenure - daysLeft));
+        const progressPercent = Math.round((completedDays / totalTenure) * 100);
         let dateVal = item.startDate || item.createdAt || "-";
         if (dateVal.indexOf(" | ") !== -1) dateVal = dateVal.split(" | ")[0];
-
-        let statusPillHtml = "";
-        let progressRightText = "";
-        let noteText = "";
-
-        if (isRunning) {
-          completedDays = item.completedDays !== undefined ? Number(item.completedDays) : Math.max(0, Math.min(totalTenure, totalTenure - daysLeft));
-          progressPercent = Math.round((completedDays / totalTenure) * 100);
-          startDateLabel = "Start:";
-          statusPillHtml = '<span class="my-pkg-days-pill"><i class="fas fa-sync-alt"></i> Running</span>';
-          progressRightText = daysLeft + " " + (daysLeft === 1 ? "Day" : "Days") + " Left";
-          noteText = '<i class="fas fa-circle-info" style="color:#2563eb;"></i> After ' + daysLeft + ' more ' + (daysLeft === 1 ? 'day' : 'days') + ', Total Reward <b>' + totalRewardFormatted + '</b> will automatically unlock for withdrawal in your Main Wallet.';
-        } else if (isFailed) {
-          statusPillHtml = '<span class="my-pkg-days-pill failed"><i class="fas fa-times-circle"></i> Failed</span>';
-          progressRightText = totalTenure + " Days";
-          noteText = '<i class="fas fa-times-circle" style="color:#dc2626;"></i> This package activation request was rejected by admin.';
-        } else {
-          statusPillHtml = '<span class="my-pkg-days-pill process"><i class="fas fa-clock"></i> Process</span>';
-          progressRightText = totalTenure + " Days Left";
-          noteText = '<i class="fas fa-clock" style="color:#d97706;"></i> Waiting for admin UTR verification. Daily earnings start once approved.';
-        }
+        const progressRightText = daysLeft + " " + (daysLeft === 1 ? "Day" : "Days") + " Left";
+        const noteText = '<i class="fas fa-circle-info" style="color:#2563eb;"></i> After ' + daysLeft + ' more ' + (daysLeft === 1 ? 'day' : 'days') + ', Total Reward <b>' + totalRewardFormatted + '</b> will automatically unlock for withdrawal in your Main Wallet.';
 
         return '<div class="popular-plan-card">' +
           '<div class="popular-plan-top" style="margin-bottom:10px;">' +
@@ -3690,11 +3892,11 @@
           '</div>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed #cbd5e1;">' +
             '<span class="popular-return-tag">Daily rewards: <strong>' + dailyText + '</strong></span>' +
-            '<span class="popular-return-tag">' + startDateLabel + ' <strong>' + escapeHtml(dateVal) + '</strong></span>' +
+            '<span class="popular-return-tag">Start: <strong>' + escapeHtml(dateVal) + '</strong></span>' +
           '</div>' +
           '<div class="popular-bottom-row">' +
             '<div class="daily-inline-pill"><span>Total Reward</span><strong>' + totalRewardFormatted + '</strong></div>' +
-            statusPillHtml +
+            '<span class="my-pkg-days-pill"><i class="fas fa-sync-alt"></i> Running</span>' +
           '</div>' +
           '<div class="pkg-progress-wrap">' +
             '<div class="pkg-progress-meta"><span>Progress (' + completedDays + '/' + totalTenure + ' Days)</span><strong>' + progressRightText + '</strong></div>' +
@@ -3705,7 +3907,7 @@
       }).join("");
     }
 
-    // ---------------- REWARDS: GRID VIEW + POP-UP SCRATCH CARD ----------------
+    // ---------------- REWARDS ----------------
 
     async function openRewardsPage() {
       navigateTo("rewards");
@@ -3726,10 +3928,16 @@
         });
         if (!res.success) return;
 
+        const cardsTmp = Array.isArray(res.history) ? res.history.slice() : [];
+        if (res.todayCard && !cardsTmp.some(c => String(c.cardId) === String(res.todayCard.cardId))) {
+          cardsTmp.unshift(res.todayCard);
+        }
+        const unscratchedCount = cardsTmp.filter(c => String(c.status || "").toUpperCase() === "UNSCRATCHED").length;
+
         applyUserAndSettingsIfChanged(
           res.user,
           res.settings,
-          res.todayCard && res.todayCard.status === "UNSCRATCHED",
+          unscratchedCount,
           res.rewardsSummary,
           res.conversionInfo
         );
@@ -3775,7 +3983,7 @@
           badge.textContent = "All Scratched";
         }
       }
-      document.getElementById("headerRewardDot").classList.toggle("show", unscratchedCount > 0);
+      updateHeaderRewardBadge(unscratchedCount);
 
       if (!cards.length) {
         gridBox.innerHTML = '<div class="empty-state">No scratch cards yet. Check back tomorrow!</div>';
@@ -3788,7 +3996,7 @@
 
         if (isNew) {
           return '<div class="scratch-tile unscratched" onclick="openScratchPopup(\'' + escapeHtml(c.cardId) + '\')" role="button" tabindex="0">' +
-            '<div class="st-icon-circle"><i class="fas fa-gift"></i></div>' +
+            '<div class="st-icon-circle"><i class="fas fa-coins"></i></div>' +
             '<div class="st-tile-title">New Card</div>' +
             '<div class="st-tile-sub">' + escapeHtml(dateLabel) + '</div>' +
             '<span class="st-tile-pill">Tap to Scratch</span>' +
@@ -3810,17 +4018,16 @@
 
       state.activeScratchCard = card;
       state.scratchRevealed = false;
+      state.scratchClaiming = false;
 
       document.getElementById("scratchPopupTitle").textContent = "Daily Scratch Card";
-      document.getElementById("scratchPrizeBadge").textContent = "DAILY REWARD";
-      document.getElementById("scratchPrizeCoins").textContent = "Scratch!";
-      document.getElementById("scratchPrizeSub").textContent = "Your bonus coins are waiting to unlock";
-      document.getElementById("scratchHintText").textContent = "Scratch above with your finger or mouse!";
+      document.getElementById("scratchPrizeBadge").textContent = "MYSTERY REWARD";
+      document.getElementById("scratchPrizeCoins").textContent = "•••";
+      document.getElementById("scratchPrizeSub").textContent = "Scratch card to see your reward";
+      document.getElementById("scratchHintText").textContent = "Swipe your finger across the card to scratch";
 
       const canvas = document.getElementById("scratchCanvas");
       canvas.classList.remove("hidden");
-      document.getElementById("btnRevealScratch").classList.remove("hidden");
-      document.getElementById("btnRevealScratch").disabled = false;
       document.getElementById("btnScratchDone").classList.add("hidden");
 
       document.getElementById("scratchPopupModal").classList.add("active");
@@ -3830,6 +4037,7 @@
     function closeScratchPopup() {
       document.getElementById("scratchPopupModal").classList.remove("active");
       state.activeScratchCard = null;
+      state.scratchClaiming = false;
     }
 
     function setupScratchCanvas() {
@@ -3840,21 +4048,27 @@
 
       ctx.globalCompositeOperation = "source-over";
       const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#1e293b");
-      grad.addColorStop(0.5, "#3b82f6");
-      grad.addColorStop(1, "#1e293b");
+      grad.addColorStop(0, "#1d4ed8");
+      grad.addColorStop(0.5, "#0f172a");
+      grad.addColorStop(1, "#059669");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
+      ctx.strokeStyle = "rgba(253, 224, 71, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(12, 12, w - 24, h - 24);
+
       ctx.fillStyle = "#fde047";
-      ctx.font = "bold 20px Segoe UI, sans-serif";
+      ctx.font = "900 22px Segoe UI, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("SCRATCH HERE", w / 2, h / 2 - 4);
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "13px Segoe UI, sans-serif";
-      ctx.fillText("Daily Bonus Coins", w / 2, h / 2 + 20);
+      ctx.fillText("SCRATCH", w / 2, h / 2 - 10);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 13px Segoe UI, sans-serif";
+      ctx.fillText("Hold & Swipe to Reveal", w / 2, h / 2 + 18);
 
       let drawing = false;
+      let scratchedOnce = false;
+
       function getPos(e) {
         const rect = canvas.getBoundingClientRect();
         const pt = e.touches ? e.touches[0] : e;
@@ -3869,8 +4083,12 @@
         const pos = getPos(e);
         ctx.globalCompositeOperation = "destination-out";
         ctx.beginPath();
-        ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+        ctx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
         ctx.fill();
+        if (!scratchedOnce) {
+          scratchedOnce = true;
+          claimScratchCardReward();
+        }
         checkScratchPercentage(ctx, w, h);
       }
 
@@ -3890,19 +4108,21 @@
       for (let i = 3; i < pixels.length; i += 16) {
         if (pixels[i] < 128) cleared++;
       }
-      if (cleared / (total / 4) > 0.35) {
-        completeScratchReveal();
+      if (cleared / (total / 4) > 0.32) {
+        state.scratchRevealed = true;
+        document.getElementById("scratchCanvas").classList.add("hidden");
+        if (state.activeScratchCard && state.activeScratchCard._claimedAmount !== undefined) {
+          document.getElementById("btnScratchDone").classList.remove("hidden");
+        }
       }
     }
 
-    async function completeScratchReveal() {
+    async function claimScratchCardReward() {
       const card = state.activeScratchCard;
-      if (state.scratchRevealed || !card || String(card.status).toUpperCase() === "SCRATCHED") return;
-      state.scratchRevealed = true;
+      if (!card || state.scratchClaiming || card._claimedAmount !== undefined) return;
+      state.scratchClaiming = true;
 
-      const revealBtn = document.getElementById("btnRevealScratch");
-      revealBtn.disabled = true;
-      revealBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Revealing...';
+      document.getElementById("scratchHintText").textContent = "Unlocking your reward...";
 
       try {
         const res = await apiCall({
@@ -3917,26 +4137,30 @@
           return;
         }
 
-        applyUserAndSettingsIfChanged(res.user, null, false, res.rewardsSummary, res.conversionInfo);
+        const rewardCoins = Number(res.rewardCoins || 0);
+        card._claimedAmount = rewardCoins;
+
         state.todayCard = res.todayCard;
         state.scratchHistory = res.history || [];
+        const cardsTmp = state.scratchHistory.slice();
+        if (state.todayCard && !cardsTmp.some(c => String(c.cardId) === String(state.todayCard.cardId))) {
+          cardsTmp.unshift(state.todayCard);
+        }
+        const remUnscratched = cardsTmp.filter(c => String(c.status || "").toUpperCase() === "UNSCRATCHED").length;
+
+        applyUserAndSettingsIfChanged(res.user, null, remUnscratched, res.rewardsSummary, res.conversionInfo);
         state.snapshots.rewards = snapshotOf({ todayCard: state.todayCard, history: state.scratchHistory });
         state.snapshots.transactions = "";
         renderScratchGridUI();
 
-        document.getElementById("scratchCanvas").classList.add("hidden");
-        document.getElementById("scratchPrizeBadge").textContent = "CONGRATULATIONS!";
-        document.getElementById("scratchPrizeCoins").textContent = "+" + res.rewardCoins + " Coins";
+        document.getElementById("scratchPrizeBadge").textContent = "REWARD WON";
+        document.getElementById("scratchPrizeCoins").textContent = "+" + rewardCoins + " Coins";
         document.getElementById("scratchPrizeSub").textContent = "Added to your Available Coins!";
-        document.getElementById("scratchHintText").textContent = "Your next Daily Scratch Card unlocks tomorrow at 12:00 AM (IST).";
-        revealBtn.classList.add("hidden");
+        document.getElementById("scratchHintText").textContent = "Scratch more to reveal the full card";
         document.getElementById("btnScratchDone").classList.remove("hidden");
       } catch (e) {
-        state.scratchRevealed = false;
-        showModal({ type: "err", title: "Error", html: escapeHtml(e.message) });
-      } finally {
-        revealBtn.disabled = false;
-        revealBtn.innerHTML = '<i class="fas fa-star"></i> Reveal Card';
+        state.scratchClaiming = false;
+        document.getElementById("scratchHintText").textContent = "Network error. Swipe again to retry.";
       }
     }
 
@@ -3988,15 +4212,16 @@
 
     // ---------------- WITHDRAW PAGE ----------------
 
+    function toggleWithdrawInfo() {
+      const box = document.getElementById("wdrInfoBox");
+      if (box) box.classList.toggle("hidden");
+    }
+
     function openWithdrawPage() {
       syncUserUI();
 
-      const avail = getUserWithdrawable(state.user);
-      const minW = state.settings.minWithdrawMain || 10;
-
       document.getElementById("wdrAmountInput").value = "";
-      document.getElementById("wdrAmountLabel").textContent =
-        "Withdrawal Amount (Eligible: " + fmtRs(avail) + ", Min: ₹" + minW + ")";
+      document.getElementById("wdrInfoBox").classList.add("hidden");
       document.getElementById("wdrSumChargeLbl").textContent =
         "Withdrawal Charge (" + (state.settings.withdrawChargePercent || 0) + "%)";
 
@@ -4023,8 +4248,32 @@
     function updateWithdrawPreview() {
       hideErr("wdrInlineErr");
       const btn = document.getElementById("btnSubmitWithdraw");
-      const raw = Number(document.getElementById("wdrAmountInput").value);
+      const summaryBox = document.getElementById("wdrSummaryBox");
+      const hintEl = document.getElementById("wdrAmountHint");
+      const rawStr = String(document.getElementById("wdrAmountInput").value || "").trim();
+      const raw = Number(rawStr);
       const amount = isNaN(raw) || raw < 0 ? 0 : raw;
+
+      const eligibleAvail = getUserWithdrawable(state.user);
+      const minW = state.settings.minWithdrawMain || 10;
+
+      if (!rawStr || amount <= 0) {
+        if (hintEl) {
+          hintEl.textContent = "";
+          hintEl.classList.remove("show");
+        }
+        if (summaryBox) summaryBox.classList.add("hidden");
+        btn.disabled = true;
+        return;
+      }
+
+      if (hintEl) {
+        hintEl.textContent = "Eligible: " + fmtRs(eligibleAvail) + " • Min: ₹" + minW;
+        hintEl.classList.add("show");
+      }
+
+      if (summaryBox) summaryBox.classList.remove("hidden");
+
       const chargePct = Number(state.settings.withdrawChargePercent) || 0;
       const chargeAmt = Math.round(((amount * chargePct) / 100 + Number.EPSILON) * 100) / 100;
       const netAmt = Math.max(0, Math.round((amount - chargeAmt + Number.EPSILON) * 100) / 100);
@@ -4032,11 +4281,6 @@
       document.getElementById("wdrSumAmt").textContent = fmtRs(amount);
       document.getElementById("wdrSumCharge").textContent = "- " + fmtRs(chargeAmt);
       document.getElementById("wdrSumNet").textContent = fmtRs(netAmt);
-
-      if (amount <= 0) { btn.disabled = true; return; }
-
-      const eligibleAvail = getUserWithdrawable(state.user);
-      const minW = state.settings.minWithdrawMain || 10;
 
       if (amount < minW) {
         showErr("wdrInlineErr", "Minimum withdrawal is ₹" + minW + ".");
@@ -4341,7 +4585,7 @@
           const changed = applyUserAndSettingsIfChanged(
             res.user,
             res.settings,
-            !!res.hasUnscratchedCard,
+            undefined,
             res.rewardsSummary,
             res.conversionInfo
           );
@@ -4504,17 +4748,41 @@
       });
     }
 
-    // ---------------- ADMIN PANEL (AUTH GATE + POP-UP PLAN CRUD + DAILY TRIGGER) ----------------
+    // ---------------- ADMIN PANEL ----------------
 
     function openAdminPanelSection() {
-      syncAdminGateUI();
       if (state.adminToken) {
-        loadAdminData();
-      } else {
-        hideErr("errAdminLogin");
-        document.getElementById("adminLoginUserId").value = "";
-        document.getElementById("adminLoginPassword").value = "";
+        const oldToken = state.adminToken;
+        state.adminToken = "";
+        apiCall({ action: "adminLogout", adminToken: oldToken }).catch(() => {});
       }
+      lockAdminPanelUI("");
+      document.getElementById("adminLoginUserId").value = "";
+      document.getElementById("adminLoginPassword").value = "";
+    }
+
+    function exitAdminPanel() {
+      const targetSection = state.prevSection || "dashboard";
+      if (!state.adminToken) {
+        navigateTo(targetSection);
+        return;
+      }
+      showModal({
+        type: "info",
+        title: "Exit Admin Panel?",
+        html: "Admin Panel se bahar jaane par aapka Admin session auto-logout ho jayega.",
+        buttons: [
+          { label: "Cancel", className: "btn-outline" },
+          {
+            label: "Logout & Exit",
+            className: "btn-primary",
+            onClick: () => {
+              handleAdminLogout();
+              navigateTo(targetSection);
+            }
+          }
+        ]
+      });
     }
 
     function syncAdminGateUI() {
@@ -4566,29 +4834,6 @@
       }
     }
 
-    async function triggerDailyEarnings() {
-      if (!state.adminToken) return;
-      showActionLoader("Running daily earnings...");
-      try {
-        const res = await apiCall({ action: "runDailyEarnings", adminToken: state.adminToken });
-        if (!res.success) return showModal({ type: "err", title: "Trigger Failed", html: escapeHtml(res.message || "Unable to run daily earnings.") });
-        showModal({
-          type: "ok",
-          title: "Daily Earnings Completed",
-          html:
-            '<div class="detail-row"><span>Date</span><b>' + escapeHtml(res.dateKey || "-") + '</b></div>' +
-            '<div class="detail-row"><span>Credited Packages</span><b>' + (res.creditedPackages || 0) + '</b></div>' +
-            '<div class="detail-row"><span>Matured Packages</span><b>' + (res.maturedPackages || 0) + '</b></div>' +
-            '<div class="detail-row"><span>Skipped</span><b>' + (res.skippedPackages || 0) + '</b></div>' +
-            '<div class="detail-row"><span>Total Credited</span><b>' + fmtRs(res.totalAmountCredited || 0) + '</b></div>'
-        });
-      } catch (err) {
-        showModal({ type: "err", title: "Error", html: escapeHtml(err.message) });
-      } finally {
-        hideActionLoader();
-      }
-    }
-
     function applyAdminResponse(res, forceRender) {
       if (res.settings) {
         state.settings = Object.assign({}, state.settings, res.settings);
@@ -4608,29 +4853,35 @@
       if (res.stats) updateStatsUI(res.stats);
 
       const searchVal = (document.getElementById("adminUserSearchInput").value || "").trim();
-      if (!searchVal && Array.isArray(res.users)) {
+      if (Array.isArray(res.users)) {
+        state.adminUsers = res.users;
         const usrSnap = snapshotOf(res.users);
-        if (forceRender || usrSnap !== state.snapshots.adminUsers) {
+        if (!searchVal && (forceRender || usrSnap !== state.snapshots.adminUsers)) {
           state.snapshots.adminUsers = usrSnap;
           renderAdminUsersList(res.users);
         }
+        renderAdminBankRequests();
       }
 
       if (Array.isArray(res.pendingPackages)) {
+        state.adminPackages = res.pendingPackages;
         const pkgSnap = snapshotOf(res.pendingPackages);
         if (forceRender || pkgSnap !== state.snapshots.adminPackages) {
           state.snapshots.adminPackages = pkgSnap;
-          renderAdminPackageRequests(res.pendingPackages);
+          renderAdminPackageRequests();
         }
       }
 
       if (Array.isArray(res.withdrawals)) {
+        state.adminWithdrawals = res.withdrawals;
         const wdrSnap = snapshotOf(res.withdrawals);
         if (forceRender || wdrSnap !== state.snapshots.adminWithdrawals) {
           state.snapshots.adminWithdrawals = wdrSnap;
-          renderAdminWithdrawals(res.withdrawals);
+          renderAdminWithdrawals();
         }
       }
+
+      updateAdminApprovalCounts();
     }
 
     function handleAdminLogout() {
@@ -4777,10 +5028,24 @@
       }
     }
 
-    function renderAdminPackageRequests(list) {
+    function renderAdminPackageRequests(listOverride) {
       const box = document.getElementById("adminPackageRequestsList");
-      if (!list || !list.length) {
-        box.innerHTML = '<div class="empty-state">No pending package requests.</div>';
+      if (!box) return;
+      const sourceList = Array.isArray(listOverride) ? listOverride : (state.adminPackages || []);
+      const qEl = document.getElementById("pkgRequestSearchInput");
+      const q = (qEl ? qEl.value : "").trim().toLowerCase();
+      const qDigits = q.replace(/\D/g, "");
+
+      const list = q
+        ? sourceList.filter(p => {
+            const utr = String(p.utr || "").toLowerCase();
+            const mob = String(p.mobile || "").toLowerCase();
+            return utr.indexOf(q) !== -1 || mob.indexOf(q) !== -1 || (qDigits && mob.indexOf(qDigits) !== -1);
+          })
+        : sourceList;
+
+      if (!list.length) {
+        box.innerHTML = '<div class="empty-state">' + (q ? 'No matching package requests found.' : 'No pending package requests.') + '</div>';
         return;
       }
       box.innerHTML = list.map(p => {
@@ -4813,7 +5078,9 @@
         const res = await apiCall({ action: "processPackageRequest", adminToken: state.adminToken, entryId, decision });
         if (!res.success) return showModal({ type: "err", title: "Error", html: escapeHtml(res.message) });
         const pkgs = res.pendingPackages || [];
+        state.adminPackages = pkgs;
         state.snapshots.adminPackages = snapshotOf(pkgs);
+        updateAdminApprovalCounts();
         renderAdminPackageRequests(pkgs);
         showModal({ type: "ok", title: "Updated!", html: escapeHtml(res.message) });
       } catch (e) {
@@ -4821,6 +5088,47 @@
       } finally {
         hideActionLoader();
       }
+    }
+
+    function renderAdminBankRequests() {
+      const box = document.getElementById("adminBankRequestsList");
+      if (!box) return;
+      const qEl = document.getElementById("bankRequestSearchInput");
+      const q = (qEl ? qEl.value : "").trim().toLowerCase();
+      const qDigits = q.replace(/\D/g, "");
+
+      const bankUsers = (state.adminUsers || []).filter(u => {
+        const b = u.bank || {};
+        return !!(b.accountNumber && b.ifsc) || !!b.upi;
+      });
+
+      const list = q
+        ? bankUsers.filter(u => {
+            const name = String(u.name || "").toLowerCase();
+            const mob = String(u.mobile || "").toLowerCase();
+            return name.indexOf(q) !== -1 || mob.indexOf(q) !== -1 || (qDigits && mob.indexOf(qDigits) !== -1);
+          })
+        : bankUsers;
+
+      if (!list.length) {
+        box.innerHTML = '<div class="empty-state">' + (q ? 'No matching bank records found.' : 'No bank details submitted yet.') + '</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(u => {
+        const b = u.bank || {};
+        return '<div class="wdr-admin-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<b>' + escapeHtml(u.name || "User") + ' (+91 ' + escapeHtml(u.mobile) + ')</b>' +
+            '<span class="status-badge st-approved">Verified</span>' +
+          '</div>' +
+          '<div class="tx-meta">' +
+            'Bank: <b>' + escapeHtml(b.bankName || "-") + '</b> &bull; Holder: <b>' + escapeHtml(b.accountName || "-") + '</b><br>' +
+            'A/C: <b>' + escapeHtml(b.accountNumber || "-") + '</b> &bull; IFSC: <b>' + escapeHtml(b.ifsc || "-") + '</b>' +
+            (b.upi ? ('<br>UPI: <b>' + escapeHtml(b.upi) + '</b>') : '') +
+          '</div>' +
+        '</div>';
+      }).join("");
     }
 
     // Admin Plans List + Pop-up Add / Edit / Delete
@@ -5036,12 +5344,14 @@
       if (!state.adminToken) return;
       const box = document.getElementById("adminWithdrawalsList");
       const pkgBox = document.getElementById("adminPackageRequestsList");
+      const bankBox = document.getElementById("adminBankRequestsList");
       const usrBox = document.getElementById("adminUsersResultList");
       const plnBox = document.getElementById("adminPlansList");
 
       if (!state.loaded.admin) {
         if (box) box.innerHTML = navLoaderHtml("Loading withdrawal requests...", false);
         if (pkgBox) pkgBox.innerHTML = navLoaderHtml("Loading package requests...", false);
+        if (bankBox) bankBox.innerHTML = navLoaderHtml("Loading bank requests...", false);
         if (usrBox) usrBox.innerHTML = navLoaderHtml("Loading registered users...", false);
         if (plnBox) plnBox.innerHTML = navLoaderHtml("Loading plans...", false);
       }
@@ -5065,15 +5375,30 @@
         if (!state.loaded.admin) {
           if (box) box.innerHTML = '<div class="empty-state">Error loading requests.</div>';
           if (pkgBox) pkgBox.innerHTML = '<div class="empty-state">Error loading package requests.</div>';
+          if (bankBox) bankBox.innerHTML = '<div class="empty-state">Error loading bank requests.</div>';
           if (usrBox) usrBox.innerHTML = '<div class="empty-state">Error loading users.</div>';
         }
       }
     }
 
-    function renderAdminWithdrawals(list) {
+    function renderAdminWithdrawals(listOverride) {
       const box = document.getElementById("adminWithdrawalsList");
+      if (!box) return;
+      const sourceList = Array.isArray(listOverride) ? listOverride : (state.adminWithdrawals || []);
+      const qEl = document.getElementById("wdrRequestSearchInput");
+      const q = (qEl ? qEl.value : "").trim().toLowerCase();
+      const qDigits = q.replace(/\D/g, "");
+
+      const list = q
+        ? sourceList.filter(w => {
+            const txId = String(w.transactionId || "").toLowerCase();
+            const mob = String(w.mobile || "").toLowerCase();
+            return txId.indexOf(q) !== -1 || mob.indexOf(q) !== -1 || (qDigits && mob.indexOf(qDigits) !== -1);
+          })
+        : sourceList;
+
       if (!list.length) {
-        box.innerHTML = '<div class="empty-state">No withdrawal requests yet.</div>';
+        box.innerHTML = '<div class="empty-state">' + (q ? 'No matching withdrawal requests found.' : 'No withdrawal requests yet.') + '</div>';
         return;
       }
       box.innerHTML = list.map(w => {
@@ -5108,7 +5433,9 @@
         const res = await apiCall({ action: "processWithdrawal", adminToken: state.adminToken, transactionId: txId, decision });
         if (!res.success) return showModal({ type: "err", title: "Error", html: escapeHtml(res.message) });
         const wdrs = res.withdrawals || [];
+        state.adminWithdrawals = wdrs;
         state.snapshots.adminWithdrawals = snapshotOf(wdrs);
+        updateAdminApprovalCounts();
         renderAdminWithdrawals(wdrs);
         showModal({ type: "ok", title: "Updated!", html: escapeHtml(res.message) });
       } catch (e) {
