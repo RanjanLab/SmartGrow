@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1e293b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SmartGrow">
   <title>SmartGrow - Smart Earning</title>
+
+  <!-- Inline Professional SVG Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='42' fill='url(%23g)'/%3E%3Cpath d='M42 134L78 98l26 22 46-54' fill='none' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M122 66h28v28' fill='none' stroke='%23fde047' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='98' r='7' fill='%23fde047'/%3E%3Ccircle cx='104' cy='120' r='7' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='42' fill='url(%23g)'/%3E%3Cpath d='M42 134L78 98l26 22 46-54' fill='none' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M122 66h28v28' fill='none' stroke='%23fde047' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='98' r='7' fill='%23fde047'/%3E%3Ccircle cx='104' cy='120' r='7' fill='%23ffffff'/%3E%3C/svg%3E">
+
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Google Identity Services (Continue with Google Name + Email Fetch) -->
@@ -12,6 +21,7 @@
   <!-- ONESIGNAL SDK INTEGRATION -->
   <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
   <script>
+    window.sgOneSignalId = "";
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     OneSignalDeferred.push(async function(OneSignal) {
       await OneSignal.init({
@@ -36,6 +46,29 @@
           }
         }
       });
+
+      function captureAndSyncPushId() {
+        try {
+          const sub = OneSignal.User && OneSignal.User.PushSubscription;
+          const id = (sub && sub.id) ? String(sub.id).trim() : "";
+          if (id && id !== "null" && id !== "undefined" && id.length >= 8) {
+            window.sgOneSignalId = id;
+            if (typeof syncPushIdToBackend === "function") {
+              syncPushIdToBackend(id);
+            }
+          }
+        } catch (err) {
+          console.warn("OneSignal ID read warning:", err);
+        }
+      }
+
+      captureAndSyncPushId();
+
+      if (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.addEventListener) {
+        OneSignal.User.PushSubscription.addEventListener("change", function() {
+          captureAndSyncPushId();
+        });
+      }
 
       const isOptedIn = !!(
         OneSignal.User &&
@@ -68,6 +101,100 @@
       overflow-x: hidden;
     }
     .hidden { display: none !important; }
+
+    /* ================= TOP APP INSTALL POP-UP BANNER ================= */
+    #pwaInstallBanner {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translate(-50%, -160%);
+      width: calc(100% - 24px);
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 4000;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22), 0 4px 10px rgba(37, 99, 235, 0.12);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #pwaInstallBanner.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .pwa-logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pwa-logo-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .pwa-banner-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .pwa-banner-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pwa-banner-sub {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+    .pwa-banner-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .pwa-btn-install {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+    }
+    .pwa-btn-install:active { transform: scale(0.96); }
+    .pwa-btn-later {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
     /* ================= SHIMMER LOADING SCREEN ================= */
     #shimmerLoader {
@@ -1440,6 +1567,36 @@
 </head>
 <body>
 
+  <!-- ================= TOP APP INSTALL POP-UP BANNER ================= -->
+  <div id="pwaInstallBanner" role="dialog" aria-label="Install SmartGrow App">
+    <div class="pwa-logo-box">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" aria-hidden="true">
+        <defs>
+          <linearGradient id="sgLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="55%" stop-color="#1d4ed8"/>
+            <stop offset="100%" stop-color="#10b981"/>
+          </linearGradient>
+        </defs>
+        <rect width="192" height="192" rx="42" fill="url(#sgLogoGrad)"/>
+        <path d="M42 134L78 98l26 22 46-54" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M122 66h28v28" fill="none" stroke="#fde047" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="78" cy="98" r="7" fill="#fde047"/>
+        <circle cx="104" cy="120" r="7" fill="#ffffff"/>
+      </svg>
+    </div>
+    <div class="pwa-banner-info">
+      <div class="pwa-banner-title">Install SmartGrow App</div>
+      <div class="pwa-banner-sub">Fast access, daily scratch cards &amp; instant alerts!</div>
+    </div>
+    <div class="pwa-banner-actions">
+      <button type="button" class="pwa-btn-install" id="btnPwaInstall" onclick="triggerPwaInstall()">
+        <i class="fas fa-download"></i> Install
+      </button>
+      <button type="button" class="pwa-btn-later" onclick="dismissPwaBanner()">Later</button>
+    </div>
+  </div>
+
   <!-- ================= SHIMMER LOADING SCREEN ================= -->
   <div id="shimmerLoader">
     <div class="shimmer-header">
@@ -2206,6 +2363,15 @@
             </div>
 
             <div class="admin-box">
+              <div class="panel-title" style="margin-bottom:8px;">
+                <span><i class="fas fa-bolt" style="color:#10b981;"></i> Daily Earnings Trigger</span>
+              </div>
+              <button type="button" class="btn-send" style="background:#10b981;" onclick="triggerDailyEarnings()">
+                <i class="fas fa-play"></i> Run Daily Earnings Now
+              </button>
+            </div>
+
+            <div class="admin-box">
               <div class="panel-title">
                 <span><i class="fas fa-magnifying-glass" style="color:#2563eb;"></i> Search Registered Users</span>
               </div>
@@ -2384,10 +2550,123 @@
     // =========================================================
     // CONFIGURATION
     // =========================================================
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyPiYu12LZnO9zcAVpep7iBR4Q8CTnQNRiqZqZswuD2VzayM-Jaf7JXdjMl-HH74PY5Fg/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx2sE4DfQvJzXiYTd-x1vnCUVVPoqHhXFioriZ3M3eo-WHBdx3eZrrCDmbeJA4nZcQBCg/exec";
     const SITE_URL = "https://ranjanlab.github.io/SmartGrow/";
     const PAYMENT_MERCHANT_NAME = "SmartGrow";
     const GOOGLE_CLIENT_ID = "897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com";
+
+    // ================= ONESIGNAL PUSH ID HELPERS =================
+    function getCurrentOneSignalId() {
+      const id = String(window.sgOneSignalId || "").trim();
+      if (!id || id === "null" || id === "undefined" || id.length < 8) return "";
+      return id;
+    }
+
+    async function syncPushIdToBackend(subId) {
+      const id = String(subId || getCurrentOneSignalId()).trim();
+      if (!id) return;
+      const payload = { action: "savePushId", oneSignalId: id };
+      let hasSession = false;
+      if (state && state.session && state.session.mobile && state.session.token) {
+        payload.mobile = state.session.mobile;
+        payload.token = state.session.token;
+        hasSession = true;
+      }
+      if (state && state.adminToken) {
+        payload.adminToken = state.adminToken;
+        hasSession = true;
+      }
+      if (!hasSession) return;
+      try {
+        await apiCall(payload);
+      } catch (e) {}
+    }
+
+    // ================= PWA INSTALL BANNER (TOP POP-UP) =================
+    let deferredInstallPrompt = null;
+
+    function isStandaloneApp() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+
+    function showPwaBanner() {
+      if (isStandaloneApp()) return;
+      if (sessionStorage.getItem("sg_pwa_dismissed") === "1") return;
+      const banner = document.getElementById("pwaInstallBanner");
+      if (banner) banner.classList.add("show");
+    }
+
+    function dismissPwaBanner() {
+      const banner = document.getElementById("pwaInstallBanner");
+      if (banner) banner.classList.remove("show");
+      sessionStorage.setItem("sg_pwa_dismissed", "1");
+    }
+
+    async function triggerPwaInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        try {
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            dismissPwaBanner();
+          }
+        } catch (e) {}
+        deferredInstallPrompt = null;
+        return;
+      }
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      dismissPwaBanner();
+      if (isIos) {
+        showModal({
+          type: "info",
+          title: "Install SmartGrow App",
+          html: "Tap the <b>Share</b> button in Safari and select <b>Add to Home Screen</b> to install SmartGrow on your phone."
+        });
+      } else {
+        showModal({
+          type: "info",
+          title: "Install SmartGrow App",
+          html: "Tap your browser menu (<b>⋮</b>) and choose <b>Install app</b> or <b>Add to Home screen</b> for one-tap access."
+        });
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", function(e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      showPwaBanner();
+    });
+
+    window.addEventListener("appinstalled", function() {
+      deferredInstallPrompt = null;
+      const banner = document.getElementById("pwaInstallBanner");
+      if (banner) banner.classList.remove("show");
+    });
+
+    // Inject lightweight inline Web App Manifest so browsers recognize SmartGrow with its SVG logo
+    (function injectInlineManifest() {
+      try {
+        const svgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='42' fill='url(%23g)'/%3E%3Cpath d='M42 134L78 98l26 22 46-54' fill='none' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M122 66h28v28' fill='none' stroke='%23fde047' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='98' r='7' fill='%23fde047'/%3E%3Ccircle cx='104' cy='120' r='7' fill='%23ffffff'/%3E%3C/svg%3E";
+        const manifest = {
+          name: "SmartGrow - Smart Earning",
+          short_name: "SmartGrow",
+          start_url: "/SmartGrow/",
+          display: "standalone",
+          background_color: "#f4f7f6",
+          theme_color: "#1e293b",
+          icons: [
+            { src: svgIcon, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+            { src: svgIcon, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    })();
 
     // App State
     let state = {
@@ -2593,6 +2872,9 @@
     window.addEventListener("DOMContentLoaded", function() {
       showShimmer();
 
+      // Show top Install App pop-up banner after brief delay if not installed
+      setTimeout(function() { showPwaBanner(); }, 1800);
+
       const utrEl = document.getElementById("utrNumberInput");
       if (utrEl) {
         utrEl.addEventListener("input", function() {
@@ -2797,7 +3079,8 @@
           name: document.getElementById("regNameInput").value.trim(),
           email: document.getElementById("regEmailInput").value.trim(),
           pin: pin,
-          referralCode: document.getElementById("regRefInput").value.trim().toUpperCase()
+          referralCode: document.getElementById("regRefInput").value.trim().toUpperCase(),
+          oneSignalId: getCurrentOneSignalId()
         });
 
         if (!res.success) return showErr("errRegPin", res.message || "Registration failed.");
@@ -2833,7 +3116,12 @@
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
 
       try {
-        const res = await apiCall({ action: "login", mobile: state.tempMobile, pin: pin });
+        const res = await apiCall({
+          action: "login",
+          mobile: state.tempMobile,
+          pin: pin,
+          oneSignalId: getCurrentOneSignalId()
+        });
         if (!res.success) {
           showErr("errLogin", res.message || "Login failed.");
           if (res.wrongPin) document.getElementById("forgotPinWrap").classList.add("show");
@@ -3098,7 +3386,8 @@
         const res = await apiCall({
           action: "getDashboard",
           mobile: state.session.mobile,
-          token: state.session.token
+          token: state.session.token,
+          oneSignalId: getCurrentOneSignalId()
         });
         if (!res.success) return;
 
@@ -3470,7 +3759,6 @@
         cards.unshift(state.todayCard);
       }
 
-      // Put UNSCRATCHED cards first so New Scratch Card is always right at the top
       cards.sort((a, b) => {
         const aUn = String(a.status || "").toUpperCase() === "UNSCRATCHED" ? 0 : 1;
         const bUn = String(b.status || "").toUpperCase() === "UNSCRATCHED" ? 0 : 1;
@@ -3636,7 +3924,6 @@
         state.snapshots.transactions = "";
         renderScratchGridUI();
 
-        // Reveal reward inside the open scratch popup cleanly
         document.getElementById("scratchCanvas").classList.add("hidden");
         document.getElementById("scratchPrizeBadge").textContent = "CONGRATULATIONS!";
         document.getElementById("scratchPrizeCoins").textContent = "+" + res.rewardCoins + " Coins";
@@ -4047,7 +4334,8 @@
         const res = await apiCall({
           action: "getDashboard",
           mobile: state.session.mobile,
-          token: state.session.token
+          token: state.session.token,
+          oneSignalId: getCurrentOneSignalId()
         });
         if (res.success && res.user) {
           const changed = applyUserAndSettingsIfChanged(
@@ -4216,7 +4504,7 @@
       });
     }
 
-    // ---------------- ADMIN PANEL (AUTH GATE + POP-UP PLAN CRUD) ----------------
+    // ---------------- ADMIN PANEL (AUTH GATE + POP-UP PLAN CRUD + DAILY TRIGGER) ----------------
 
     function openAdminPanelSection() {
       syncAdminGateUI();
@@ -4257,7 +4545,12 @@
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
 
       try {
-        const res = await apiCall({ action: "adminLogin", adminUserId, adminPassword });
+        const res = await apiCall({
+          action: "adminLogin",
+          adminUserId,
+          adminPassword,
+          oneSignalId: getCurrentOneSignalId()
+        });
         if (!res.success) return showErr("errAdminLogin", res.message || "Invalid Admin ID or Password.");
 
         state.adminToken = res.adminToken;
@@ -4270,6 +4563,29 @@
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<i class="fas fa-right-to-bracket"></i> Sign In';
+      }
+    }
+
+    async function triggerDailyEarnings() {
+      if (!state.adminToken) return;
+      showActionLoader("Running daily earnings...");
+      try {
+        const res = await apiCall({ action: "runDailyEarnings", adminToken: state.adminToken });
+        if (!res.success) return showModal({ type: "err", title: "Trigger Failed", html: escapeHtml(res.message || "Unable to run daily earnings.") });
+        showModal({
+          type: "ok",
+          title: "Daily Earnings Completed",
+          html:
+            '<div class="detail-row"><span>Date</span><b>' + escapeHtml(res.dateKey || "-") + '</b></div>' +
+            '<div class="detail-row"><span>Credited Packages</span><b>' + (res.creditedPackages || 0) + '</b></div>' +
+            '<div class="detail-row"><span>Matured Packages</span><b>' + (res.maturedPackages || 0) + '</b></div>' +
+            '<div class="detail-row"><span>Skipped</span><b>' + (res.skippedPackages || 0) + '</b></div>' +
+            '<div class="detail-row"><span>Total Credited</span><b>' + fmtRs(res.totalAmountCredited || 0) + '</b></div>'
+        });
+      } catch (err) {
+        showModal({ type: "err", title: "Error", html: escapeHtml(err.message) });
+      } finally {
+        hideActionLoader();
       }
     }
 
@@ -4731,7 +5047,11 @@
       }
 
       try {
-        const res = await apiCall({ action: "getAdminData", adminToken: state.adminToken });
+        const res = await apiCall({
+          action: "getAdminData",
+          adminToken: state.adminToken,
+          oneSignalId: getCurrentOneSignalId()
+        });
         if (!res.success) {
           if (!state.loaded.admin) {
             if (box) box.innerHTML = '<div class="empty-state">' + escapeHtml(res.message) + '</div>';
@@ -4801,4 +5121,3 @@
 
 </body>
 </html>
-<!-- ===== END OF SMARTGROW INDEX.HTML ===== -->
