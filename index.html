@@ -2,10 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#1e293b">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="SmartGrow">
   <title>SmartGrow - Smart Earning</title>
 
@@ -102,18 +105,22 @@
       color: #1e293b;
       min-height: 100dvh;
       overflow-x: hidden;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
     .hidden { display: none !important; }
 
     /* ================= SHIMMER LOADING SCREEN ================= */
     #shimmerLoader {
       position: fixed;
-      inset: 0;
+      top: env(safe-area-inset-top, 0px);
+      right: 0;
+      bottom: env(safe-area-inset-bottom, 0px);
+      left: 0;
       background: #f4f7f6;
       z-index: 3000;
       display: flex;
       flex-direction: column;
-      min-height: 100dvh;
     }
     .shimmer-header {
       height: 60px;
@@ -209,7 +216,10 @@
     }
     .action-loader-backdrop {
       position: fixed;
-      inset: 0;
+      top: env(safe-area-inset-top, 0px);
+      right: 0;
+      bottom: env(safe-area-inset-bottom, 0px);
+      left: 0;
       background: rgba(15, 23, 42, 0.45);
       display: none;
       align-items: center;
@@ -233,7 +243,7 @@
 
     /* ================= AUTH SCREENS ================= */
     #authContainer {
-      min-height: 100dvh;
+      min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
       background: #ffffff;
       display: flex;
       flex-direction: column;
@@ -244,7 +254,7 @@
     .auth-step {
       display: none;
       flex-direction: column;
-      min-height: 100dvh;
+      min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
       padding: 28px 22px 24px;
     }
     .auth-step.active { display: flex; }
@@ -409,12 +419,12 @@
     }
 
     /* ================= MAIN APP LAYOUT ================= */
-    #appContainer { min-height: 100dvh; padding-bottom: 78px; }
+    #appContainer { min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); padding-bottom: 78px; }
     #appContainer.no-header header { display: none !important; }
     #appContainer.no-header .main-content { margin-top: 0; }
-    #appContainer.admin-fullscreen { padding-bottom: 24px; min-height: 100dvh; background: #f4f7f6; }
+    #appContainer.admin-fullscreen { padding-bottom: 24px; min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); background: #f4f7f6; }
 
-    /* Header (Only on Home Page) */
+    /* Header (Only on Home Page — respects mobile status bar safe area) */
     header {
       background-color: #1e293b;
       color: #fff;
@@ -424,7 +434,7 @@
       justify-content: space-between;
       padding: 0 16px;
       position: fixed;
-      top: 0;
+      top: env(safe-area-inset-top, 0px);
       left: 0;
       width: 100%;
       z-index: 1000;
@@ -528,10 +538,10 @@
     /* Clean Slide Menu */
     .sidebar {
       position: fixed;
-      top: 60px;
+      top: calc(60px + env(safe-area-inset-top, 0px));
       left: -265px;
       width: 265px;
-      height: calc(100dvh - 60px);
+      height: calc(100dvh - 60px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
       background-color: #0f172a;
       color: #fff;
       transition: left 0.28s ease;
@@ -567,10 +577,10 @@
     .overlay {
       display: none;
       position: fixed;
-      top: 60px;
+      top: calc(60px + env(safe-area-inset-top, 0px));
       left: 0;
       width: 100%;
-      height: calc(100dvh - 60px);
+      height: calc(100dvh - 60px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
       background: rgba(0,0,0,0.45);
       z-index: 998;
     }
@@ -1581,10 +1591,10 @@
     .btn-reject { background: #dc2626; color: #fff; }
     .btn-edit { background: #2563eb; color: #fff; }
 
-    /* Bottom Navigation Bar */
+    /* Bottom Navigation Bar (Respects mobile navigation bar safe area with clean white theme) */
     .bottom-nav {
       position: fixed;
-      bottom: 0;
+      bottom: env(safe-area-inset-bottom, 0px);
       left: 0;
       width: 100%;
       height: 64px;
@@ -1614,7 +1624,10 @@
     /* ================= CUSTOM POP-UP MODALS (CENTER ALIGNED) ================= */
     .modal-backdrop {
       position: fixed;
-      inset: 0;
+      top: env(safe-area-inset-top, 0px);
+      right: 0;
+      bottom: env(safe-area-inset-bottom, 0px);
+      left: 0;
       background: rgba(15, 23, 42, 0.65);
       display: none;
       align-items: center;
@@ -2840,8 +2853,8 @@
               scope: "/SmartGrow/",
               display: "standalone",
               orientation: "portrait",
-              background_color: "#f4f7f6",
-              theme_color: "#1e293b",
+              background_color: "#ffffff",
+              theme_color: "#ffffff",
               icons: [
                 { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
                 { src: icon512, sizes: "512x512", type: "image/png", purpose: "maskable" }
