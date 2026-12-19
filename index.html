@@ -120,12 +120,18 @@
     }
     .hidden { display: none !important; }
 
-    /* Hide install icons automatically when already running as installed PWA */
+    /* Hide install icons & banners automatically when already running as installed PWA */
     @media (display-mode: standalone) {
       .auth-download-btn,
-      .header-install-btn {
+      .header-install-btn,
+      .pwa-install-banner {
         display: none !important;
       }
+    }
+    html.sg-installed .auth-download-btn,
+    html.sg-installed .header-install-btn,
+    html.sg-installed .pwa-install-banner {
+      display: none !important;
     }
 
     /* ================= SHIMMER LOADING SCREEN ================= */
@@ -180,14 +186,7 @@
     @keyframes shimmerSweep { 100% { transform: translateX(100%); } }
     @keyframes rotate { 100% { transform: rotate(360deg); } }
     @keyframes buyBtnShine { 0% { left: -80%; } 45%, 100% { left: 145%; } }
-    @keyframes coinsGlowPulse {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.35), 0 1px 5px rgba(202, 138, 4, 0.25);
-      }
-      50% {
-        box-shadow: 0 0 8px 2px rgba(250, 204, 21, 0.65), 0 2px 8px rgba(202, 138, 4, 0.45);
-      }
-    }
+
     .shimmer-hero-card {
       background: #ffffff;
       border-radius: 14px;
@@ -376,6 +375,7 @@
     .inline-err.show { display: block; }
     .inline-hint { font-size: 12.5px; color: #1e40af; margin-top: 8px; font-weight: 700; display: none; }
     .inline-hint.show { display: block; }
+    .inline-hint.err { color: #dc2626; }
     .forgot-pin-wrap { margin-top: 10px; text-align: right; display: none; }
     .forgot-pin-wrap.show { display: block; }
     .auth-bottom { padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
@@ -518,16 +518,16 @@
       align-items: center;
       gap: 4px;
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1;
       white-space: nowrap;
       cursor: pointer;
       flex-shrink: 0;
     }
     .header-share-pill {
-      background: #ecfdf5;
-      border: 1px solid #86efac;
-      color: #15803d;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
     }
     .header-coin-wrap {
       position: relative;
@@ -537,37 +537,36 @@
       flex-shrink: 0;
     }
     .header-coin-pill {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #fef08a 0%, #facc15 60%, #eab308 100%);
-      border: 1px solid #ca8a04;
-      color: #0f172a;
-      animation: coinsGlowPulse 2.1s ease-in-out infinite;
+      background: #fef9c3;
+      border: 1px solid #eab308;
+      color: #422006;
     }
-    .header-coin-pill::after {
-      content: "";
-      position: absolute;
-      top: -25%;
-      left: -85%;
-      width: 65%;
-      height: 150%;
-      background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.92) 50%, rgba(255,255,255,0) 100%);
-      transform: skewX(-24deg);
-      animation: buyBtnShine 2.2s ease-in-out infinite;
-      pointer-events: none;
+    .header-coin-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #facc15;
+      border: 1px solid #ca8a04;
+      color: #422006;
+      font-size: 9.5px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
     }
     .header-reward-count {
       position: absolute;
-      top: -7px;
-      right: -5px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 3.5px;
+      top: -6px;
+      right: -4px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
       border-radius: 999px;
       background: #dc2626;
       color: #ffffff;
       border: 1.5px solid #ffffff;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       line-height: 1;
       display: none;
@@ -660,6 +659,22 @@
     }
 
     .page-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .page-bar-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .history-link-btn {
+      background: #ffffff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .history-link-btn:active { background: #eff6ff; }
     .back-btn {
       width: 36px;
       height: 36px;
@@ -675,7 +690,7 @@
     }
     .page-bar h2 { font-size: 19px; color: #0f172a; font-weight: 800; }
 
-    /* ================= BALANCE CARD (MATCHING POPULAR PLAN PALETTE) ================= */
+    /* ================= BALANCE CARD ================= */
     .balance-card {
       background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 60%, #0f172a 100%);
       color: #ffffff;
@@ -978,105 +993,205 @@
       margin-bottom: 16px;
     }
 
-    /* ================= REWARDS ================= */
+    /* ================= CLEAN MINIMAL COINS WALLET CARD ================= */
     .coins-card {
-      background: linear-gradient(135deg, #1d4ed8 0%, #16a34a 100%);
+      background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
       color: #fff;
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 16px;
       border: 1px solid #93c5fd;
-      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.2);
+      cursor: pointer;
+      transition: transform 0.15s ease;
     }
-    .coins-card .c-lbl { font-size: 12px; opacity: 0.95; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-    .coins-card .c-val { font-size: 31px; font-weight: 900; line-height: 1.15; margin-top: 2px; color: #fef08a; }
-    .coins-card .c-rate { font-size: 12.5px; opacity: 0.98; font-weight: 600; margin-top: 4px; }
-    .coins-action-row {
+    .coins-card:active { transform: scale(0.99); }
+    .coins-top-row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 14px;
+    }
+    .coins-card .c-lbl { font-size: 11px; opacity: 0.92; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .coins-card .c-val {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-top: 4px;
+      color: #fef08a;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       flex-wrap: wrap;
     }
+    .coins-rate-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .coins-action-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      margin-top: 14px;
+    }
     .btn-convert {
+      flex: 1;
+      height: 44px;
       background: #ffffff;
       color: #0f172a;
       border: none;
-      padding: 11px 15px;
-      border-radius: 10px;
-      font-size: 13px;
+      padding: 0 16px;
+      border-radius: 11px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
       transition: opacity 0.2s;
     }
     .btn-convert:disabled { opacity: 0.6; cursor: not-allowed; }
     .lifetime-inline-pill {
-      background: rgba(15, 23, 42, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 10px;
-      padding: 7px 12px;
-      text-align: right;
-      min-width: 118px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 11px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
     .lifetime-inline-pill .li-lbl {
-      display: block;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
       color: #fef08a;
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
     .lifetime-inline-pill .li-val {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
       font-size: 15px;
       font-weight: 900;
       color: #ffffff;
-      margin-top: 1px;
     }
     .convert-progress-box {
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.26);
-    }
-    .convert-progress-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 7px;
-      color: #ffffff;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
     }
     .convert-progress-track {
       width: 100%;
       height: 8px;
-      background: rgba(15, 23, 42, 0.26);
+      background: rgba(255, 255, 255, 0.22);
       border-radius: 999px;
       overflow: hidden;
     }
     .convert-progress-fill {
       height: 100%;
       width: 0%;
-      background: #fef08a;
+      background: #22c55e;
       border-radius: 999px;
       transition: width 0.35s ease;
     }
     .convert-status-note {
       margin-top: 8px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: #ffffff;
+      color: #eff6ff;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      text-align: center;
+    }
+
+    /* Coins Card Info Pop-up */
+    .coins-info-modal-box {
+      background: linear-gradient(180deg, #1d4ed8 0%, #0f172a 100%);
+      color: #ffffff;
+      width: 100%;
+      max-width: 350px;
+      border-radius: 20px;
+      padding: 22px 18px 20px;
+      border: 1.5px solid #93c5fd;
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.45);
+      text-align: center;
+      position: relative;
+    }
+    .coins-info-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .coins-info-balance {
+      font-size: 32px;
+      font-weight: 900;
+      color: #fef08a;
+      margin: 8px 0 6px;
+    }
+    .coins-info-summary {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 12px 0 16px;
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: left;
+    }
+    .coins-info-summary div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 3px 0;
+    }
+
+    /* Lifetime Hero Card inside Coins History Page */
+    .lifetime-hero-card {
+      background: linear-gradient(135deg, #1d4ed8 0%, #15803d 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+      border: 1px solid #93c5fd;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.2);
+      text-align: center;
+    }
+    .lifetime-hero-card .lh-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #fef08a;
+    }
+    .lifetime-hero-card .lh-val {
+      font-size: 34px;
+      font-weight: 900;
+      margin-top: 4px;
+      line-height: 1.1;
     }
 
     /* Daily Scratch Cards Grid View */
@@ -1398,7 +1513,7 @@
     }
     .admin-order-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Transaction & History Rows */
+    /* Transaction & History Rows (Minimal: Title + Date Time + Amount + Status) */
     .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
     .pill-btn {
       white-space: nowrap;
@@ -1415,23 +1530,47 @@
     .tx-item {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px 0;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 4px;
       border-bottom: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: background 0.14s ease;
     }
+    .tx-item:active { background: #eff6ff; }
     .tx-item:last-child { border-bottom: none; }
-    .tx-title { font-size: 14px; font-weight: 700; color: #0f172a; }
-    .tx-meta { font-size: 11.5px; color: #475569; margin-top: 3px; line-height: 1.4; }
-    .tx-right { text-align: right; white-space: nowrap; }
-    .tx-amt-pos { font-size: 14px; font-weight: 800; color: #15803d; }
-    .tx-amt-neg { font-size: 14px; font-weight: 800; color: #dc2626; }
-    .tx-amt-coin { font-size: 14px; font-weight: 800; color: #b45309; }
-    .status-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 10px; margin-top: 3px; }
+    .tx-title { font-size: 14.5px; font-weight: 700; color: #0f172a; }
+    .tx-meta { font-size: 12px; color: #475569; margin-top: 3px; font-weight: 500; }
+    .tx-right { text-align: right; white-space: nowrap; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .tx-amt-pos { font-size: 14.5px; font-weight: 800; color: #15803d; }
+    .tx-amt-neg { font-size: 14.5px; font-weight: 800; color: #dc2626; }
+    .tx-amt-coin { font-size: 14.5px; font-weight: 800; color: #b45309; }
+    .status-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 10px; }
     .st-completed, .st-approved, .st-scratched, .st-active, .st-running, .st-matured { background: #dcfce7; color: #15803d; }
     .st-pending, .st-process { background: #fef3c7; color: #92400e; }
     .st-rejected, .st-failed { background: #fee2e2; color: #991b1b; }
     .st-unscratched { background: #dbeafe; color: #1d4ed8; }
+
+    /* Transaction Detail Page */
+    .tx-detail-hero {
+      text-align: center;
+      padding-bottom: 16px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed #93c5fd;
+    }
+    .tx-detail-amt { font-size: 30px; font-weight: 900; margin: 6px 0; }
+    .tx-detail-rows .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13.5px;
+    }
+    .tx-detail-rows .detail-row:last-child { border-bottom: none; }
+    .tx-detail-rows .detail-row span { color: #475569; font-weight: 600; }
+    .tx-detail-rows .detail-row b { color: #0f172a; font-weight: 800; text-align: right; overflow-wrap: anywhere; }
 
     /* Withdraw Page */
     .coin-withdraw-banner {
@@ -1446,7 +1585,6 @@
     }
     .coin-withdraw-banner .cwb-lbl { font-size: 12px; font-weight: 800; color: #1d4ed8; text-transform: uppercase; letter-spacing: 0.4px; }
     .coin-withdraw-banner .cwb-val { font-size: 27px; font-weight: 900; color: #0f172a; margin-top: 3px; }
-    .coin-withdraw-banner .cwb-min { font-size: 12px; color: #334155; font-weight: 600; margin-top: 2px; }
     .wdr-info-btn {
       width: 30px;
       height: 30px;
@@ -1665,7 +1803,7 @@
     .bottom-nav button i { font-size: 18px; }
     .bottom-nav button.active { color: #1d4ed8; }
 
-    /* ================= CUSTOM POP-UP MODALS (CENTER ALIGNED) ================= */
+    /* ================= CUSTOM POP-UP MODALS (SUMMARY LEFT/RIGHT + BOTTOM CENTER HINT) ================= */
     .modal-backdrop {
       position: fixed;
       top: env(safe-area-inset-top, 0px);
@@ -1720,19 +1858,35 @@
     .modal-icon.ok { background: #dcfce7; color: #15803d; }
     .modal-icon.err { background: #fee2e2; color: #dc2626; }
     .modal-icon.info { background: #dbeafe; color: #1d4ed8; }
-    .modal-title { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 8px; text-align: center; }
+    .modal-title { font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 10px; text-align: center; }
     .modal-body { font-size: 14px; color: #334155; line-height: 1.5; margin-bottom: 18px; text-align: center; }
+    .modal-summary-list {
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      border-radius: 12px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
+    }
     .modal-body .detail-row {
       display: flex;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 6px 0;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
       border-bottom: 1px dashed #cbd5e1;
       font-size: 13px;
-      text-align: center;
     }
+    .modal-body .detail-row span { text-align: left; color: #475569; font-weight: 600; }
+    .modal-body .detail-row b { text-align: right; color: #0f172a; font-weight: 800; overflow-wrap: anywhere; }
     .modal-body .detail-row:last-child { border-bottom: none; }
+    .modal-note {
+      font-size: 12.5px;
+      color: #475569;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
     .modal-actions { display: flex; gap: 10px; justify-content: center; }
     .empty-state { text-align: center; padding: 26px 12px; color: #475569; font-size: 13.5px; font-weight: 600; }
   </style>
@@ -1804,7 +1958,7 @@
             <div class="auth-brand-name">SmartGrow</div>
             <div class="auth-brand-tag">Smart Earning</div>
           </div>
-          <button type="button" class="auth-download-btn" onclick="triggerPwaInstall()" title="Install SmartGrow App" aria-label="Install SmartGrow App">
+          <button type="button" class="auth-download-btn pwa-install-banner" onclick="triggerPwaInstall()" title="Install SmartGrow App" aria-label="Install SmartGrow App">
             <i class="fas fa-download"></i>
           </button>
         </div>
@@ -1835,7 +1989,7 @@
             <div class="auth-brand-name">SmartGrow</div>
             <div class="auth-brand-tag">New Account Registration</div>
           </div>
-          <button type="button" class="auth-download-btn" onclick="triggerPwaInstall()" title="Install SmartGrow App" aria-label="Install SmartGrow App">
+          <button type="button" class="auth-download-btn pwa-install-banner" onclick="triggerPwaInstall()" title="Install SmartGrow App" aria-label="Install SmartGrow App">
             <i class="fas fa-download"></i>
           </button>
         </div>
@@ -1938,7 +2092,7 @@
             <div class="auth-brand-name">SmartGrow</div>
             <div class="auth-brand-tag">Smart Earning</div>
           </div>
-          <button type="button" class="auth-download-btn" onclick="triggerPwaInstall()" title="Install SmartGrow App" aria-label="Install SmartGrow App">
+          <button type="button" class="auth-download-btn pwa-install-banner" onclick="triggerPwaInstall()" title="Install SmartGrow App" aria-label="Install SmartGrow App">
             <i class="fas fa-download"></i>
           </button>
         </div>
@@ -2023,7 +2177,7 @@
           </div>
         </div>
         <div class="header-actions">
-          <button type="button" class="header-icon-btn header-install-btn" onclick="triggerPwaInstall()" title="Install SmartGrow App" aria-label="Install SmartGrow App">
+          <button type="button" class="header-icon-btn header-install-btn pwa-install-banner" onclick="triggerPwaInstall()" title="Install SmartGrow App" aria-label="Install SmartGrow App">
             <i class="fas fa-download"></i>
           </button>
           <button type="button" class="header-pill-btn header-share-pill" onclick="shareReferralLink()" title="Share SmartGrow" aria-label="Share SmartGrow">
@@ -2032,8 +2186,8 @@
           </button>
           <div class="header-coin-wrap">
             <span class="header-reward-count" id="headerRewardCount">0</span>
-            <button type="button" class="header-pill-btn header-coin-pill" onclick="openRewardsPage()" title="Rewards & Scratch Card" aria-label="Rewards & Scratch Card">
-              <i class="fas fa-coins"></i>
+            <button type="button" class="header-pill-btn header-coin-pill" onclick="openRewardsPage()" title="Coins Wallet & Scratch Card" aria-label="Coins Wallet & Scratch Card">
+              <span class="header-coin-dot">₹</span>
               <span>Coins</span>
             </button>
           </div>
@@ -2086,7 +2240,7 @@
           <div class="bal-divider"></div>
           <div class="bal-sub-hint">
             <i class="fas fa-coins" style="color:#fef08a;"></i>
-            <span id="dashWithdrawableHint">Tap to withdraw eligible balance</span>
+            <span id="dashWithdrawableHint">Withdrawable Balance: ₹0.00</span>
           </div>
         </div>
 
@@ -2107,50 +2261,81 @@
       <div id="rewards" class="section">
         <div class="page-bar">
           <button class="back-btn" onclick="goBackApp()"><i class="fas fa-arrow-left"></i></button>
-          <h2>Rewards &amp; Scratch Card</h2>
+          <h2>Coins wallet</h2>
+          <div class="page-bar-actions">
+            <button type="button" class="history-link-btn" onclick="openCoinHistoryPage()">
+              <i class="fas fa-clock-rotate-left"></i> Coins history
+            </button>
+          </div>
         </div>
 
-        <div class="coins-card">
-          <div>
-            <div class="c-lbl">Available Coins</div>
-            <div class="c-val"><i class="fas fa-coins"></i> <span id="rewardCoinsVal">0</span></div>
-            <div class="c-rate" id="rewardRateHint">10 Coins = ₹1.00 Main Wallet</div>
+        <div class="coins-card" onclick="openCoinsInfoPopup()" role="button" tabindex="0">
+          <div class="coins-top-row">
+            <div>
+              <div class="c-lbl">Coins</div>
+              <div class="c-val">
+                <span class="header-coin-dot" style="width:21px;height:21px;font-size:11.5px;">₹</span>
+                <span id="rewardCoinsSummary">0 = ₹0.00</span>
+              </div>
+            </div>
+            <div class="coins-rate-pill" id="rewardRatePill">🪙 10=₹1</div>
           </div>
 
-          <div class="coins-action-row">
+          <div class="coins-action-row" onclick="event.stopPropagation()">
             <button class="btn-convert" id="btnConvertCoins" onclick="convertCoinsToCash()">
-              <i class="fas fa-exchange-alt"></i> Convert to Main Wallet
+              <i class="fas fa-wallet"></i> Get Cash
             </button>
             <div class="lifetime-inline-pill">
-              <span class="li-lbl">Lifetime Earned</span>
-              <span class="li-val"><i class="fas fa-trophy" style="color:#fef08a;font-size:13px;"></i> <span id="rewardLifetimeTotal">0</span></span>
+              <span class="li-lbl">Lifetime</span>
+              <span class="li-val" id="rewardLifetimeTotal">0</span>
             </div>
           </div>
 
           <div class="convert-progress-box">
-            <div class="convert-progress-meta">
-              <span id="convertLimitLabel">Min Convert Limit: 10 Coins</span>
-              <strong id="convertProgressText">0 / 10 Coins</strong>
-            </div>
             <div class="convert-progress-track">
               <div class="convert-progress-fill" id="convertProgressFill"></div>
             </div>
             <div class="convert-status-note" id="convertStatusNote">
-              <i class="fas fa-circle-info"></i>
-              <span>Checking conversion requirement...</span>
+              <span>Need 0 more Coins to convert</span>
             </div>
           </div>
         </div>
 
         <div class="panel-card">
           <div class="panel-title">
-            <span>Daily Scratch Cards</span>
+            <span>Scratch Cards</span>
             <span class="status-badge st-unscratched" id="scratchStatusBadge">Loading...</span>
           </div>
           <div id="scratchCardsGrid">
             <div class="nav-loading-box">
               <div class="nav-spinner"></div>
               <span>Loading scratch cards...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B. COINS HISTORY PAGE -->
+      <div id="coinHistory" class="section">
+        <div class="page-bar">
+          <button class="back-btn" onclick="navigateTo('rewards')"><i class="fas fa-arrow-left"></i></button>
+          <h2>Coins history</h2>
+        </div>
+
+        <div class="lifetime-hero-card">
+          <div class="lh-lbl">Lifetime Earned Coins</div>
+          <div class="lh-val"><i class="fas fa-trophy" style="font-size:24px;"></i> <span id="coinHistoryLifetimeVal">0</span></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>Scratch Card &amp; Referral History</span>
+            <span class="tenure-badge" id="coinHistoryCountBadge">0 Entries</span>
+          </div>
+          <div id="coinHistoryList">
+            <div class="nav-loading-box">
+              <div class="nav-spinner"></div>
+              <span>Loading coins history...</span>
             </div>
           </div>
         </div>
@@ -2168,7 +2353,6 @@
             <div>
               <div class="cwb-lbl">Withdrawable Balance</div>
               <div class="cwb-val" id="wdrCoinAvailBal">₹0.00</div>
-              <div class="cwb-min" id="wdrMainMin">Min Withdrawal: ₹10</div>
             </div>
             <button type="button" class="wdr-info-btn" id="wdrInfoBtn" onclick="toggleWithdrawInfo()" title="Withdrawable Balance Info" aria-label="Withdrawable Balance Info">
               <i class="fas fa-info"></i>
@@ -2184,7 +2368,6 @@
             <label for="wdrAmountInput">Enter Amount</label>
             <input type="number" id="wdrAmountInput" step="0.01" min="1" placeholder="Enter amount" oninput="updateWithdrawPreview()">
             <div id="wdrAmountHint" class="inline-hint"></div>
-            <div id="wdrInlineErr" class="inline-err"></div>
           </div>
 
           <div class="wdr-summary hidden" id="wdrSummaryBox">
@@ -2353,6 +2536,17 @@
         </div>
       </div>
 
+      <!-- 6B. TRANSACTION DETAIL PAGE -->
+      <div id="transactionDetail" class="section">
+        <div class="page-bar">
+          <button class="back-btn" onclick="navigateTo('transactions', false, true)"><i class="fas fa-arrow-left"></i></button>
+          <h2>Transaction Details</h2>
+        </div>
+        <div class="panel-card" id="txDetailCard">
+          <div class="empty-state">Select a transaction to view details.</div>
+        </div>
+      </div>
+
       <!-- 7. PROFILE -->
       <div id="profile" class="section">
         <div class="page-bar">
@@ -2452,7 +2646,7 @@
           </div>
           <div class="faq-item" onclick="this.classList.toggle('open')">
             <div class="faq-q">How do I convert Coins into Main Wallet Cash? <i class="fas fa-chevron-down"></i></div>
-            <div class="faq-a">Open the Rewards page and tap "Convert to Main Wallet" once you reach the Minimum Coins Convert Limit. Your coins will be credited directly to your Main Wallet.</div>
+            <div class="faq-a">Open the Coins Wallet page and tap "Get Cash" once you reach the minimum coins limit.</div>
           </div>
           <div class="faq-item" onclick="this.classList.toggle('open')">
             <div class="faq-q">What happens when my Package completes maturity? <i class="fas fa-chevron-down"></i></div>
@@ -2634,6 +2828,26 @@
     </div>
   </div>
 
+  <!-- Coins Card Info Pop-up Window -->
+  <div class="modal-backdrop" id="coinsInfoModal">
+    <div class="coins-info-modal-box">
+      <button type="button" class="coins-info-close" onclick="closeCoinsInfoPopup()" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="scratch-modal-kicker">Coins Wallet</div>
+      <div class="coins-info-balance" id="coinsInfoBalance">0 Coins</div>
+      <div class="coins-info-summary">
+        <div><span>Rate</span><b id="coinsInfoRate">10 = ₹1</b></div>
+        <div><span>Cash Value</span><b id="coinsInfoValue">₹0.00</b></div>
+        <div><span>Lifetime Earned</span><b id="coinsInfoLifetime">0 Coins</b></div>
+        <div><span>Referral Bonus</span><b id="coinsInfoRefBonus">50 Coins</b></div>
+      </div>
+      <button type="button" class="btn-convert" style="width:100%;" onclick="closeCoinsInfoPopup(); shareReferralLink();">
+        <i class="fas fa-share-nodes"></i> Share &amp; get Referral Amount
+      </button>
+    </div>
+  </div>
+
   <!-- Vertical Scratch Card Pop-up Window (Reveal ONLY by Scratching) -->
   <div class="modal-backdrop" id="scratchPopupModal">
     <div class="scratch-modal-box">
@@ -2738,17 +2952,28 @@
       } catch (e) {}
     }
 
-    // ================= PWA INSTALL =================
+    // ================= PWA INSTALL CHECK =================
     let deferredInstallPrompt = null;
 
     function isStandaloneApp() {
-      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      const mqStandalone = window.matchMedia && (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.matchMedia("(display-mode: minimal-ui)").matches
+      );
+      const iosStandalone = window.navigator.standalone === true;
+      const androidReferrer = document.referrer && document.referrer.indexOf("android-app://") === 0;
+      const markedInstalled = localStorage.getItem("smartgrow_app_installed") === "1" && (mqStandalone || iosStandalone);
+      return !!(mqStandalone || iosStandalone || androidReferrer || markedInstalled);
     }
 
     function updateInstallButtonsVisibility() {
-      const hide = isStandaloneApp();
-      document.querySelectorAll(".auth-download-btn, .header-install-btn").forEach(btn => {
-        btn.classList.toggle("hidden", hide);
+      const installed = isStandaloneApp();
+      document.documentElement.classList.toggle("sg-installed", installed);
+      document.querySelectorAll(".auth-download-btn, .header-install-btn, .pwa-install-banner").forEach(btn => {
+        btn.classList.toggle("hidden", installed);
+        if (installed) btn.style.display = "none";
+        else btn.style.removeProperty("display");
       });
     }
 
@@ -2760,9 +2985,13 @@
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         try {
-          await deferredInstallPrompt.userChoice;
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            localStorage.setItem("smartgrow_app_installed", "1");
+          }
         } catch (e) {}
         deferredInstallPrompt = null;
+        updateInstallButtonsVisibility();
         return;
       }
 
@@ -2771,18 +3000,22 @@
         showModal({
           type: "info",
           title: "Install SmartGrow App",
-          html: "Safari me <b>Share</b> button tap karein aur <b>Add to Home Screen</b> chunein — <b>SmartGrow</b> aapke phone ke app list me aa jayega."
+          note: "Safari me Share button tap karein aur Add to Home Screen chunein — SmartGrow aapke phone ke app list me aa jayega."
         });
       } else {
         showModal({
           type: "info",
           title: "Install SmartGrow App",
-          html: "Browser menu (<b>⋮</b>) se <b>Install app</b> ya <b>Add to Home screen</b> tap karein — <b>SmartGrow</b> phone ke app list me install ho jayega."
+          note: "Browser menu (⋮) se Install app ya Add to Home screen tap karein — SmartGrow phone ke app list me install ho jayega."
         });
       }
     }
 
     window.addEventListener("beforeinstallprompt", function(e) {
+      if (isStandaloneApp()) {
+        updateInstallButtonsVisibility();
+        return;
+      }
       e.preventDefault();
       deferredInstallPrompt = e;
       updateInstallButtonsVisibility();
@@ -2790,6 +3023,7 @@
 
     window.addEventListener("appinstalled", function() {
       deferredInstallPrompt = null;
+      localStorage.setItem("smartgrow_app_installed", "1");
       updateInstallButtonsVisibility();
     });
 
@@ -2900,6 +3134,7 @@
       pendingActivationPlan: null,
       editingPlanId: null,
       allTransactions: [],
+      selectedTransaction: null,
       referrals: [],
       lifetimeEarnedCoins: 0,
       scratchHistory: [],
@@ -2910,7 +3145,6 @@
       bankMasked: true,
       prevSection: "dashboard",
       currentSection: "dashboard",
-      navStack: ["dashboard"],
       suppressPopState: false,
       currentTxFilter: "ALL",
       loaded: {
@@ -2943,6 +3177,10 @@
     }
 
     function goBackApp() {
+      if (document.getElementById("coinsInfoModal").classList.contains("active")) {
+        closeCoinsInfoPopup();
+        return;
+      }
       if (document.getElementById("scratchPopupModal").classList.contains("active")) {
         closeScratchPopup();
         return;
@@ -2967,6 +3205,14 @@
         closePaymentPage();
         return;
       }
+      if (state.currentSection === "coinHistory") {
+        navigateTo("rewards", false, true);
+        return;
+      }
+      if (state.currentSection === "transactionDetail") {
+        navigateTo("transactions", false, true);
+        return;
+      }
       if (state.currentSection !== "dashboard") {
         const target = state.prevSection || "dashboard";
         navigateTo(target === state.currentSection ? "dashboard" : target, false, true);
@@ -2974,6 +3220,11 @@
     }
 
     window.addEventListener("popstate", function(event) {
+      if (document.getElementById("coinsInfoModal").classList.contains("active")) {
+        closeCoinsInfoPopup();
+        pushSectionHistory(state.currentSection);
+        return;
+      }
       if (document.getElementById("scratchPopupModal").classList.contains("active")) {
         closeScratchPopup();
         pushSectionHistory(state.currentSection);
@@ -3000,7 +3251,10 @@
         return;
       }
       if (state.appVisible) {
-        const target = (event.state && event.state.sgSection) || (state.currentSection !== "dashboard" ? (state.prevSection || "dashboard") : "dashboard");
+        const fallback = state.currentSection === "transactionDetail"
+          ? "transactions"
+          : (state.currentSection === "coinHistory" ? "rewards" : (state.prevSection || "dashboard"));
+        const target = (event.state && event.state.sgSection) || (state.currentSection !== "dashboard" ? fallback : "dashboard");
         state.suppressPopState = true;
         navigateTo(target, false, true);
         state.suppressPopState = false;
@@ -3115,7 +3369,19 @@
       }
     }
 
-    function showModal({ type = "info", title = "Alert", html = "", buttons = null }) {
+    function renderModalContent({ html = "", rows = null, note = "" }) {
+      let out = "";
+      if (Array.isArray(rows) && rows.length > 0) {
+        out += '<div class="modal-summary-list">' + rows.map(r =>
+          '<div class="detail-row"><span>' + escapeHtml(r.label) + '</span><b' + (r.style ? (' style="' + escapeHtml(r.style) + '"') : '') + '>' + escapeHtml(r.value) + '</b></div>'
+        ).join("") + '</div>';
+      }
+      if (html) out += html;
+      if (note) out += '<div class="modal-note">' + note + '</div>';
+      return out;
+    }
+
+    function showModal({ type = "info", title = "Alert", html = "", rows = null, note = "", buttons = null }) {
       const iconEl = document.getElementById("modalIcon");
       iconEl.className = "modal-icon " + type;
       iconEl.innerHTML =
@@ -3124,7 +3390,7 @@
         '<i class="fas fa-info-circle"></i>';
 
       document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = html;
+      document.getElementById("modalBody").innerHTML = renderModalContent({ html, rows, note });
 
       const actions = document.getElementById("modalActions");
       actions.innerHTML = "";
@@ -3218,6 +3484,7 @@
       state.adminWithdrawals = [];
       state.adminUsers = [];
       state.allTransactions = [];
+      state.selectedTransaction = null;
       state.referrals = [];
       state.lifetimeEarnedCoins = 0;
       state.scratchHistory = [];
@@ -3279,6 +3546,7 @@
     function goToAuthStep(stepId) {
       document.querySelectorAll(".auth-step").forEach(el => el.classList.remove("active"));
       document.getElementById(stepId).classList.add("active");
+      updateInstallButtonsVisibility();
     }
 
     async function submitCheckMobile() {
@@ -3321,7 +3589,7 @@
         showModal({
           type: "info",
           title: "Google OAuth Client ID Setup",
-          html: "To auto-fetch Name and Email from a real Google account, set <code>GOOGLE_CLIENT_ID</code> in <b>index.html</b>.<br><br>You can continue by entering your Name and Email manually.",
+          note: "To auto-fetch Name and Email from a real Google account, set GOOGLE_CLIENT_ID in index.html. You can continue by entering your Name and Email manually.",
           buttons: [
             { label: "Cancel", className: "btn-outline" },
             { label: "Enter Manually", className: "btn-primary", onClick: () => goToAuthStep("auth-step-profile-edit") }
@@ -3334,7 +3602,7 @@
         showModal({
           type: "err",
           title: "Google SDK Failed to Load",
-          html: "Please check your internet connection or fill in your details manually to continue.",
+          note: "Please check your internet connection or fill in your details manually to continue.",
           buttons: [
             { label: "OK", className: "btn-outline" },
             { label: "Enter Manually", className: "btn-primary", onClick: () => goToAuthStep("auth-step-profile-edit") }
@@ -3357,7 +3625,7 @@
               if (info.email) document.getElementById("regEmailInput").value = info.email;
               goToAuthStep("auth-step-profile-edit");
             } catch (err) {
-              showModal({ type: "err", title: "Google Fetch Failed", html: "Could not fetch details from Google. Please fill them in manually to continue." });
+              showModal({ type: "err", title: "Google Fetch Failed", note: "Could not fetch details from Google. Please fill them in manually to continue." });
               goToAuthStep("auth-step-profile-edit");
             }
           }
@@ -3409,7 +3677,11 @@
         showModal({
           type: "ok",
           title: "Registration Successful!",
-          html: "Welcome to SmartGrow, <b>" + escapeHtml(res.user.name) + "</b>. Today's Daily Scratch Card is ready for you!",
+          rows: [
+            { label: "Name", value: res.user.name },
+            { label: "Mobile", value: "+91 " + res.user.mobile }
+          ],
+          note: "Welcome to SmartGrow. Today's Daily Scratch Card is ready for you!",
           buttons: [{ label: "Open Dashboard", className: "btn-primary", onClick: () => enterAppAndLoadDashboard() }]
         });
       } catch (e) {
@@ -3462,7 +3734,7 @@
       try {
         const res = await apiCall({ action: "forgotPin", mobile: state.tempMobile });
         if (!res.success) {
-          showModal({ type: "err", title: "Forgot PIN Error", html: escapeHtml(res.message) });
+          showModal({ type: "err", title: "Forgot PIN Error", note: escapeHtml(res.message) });
           return;
         }
         document.getElementById("resetEmailInfo").innerHTML =
@@ -3473,7 +3745,7 @@
         hideErr("errResetPin");
         goToAuthStep("auth-step-reset-pin");
       } catch (e) {
-        showModal({ type: "err", title: "Error", html: escapeHtml(e.message) });
+        showModal({ type: "err", title: "Error", note: escapeHtml(e.message) });
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<i class="fas fa-key"></i> Forgot PIN?';
@@ -3501,7 +3773,7 @@
         showModal({
           type: "ok",
           title: "PIN Updated!",
-          html: escapeHtml(res.message),
+          note: escapeHtml(res.message),
           buttons: [{
             label: "Log In",
             className: "btn-primary",
@@ -3540,7 +3812,7 @@
       appEl.classList.toggle("no-header", !isHome);
       appEl.classList.toggle("admin-fullscreen", isAdmin);
 
-      const hideBottomNav = sectionId === "paymentPage" || isAdmin;
+      const hideBottomNav = sectionId === "paymentPage" || sectionId === "coinHistory" || sectionId === "transactionDetail" || isAdmin;
       document.getElementById("bottomNav").classList.toggle("hidden", hideBottomNav);
 
       document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
@@ -3579,7 +3851,7 @@
       if (wasInAdmin && sectionId !== "admin" && state.adminToken) {
         handleAdminLogout();
       }
-      if (sectionId !== "paymentPage" && sectionId !== "withdraw" && sectionId !== "admin" && sectionId !== state.currentSection) {
+      if (sectionId !== "paymentPage" && sectionId !== "withdraw" && sectionId !== "admin" && sectionId !== "coinHistory" && sectionId !== "transactionDetail" && sectionId !== state.currentSection) {
         state.prevSection = state.currentSection;
       }
       const changedSection = sectionId !== state.currentSection;
@@ -3592,11 +3864,160 @@
 
       if (sectionId === "dashboard") refreshDashboard(false);
       if (sectionId === "transactions") loadAllTransactions();
+      if (sectionId === "transactionDetail") renderTransactionDetailPage();
       if (sectionId === "referral") loadReferralsPage();
       if (sectionId === "packages") loadPackagesPage();
       if (sectionId === "profile") loadProfilePage();
       if (sectionId === "support") renderSupportUI();
       if (sectionId === "admin") openAdminPanelSection();
+      if (sectionId === "coinHistory") renderCoinHistoryPage();
+    }
+
+    function openCoinsInfoPopup() {
+      const u = state.user || {};
+      const availableCoins = Math.max(0, Math.floor(Number(u.coins) || 0));
+      const rate = Math.max(1, Number(state.settings.coinsPerRupee) || 10);
+      const cashVal = Number((availableCoins / rate).toFixed(2));
+      const lifetime = state.rewardsSummary ? Number(state.rewardsSummary.lifetimeTotalCoins || 0) : availableCoins;
+      const refBonus = Number(state.settings.referralCoins || 50);
+
+      document.getElementById("coinsInfoBalance").textContent = availableCoins + " Coins";
+      document.getElementById("coinsInfoRate").textContent = rate + " = ₹1";
+      document.getElementById("coinsInfoValue").textContent = "₹" + cashVal.toFixed(2);
+      document.getElementById("coinsInfoLifetime").textContent = lifetime + " Coins";
+      document.getElementById("coinsInfoRefBonus").textContent = refBonus + " Coins";
+      document.getElementById("coinsInfoModal").classList.add("active");
+    }
+
+    function closeCoinsInfoPopup() {
+      document.getElementById("coinsInfoModal").classList.remove("active");
+    }
+
+    async function openCoinHistoryPage() {
+      navigateTo("coinHistory");
+      if (!state.session) return;
+
+      if (!state.loaded.transactions || !state.loaded.rewards) {
+        document.getElementById("coinHistoryList").innerHTML = navLoaderHtml("Loading coins history...", false);
+      }
+
+      try {
+        const [txRes, rewRes] = await Promise.all([
+          !state.loaded.transactions
+            ? apiCall({ action: "getTransactions", mobile: state.session.mobile, token: state.session.token })
+            : Promise.resolve({ success: true, transactions: state.allTransactions }),
+          !state.loaded.rewards
+            ? apiCall({ action: "getRewardsData", mobile: state.session.mobile, token: state.session.token })
+            : Promise.resolve({ success: true, history: state.scratchHistory, todayCard: state.todayCard, rewardsSummary: state.rewardsSummary, user: state.user, settings: state.settings })
+        ]);
+
+        if (txRes && txRes.success && Array.isArray(txRes.transactions)) {
+          state.allTransactions = txRes.transactions;
+          state.snapshots.transactions = snapshotOf(txRes.transactions);
+          state.loaded.transactions = true;
+        }
+        if (rewRes && rewRes.success) {
+          if (Array.isArray(rewRes.history)) state.scratchHistory = rewRes.history;
+          if (rewRes.todayCard) state.todayCard = rewRes.todayCard;
+          applyUserAndSettingsIfChanged(rewRes.user, rewRes.settings, undefined, rewRes.rewardsSummary, rewRes.conversionInfo);
+          state.loaded.rewards = true;
+        }
+      } catch (e) {}
+
+      renderCoinHistoryPage();
+    }
+
+    function renderCoinHistoryPage() {
+      const u = state.user || {};
+      const lifetime = state.rewardsSummary
+        ? Number(state.rewardsSummary.lifetimeTotalCoins || 0)
+        : Math.max(Number(u.lifetimeTotalCoins || 0), Number(u.coins || 0));
+      document.getElementById("coinHistoryLifetimeVal").textContent = lifetime;
+
+      const entries = [];
+      const seenKeys = new Set();
+
+      (state.allTransactions || []).forEach(t => {
+        const tp = String(t.type || "").toUpperCase();
+        if (tp === "SCRATCH_COIN" || tp === "REFERRAL_BONUS") {
+          const dt = String(t.dateTime || t.createdAt || "-");
+          const coins = Number(t.coinsChange || t.coins || 0);
+          const kind = tp === "REFERRAL_BONUS" ? "Referral" : "Scratch Card";
+          const title = t.title || (tp === "REFERRAL_BONUS" ? "Referral Bonus Coins" : "Daily Scratch Card");
+          const key = kind + "|" + dt + "|" + coins;
+          if (!seenKeys.has(key)) {
+            seenKeys.add(key);
+            entries.push({ kind, title, dateTime: dt, coins, rawTx: t });
+          }
+        }
+      });
+
+      const scratchPool = (state.scratchHistory || []).slice();
+      if (state.todayCard && !scratchPool.some(c => String(c.cardId) === String(state.todayCard.cardId))) {
+        scratchPool.unshift(state.todayCard);
+      }
+      scratchPool.forEach(c => {
+        if (String(c.status || "").toUpperCase() === "SCRATCHED") {
+          const dt = String(c.scratchedAt || c.createdAt || c.dateKey || "-");
+          const coins = Number(c.rewardCoins || 0);
+          const key = "Scratch Card|" + dt + "|" + coins;
+          if (!seenKeys.has(key)) {
+            seenKeys.add(key);
+            entries.push({
+              kind: "Scratch Card",
+              title: "Daily Scratch Card",
+              dateTime: dt,
+              coins,
+              rawTx: {
+                title: "Daily Scratch Card",
+                type: "SCRATCH_COIN",
+                coinsChange: coins,
+                amount: 0,
+                wallet: "Coins Wallet",
+                status: "Scratched",
+                transactionId: c.cardId || "-",
+                dateTime: dt,
+                details: "Scratch card reward credited"
+              }
+            });
+          }
+        }
+      });
+
+      const badge = document.getElementById("coinHistoryCountBadge");
+      if (badge) badge.textContent = entries.length + " Entries";
+
+      const box = document.getElementById("coinHistoryList");
+      if (!box) return;
+
+      if (!entries.length) {
+        box.innerHTML = '<div class="empty-state">No scratch card or referral coin history yet.</div>';
+        return;
+      }
+
+      box.innerHTML = entries.map((item, idx) => {
+        const isRef = item.kind === "Referral";
+        return '<div class="tx-item" onclick="openCoinHistoryDetail(' + idx + ')">' +
+          '<div>' +
+            '<div class="tx-title">' + escapeHtml(item.title) + '</div>' +
+            '<div class="tx-meta">' + escapeHtml(item.dateTime) + '</div>' +
+          '</div>' +
+          '<div class="tx-right">' +
+            '<div class="tx-amt-coin">+' + item.coins + ' Coins</div>' +
+            '<span class="status-badge ' + (isRef ? 'st-approved' : 'st-scratched') + '">' + escapeHtml(item.kind) + '</span>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+
+      state._coinHistoryEntries = entries;
+    }
+
+    function openCoinHistoryDetail(index) {
+      const list = state._coinHistoryEntries || [];
+      const item = list[index];
+      if (!item) return;
+      state.selectedTransaction = item.rawTx;
+      navigateTo("transactionDetail");
     }
 
     function renderRewardsSummaryUI() {
@@ -3624,24 +4045,23 @@
         coinsNeededToConvert: Math.max(0, minC - availableCoins),
         progressPercent: Math.min(100, Math.round((availableCoins / minC) * 100)),
         statusMessage: availableCoins >= minC
-          ? ("Ready to convert! " + availableCoins + " Coins = ₹" + (availableCoins / rate).toFixed(2) + " in Main Wallet")
-          : ("Need " + Math.max(0, minC - availableCoins) + " more Coins to convert (Min: " + minC + " Coins)")
+          ? ("Ready to convert")
+          : ("Need " + Math.max(0, minC - availableCoins) + " more Coins to convert")
       };
 
-      document.getElementById("rewardCoinsVal").textContent = availableCoins;
+      const cashVal = Number(ci.availableCashValue !== undefined ? ci.availableCashValue : (availableCoins / rate)).toFixed(2);
+      document.getElementById("rewardCoinsSummary").textContent = availableCoins + " = ₹" + cashVal;
       document.getElementById("rewardLifetimeTotal").textContent = rs.lifetimeTotalCoins;
-      document.getElementById("rewardRateHint").textContent =
-        ci.coinsPerRupee + " Coins = ₹1.00 Main Wallet | Value: ₹" + Number(ci.availableCashValue || 0).toFixed(2);
-      document.getElementById("convertLimitLabel").textContent = "Min Convert Limit: " + ci.minCoinsConvert + " Coins";
-      document.getElementById("convertProgressText").textContent = availableCoins + " / " + ci.minCoinsConvert + " Coins";
+      document.getElementById("rewardRatePill").textContent = "🪙 " + (ci.coinsPerRupee || rate) + "=₹1";
       document.getElementById("convertProgressFill").style.width =
         Math.min(100, Math.max(0, Number(ci.progressPercent) || 0)) + "%";
 
       const noteEl = document.getElementById("convertStatusNote");
       if (ci.canConvert) {
-        noteEl.innerHTML = '<i class="fas fa-check-circle" style="color:#fef08a;"></i><span>' + escapeHtml(ci.statusMessage) + '</span>';
+        noteEl.innerHTML = '<i class="fas fa-check-circle" style="color:#86efac;"></i><span>Ready to convert</span>';
       } else {
-        noteEl.innerHTML = '<i class="fas fa-circle-info"></i><span>' + escapeHtml(ci.statusMessage) + '</span>';
+        const needed = Math.max(0, Number(ci.coinsNeededToConvert !== undefined ? ci.coinsNeededToConvert : (minC - availableCoins)));
+        noteEl.innerHTML = '<span>Need ' + needed + ' more Coins to convert</span>';
       }
     }
 
@@ -3651,17 +4071,15 @@
 
       const mainWalletBal = getUserMainWallet(u);
       const withdrawableBal = getUserWithdrawable(u);
-      const minMainW = state.settings.minWithdrawMain || 10;
 
       document.getElementById("headerGreeting").textContent = "Hi, " + (u.name || "User");
 
       document.getElementById("dashTotalBal").textContent = fmtRs(mainWalletBal);
-      document.getElementById("dashWithdrawableHint").textContent = "Withdrawable: " + fmtRs(withdrawableBal);
+      document.getElementById("dashWithdrawableHint").textContent = "Withdrawable Balance: " + fmtRs(withdrawableBal);
 
       renderRewardsSummaryUI();
 
       document.getElementById("wdrCoinAvailBal").textContent = fmtRs(withdrawableBal);
-      document.getElementById("wdrMainMin").textContent = "Min Withdrawal: ₹" + minMainW;
 
       const refCoins = Number(state.settings.referralCoins || 0);
       document.getElementById("myRefCodeDisplay").textContent = u.referralCode || "--------";
@@ -3847,7 +4265,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(activeUpi).catch(() => {});
       }
-      showModal({ type: "ok", title: "UPI ID Copied", html: "<b>" + escapeHtml(activeUpi) + "</b> copied to clipboard." });
+      showModal({ type: "ok", title: "UPI ID Copied", rows: [{ label: "UPI ID", value: activeUpi }], note: "UPI ID copied to clipboard." });
     }
 
     async function submitPaymentUtr(e) {
@@ -3856,7 +4274,7 @@
 
       const utrValue = document.getElementById("utrNumberInput").value.replace(/\D/g, "").trim();
       if (!/^\d{12}$/.test(utrValue)) {
-        showModal({ type: "err", title: "Invalid UTR", html: "Please enter a valid 12-digit numeric UTR number." });
+        showModal({ type: "err", title: "Invalid UTR", note: "Please enter a valid 12-digit numeric UTR number." });
         return;
       }
 
@@ -3875,7 +4293,7 @@
         });
 
         if (!res.success) {
-          showModal({ type: "err", title: "Submission Failed", html: escapeHtml(res.message || "Unable to submit UTR.") });
+          showModal({ type: "err", title: "Submission Failed", note: escapeHtml(res.message || "Unable to submit UTR.") });
           return;
         }
 
@@ -3900,14 +4318,15 @@
         showModal({
           type: "ok",
           title: "Request Submitted!",
-          html:
-            '<div class="detail-row"><span>Package</span><b>₹' + pkg + '</b></div>' +
-            '<div class="detail-row"><span>UTR Number</span><b>' + escapeHtml(utrValue) + '</b></div>' +
-            '<div class="detail-row"><span>Status</span><b>Pending Approval</b></div>' +
-            '<div style="margin-top:10px;font-size:13px;color:#475569;">Your ₹' + pkg + ' package will activate once verified by admin.</div>'
+          rows: [
+            { label: "Package", value: "₹" + pkg },
+            { label: "UTR Number", value: utrValue },
+            { label: "Status", value: "Pending Approval" }
+          ],
+          note: "Your ₹" + pkg + " package will activate once verified by admin."
         });
       } catch (err) {
-        showModal({ type: "err", title: "Error", html: escapeHtml(err.message) });
+        showModal({ type: "err", title: "Error", note: escapeHtml(err.message) });
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<i class="fas fa-check-circle"></i> Submit UTR &amp; Activate';
@@ -4062,7 +4481,7 @@
         state.loaded.rewards = true;
       } catch (e) {
         if (!state.loaded.rewards) {
-          showModal({ type: "err", title: "Error", html: escapeHtml(e.message) });
+          showModal({ type: "err", title: "Error", note: escapeHtml(e.message) });
         }
       }
     }
@@ -4243,7 +4662,7 @@
         });
         if (!res.success) {
           closeScratchPopup();
-          showModal({ type: "err", title: "Scratch Card", html: escapeHtml(res.message) });
+          showModal({ type: "err", title: "Scratch Card", note: escapeHtml(res.message) });
           return;
         }
 
@@ -4281,8 +4700,12 @@
       if (coins < minC) {
         showModal({
           type: "info",
-          title: "Minimum Coins Required",
-          html: "You need <b>" + needed + " more Coins</b> to reach the minimum conversion limit of <b>" + minC + " Coins</b>. You currently have <b>" + coins + " Coins</b>."
+          title: "Coins Required",
+          rows: [
+            { label: "Coins", value: coins },
+            { label: "Needed", value: needed + " Coins" }
+          ],
+          note: "Need " + needed + " more Coins to convert"
         });
         return;
       }
@@ -4298,25 +4721,26 @@
           token: state.session.token
         });
         if (!res.success) {
-          showModal({ type: "err", title: "Conversion Failed", html: escapeHtml(res.message) });
+          showModal({ type: "err", title: "Failed", note: escapeHtml(res.message) });
           return;
         }
         applyUserAndSettingsIfChanged(res.user, null, undefined, res.rewardsSummary, res.conversionInfo);
         state.snapshots.transactions = "";
         showModal({
           type: "ok",
-          title: "Added to Main Wallet!",
-          html:
-            '<div class="detail-row"><span>Coins Converted</span><b>' + res.coinsConverted + ' Coins</b></div>' +
-            '<div class="detail-row"><span>Added to Main Wallet</span><b>' + fmtRs(res.rupeesAdded) + '</b></div>' +
-            '<div class="detail-row"><span>Transaction ID</span><b>' + escapeHtml(res.transactionId) + '</b></div>' +
-            '<div class="detail-row"><span>Date &amp; Time</span><b>' + escapeHtml(res.dateTime) + '</b></div>'
+          title: "Cash Added!",
+          rows: [
+            { label: "Coins", value: res.coinsConverted },
+            { label: "Main Wallet", value: fmtRs(res.rupeesAdded), style: "color:#15803d;" },
+            { label: "Txn ID", value: res.transactionId }
+          ],
+          note: "Ready to withdraw."
         });
       } catch (e) {
-        showModal({ type: "err", title: "Error", html: escapeHtml(e.message) });
+        showModal({ type: "err", title: "Error", note: escapeHtml(e.message) });
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-exchange-alt"></i> Convert to Main Wallet';
+        btn.innerHTML = '<i class="fas fa-wallet"></i> Get Cash';
       }
     }
 
@@ -4335,7 +4759,6 @@
       document.getElementById("wdrSumChargeLbl").textContent =
         "Withdrawal Charge (" + (state.settings.withdrawChargePercent || 0) + "%)";
 
-      hideErr("wdrInlineErr");
       renderWithdrawBankPreview();
       updateWithdrawPreview();
       state.prevSection = state.currentSection;
@@ -4358,7 +4781,6 @@
     }
 
     function updateWithdrawPreview() {
-      hideErr("wdrInlineErr");
       const btn = document.getElementById("btnSubmitWithdraw");
       const summaryBox = document.getElementById("wdrSummaryBox");
       const hintEl = document.getElementById("wdrAmountHint");
@@ -4372,16 +4794,11 @@
       if (!rawStr || amount <= 0) {
         if (hintEl) {
           hintEl.textContent = "";
-          hintEl.classList.remove("show");
+          hintEl.className = "inline-hint";
         }
         if (summaryBox) summaryBox.classList.add("hidden");
         btn.disabled = true;
         return;
-      }
-
-      if (hintEl) {
-        hintEl.textContent = "Eligible: " + fmtRs(eligibleAvail) + " • Min: ₹" + minW;
-        hintEl.classList.add("show");
       }
 
       if (summaryBox) summaryBox.classList.remove("hidden");
@@ -4395,14 +4812,24 @@
       document.getElementById("wdrSumNet").textContent = fmtRs(netAmt);
 
       if (amount < minW) {
-        showErr("wdrInlineErr", "Minimum withdrawal is ₹" + minW + ".");
+        if (hintEl) {
+          hintEl.textContent = "Minimum withdrawal is ₹" + minW + ".";
+          hintEl.className = "inline-hint err show";
+        }
         btn.disabled = true;
         return;
       }
       if (amount > eligibleAvail) {
-        showErr("wdrInlineErr", "Max withdrawable balance is " + fmtRs(eligibleAvail) + ". Running package earnings unlock automatically on maturity.");
+        if (hintEl) {
+          hintEl.textContent = "Max withdrawable balance is " + fmtRs(eligibleAvail) + ".";
+          hintEl.className = "inline-hint err show";
+        }
         btn.disabled = true;
         return;
+      }
+      if (hintEl) {
+        hintEl.textContent = "Eligible: " + fmtRs(eligibleAvail);
+        hintEl.className = "inline-hint show";
       }
       btn.disabled = false;
     }
@@ -4411,9 +4838,16 @@
       const amount = Number(document.getElementById("wdrAmountInput").value);
       const eligibleAvail = getUserWithdrawable(state.user);
       const minW = state.settings.minWithdrawMain || 10;
+      const hintEl = document.getElementById("wdrAmountHint");
 
-      if (!amount || amount < minW) return showErr("wdrInlineErr", "Minimum withdrawal is ₹" + minW + ".");
-      if (amount > eligibleAvail) return showErr("wdrInlineErr", "Max withdrawable balance is " + fmtRs(eligibleAvail) + ".");
+      if (!amount || amount < minW) {
+        if (hintEl) { hintEl.textContent = "Minimum withdrawal is ₹" + minW + "."; hintEl.className = "inline-hint err show"; }
+        return;
+      }
+      if (amount > eligibleAvail) {
+        if (hintEl) { hintEl.textContent = "Max withdrawable balance is " + fmtRs(eligibleAvail) + "."; hintEl.className = "inline-hint err show"; }
+        return;
+      }
 
       const btn = document.getElementById("btnSubmitWithdraw");
       btn.disabled = true;
@@ -4432,14 +4866,14 @@
             showModal({
               type: "info",
               title: "Bank Details Required",
-              html: escapeHtml(res.message),
+              note: escapeHtml(res.message),
               buttons: [
                 { label: "Cancel", className: "btn-outline" },
                 { label: "Add Bank Details", className: "btn-primary", onClick: () => navigateTo("profile") }
               ]
             });
           } else {
-            showModal({ type: "err", title: "Withdrawal Failed", html: escapeHtml(res.message) });
+            showModal({ type: "err", title: "Withdrawal Failed", note: escapeHtml(res.message) });
           }
           return;
         }
@@ -4458,25 +4892,27 @@
         showModal({
           type: "ok",
           title: "Withdrawal Request Submitted!",
-          html:
-            '<div class="detail-row"><span>Source</span><b>' + escapeHtml(w.walletLabel) + '</b></div>' +
-            '<div class="detail-row"><span>Amount</span><b>' + fmtRs(w.amount) + '</b></div>' +
-            '<div class="detail-row"><span>Charge (' + w.chargePercent + '%)</span><b style="color:#dc2626;">- ' + fmtRs(w.chargeAmount) + '</b></div>' +
-            '<div class="detail-row"><span>Net Receivable</span><b style="color:#15803d;">' + fmtRs(w.netAmount) + '</b></div>' +
-            '<div class="detail-row"><span>Transaction ID</span><b>' + escapeHtml(w.transactionId) + '</b></div>' +
-            '<div class="detail-row"><span>Date &amp; Time</span><b>' + escapeHtml(w.dateTime) + '</b></div>' +
-            '<div class="detail-row"><span>Status</span><b>' + escapeHtml(w.status) + '</b></div>',
+          rows: [
+            { label: "Source", value: w.walletLabel },
+            { label: "Amount", value: fmtRs(w.amount) },
+            { label: "Charge (" + w.chargePercent + "%)", value: "- " + fmtRs(w.chargeAmount), style: "color:#dc2626;" },
+            { label: "Net Receivable", value: fmtRs(w.netAmount), style: "color:#15803d;" },
+            { label: "Transaction ID", value: w.transactionId },
+            { label: "Date & Time", value: w.dateTime },
+            { label: "Status", value: w.status }
+          ],
+          note: "Your withdrawal request will be credited after admin verification.",
           buttons: [{ label: "Done", className: "btn-primary", onClick: () => navigateTo("transactions") }]
         });
       } catch (e) {
-        showModal({ type: "err", title: "Error", html: escapeHtml(e.message) });
+        showModal({ type: "err", title: "Error", note: escapeHtml(e.message) });
       } finally {
         btn.disabled = false;
         btn.innerHTML = '<i class="fas fa-paper-plane"></i> Withdraw Now';
       }
     }
 
-    // ---------------- TRANSACTIONS ----------------
+    // ---------------- TRANSACTIONS & DETAIL PAGE ----------------
 
     function renderFilteredTransactions() {
       const list = state.currentTxFilter === "ALL"
@@ -4523,6 +4959,74 @@
       renderFilteredTransactions();
     }
 
+    function openTransactionDetailById(txId) {
+      const found = (state.allTransactions || []).find(t => String(t.transactionId) === String(txId));
+      if (!found) return;
+      state.selectedTransaction = found;
+      navigateTo("transactionDetail");
+    }
+
+    function extractPackageLabel(t) {
+      if (!t) return "";
+      if (t.packageName) return String(t.packageName);
+      if (t.pkg) return "₹" + String(t.pkg) + " Package";
+      if (t.packageId) return String(t.packageId);
+      const det = String(t.details || "");
+      const m = det.match(/(?:package|plan|pkg)\s*[:#-]?\s*₹?\s*\d+/i);
+      return m ? m[0] : "";
+    }
+
+    function renderTransactionDetailPage() {
+      const card = document.getElementById("txDetailCard");
+      const t = state.selectedTransaction;
+      if (!card) return;
+      if (!t) {
+        card.innerHTML = '<div class="empty-state">No transaction details available.</div>';
+        return;
+      }
+
+      const stLower = String(t.status || "").toLowerCase();
+      const stClass = stLower === "pending" || stLower === "process"
+        ? "st-pending"
+        : (stLower === "rejected" || stLower === "failed" ? "st-rejected" : "st-completed");
+
+      let amtText = "";
+      let amtColor = "#15803d";
+      if (t.type === "SCRATCH_COIN" || (t.type === "REFERRAL_BONUS" && Number(t.coinsChange || 0) > 0)) {
+        amtText = "+" + Number(t.coinsChange || 0) + " Coins";
+        amtColor = "#b45309";
+      } else if (t.type === "PACKAGE_BUY") {
+        amtText = fmtRs(Math.abs(Number(t.amount || 0)));
+        amtColor = "#1d4ed8";
+      } else if (t.type === "PACKAGE_MATURITY") {
+        amtText = fmtRs(Number(t.amount || 0));
+        amtColor = "#15803d";
+      } else if (Number(t.amount || 0) >= 0) {
+        amtText = "+" + fmtRs(t.amount);
+        amtColor = "#15803d";
+      } else {
+        amtText = fmtRs(t.amount);
+        amtColor = "#dc2626";
+      }
+
+      const pkgLabel = extractPackageLabel(t);
+
+      card.innerHTML =
+        '<div class="tx-detail-hero">' +
+          '<div class="tx-title" style="font-size:17px;">' + escapeHtml(t.title || "Transaction") + '</div>' +
+          '<div class="tx-detail-amt" style="color:' + amtColor + ';">' + escapeHtml(amtText) + '</div>' +
+          '<span class="status-badge ' + stClass + '">' + escapeHtml(t.status || "-") + '</span>' +
+        '</div>' +
+        '<div class="tx-detail-rows">' +
+          (pkgLabel ? ('<div class="detail-row"><span>Package</span><b>' + escapeHtml(pkgLabel) + '</b></div>') : '') +
+          '<div class="detail-row"><span>Transaction ID</span><b>' + escapeHtml(t.transactionId || "-") + '</b></div>' +
+          '<div class="detail-row"><span>Type</span><b>' + escapeHtml(t.type || "-") + '</b></div>' +
+          '<div class="detail-row"><span>Wallet</span><b>' + escapeHtml(t.wallet || "-") + '</b></div>' +
+          '<div class="detail-row"><span>Date &amp; Time</span><b>' + escapeHtml(t.dateTime || "-") + '</b></div>' +
+          (t.details ? ('<div class="detail-row"><span>Details</span><b>' + escapeHtml(t.details) + '</b></div>') : '') +
+        '</div>';
+    }
+
     function renderTxList(containerId, list) {
       const box = document.getElementById(containerId);
       if (!box) return;
@@ -4547,11 +5051,11 @@
         const stClass = stLower === "pending" || stLower === "process"
           ? "st-pending"
           : (stLower === "rejected" || stLower === "failed" ? "st-rejected" : "st-completed");
-        return '<div class="tx-item">' +
+        const rowTitle = t.type === "DAILY_EARNING" ? "Daily Earning Received" : t.title;
+        return '<div class="tx-item" onclick="openTransactionDetailById(\'' + escapeHtml(t.transactionId) + '\')">' +
           '<div>' +
-            '<div class="tx-title">' + escapeHtml(t.title) + '</div>' +
-            '<div class="tx-meta">' + escapeHtml(t.transactionId) + ' &bull; ' + escapeHtml(t.wallet) + '<br>' + escapeHtml(t.dateTime) +
-            (t.details ? ('<br>' + escapeHtml(t.details)) : '') + '</div>' +
+            '<div class="tx-title">' + escapeHtml(rowTitle) + '</div>' +
+            '<div class="tx-meta">' + escapeHtml(t.dateTime) + '</div>' +
           '</div>' +
           '<div class="tx-right">' +
             amtHtml +
@@ -4677,10 +5181,10 @@
       const text = getReferralShareMessage();
       if (navigator.clipboard) {
         navigator.clipboard.writeText(text).then(() => {
-          showModal({ type: "ok", title: "Copied!", html: "Referral message &amp; link copied:<br><small>" + escapeHtml(text).replace(/\n/g, "<br>") + "</small>" });
+          showModal({ type: "ok", title: "Copied!", note: "Referral message &amp; link copied to clipboard." });
         });
       } else {
-        showModal({ type: "info", title: "Referral Link", html: escapeHtml(text).replace(/\n/g, "<br>") });
+        showModal({ type: "info", title: "Referral Link", note: escapeHtml(text).replace(/\n/g, "<br>") });
       }
     }
 
@@ -4771,26 +5275,44 @@
       btn.disabled = true;
       btn.textContent = "Saving...";
 
+      const holder = document.getElementById("bfHolder").value.trim();
+      const bankName = document.getElementById("bfBank").value.trim();
+      const accNum = document.getElementById("bfAcc").value.trim();
+      const ifsc = document.getElementById("bfIFSC").value.trim().toUpperCase();
+      const upi = document.getElementById("bfUPI").value.trim();
+
       try {
         const res = await apiCall({
           action: "saveBankDetails",
           mobile: state.session.mobile,
           token: state.session.token,
-          accountName: document.getElementById("bfHolder").value.trim(),
-          bankName: document.getElementById("bfBank").value.trim(),
-          accountNumber: document.getElementById("bfAcc").value.trim(),
-          ifsc: document.getElementById("bfIFSC").value.trim().toUpperCase(),
-          upi: document.getElementById("bfUPI").value.trim()
+          accountName: holder,
+          bankName: bankName,
+          accountNumber: accNum,
+          ifsc: ifsc,
+          upi: upi
         });
         if (!res.success) {
-          showModal({ type: "err", title: "Bank Details Error", html: escapeHtml(res.message) });
+          showModal({ type: "err", title: "Bank Details Error", note: escapeHtml(res.message) });
           return;
         }
         applyUserAndSettingsIfChanged(res.user, null, undefined);
         renderProfileUI();
-        showModal({ type: "ok", title: "Saved!", html: escapeHtml(res.message) });
+        const bankRows = [
+          { label: "Account Holder", value: holder },
+          { label: "Bank Name", value: bankName },
+          { label: "Account No.", value: accNum.length > 4 ? ("XXXX" + accNum.slice(-4)) : accNum },
+          { label: "IFSC Code", value: ifsc }
+        ];
+        if (upi) bankRows.push({ label: "UPI ID", value: upi });
+        showModal({
+          type: "ok",
+          title: "Bank Details Saved!",
+          rows: bankRows,
+          note: escapeHtml(res.message || "Your payout bank details are ready for withdrawals.")
+        });
       } catch (err) {
-        showModal({ type: "err", title: "Error", html: escapeHtml(err.message) });
+        showModal({ type: "err", title: "Error", note: escapeHtml(err.message) });
       } finally {
         btn.disabled = false;
         btn.textContent = "Save Details";
@@ -4803,8 +5325,8 @@
       const newPin = document.getElementById("cpNewPin").value.trim();
       const confirmPin = document.getElementById("cpConfirmPin").value.trim();
 
-      if (!/^\d{6}$/.test(newPin)) return showModal({ type: "err", title: "Invalid PIN", html: "New PIN must be a 6-digit number." });
-      if (newPin !== confirmPin) return showModal({ type: "err", title: "Mismatch", html: "New PIN and Confirm PIN do not match." });
+      if (!/^\d{6}$/.test(newPin)) return showModal({ type: "err", title: "Invalid PIN", note: "New PIN must be a 6-digit number." });
+      if (newPin !== confirmPin) return showModal({ type: "err", title: "Mismatch", note: "New PIN and Confirm PIN do not match." });
 
       const btn = document.getElementById("btnChangePin");
       btn.disabled = true;
@@ -4818,16 +5340,16 @@
           oldPin,
           newPin
         });
-        if (!res.success) return showModal({ type: "err", title: "PIN Change Failed", html: escapeHtml(res.message) });
+        if (!res.success) return showModal({ type: "err", title: "PIN Change Failed", note: escapeHtml(res.message) });
         document.getElementById("changePinForm").reset();
         if (state.session) {
           state.session.isTempPin = false;
           localStorage.setItem("smartgrow_session", JSON.stringify(state.session));
         }
         syncUserUI();
-        showModal({ type: "ok", title: "PIN Changed!", html: escapeHtml(res.message) });
+        showModal({ type: "ok", title: "PIN Changed!", note: escapeHtml(res.message) });
       } catch (err) {
-        showModal({ type: "err", title: "Error", html: escapeHtml(err.message) });
+        showModal({ type: "err", title: "Error", note: escapeHtml(err.message) });
       } finally {
         btn.disabled = false;
         btn.textContent = "Update PIN";
@@ -4855,7 +5377,7 @@
       showModal({
         type: "info",
         title: "Log Out?",
-        html: "Are you sure you want to log out of your SmartGrow account?",
+        note: "Are you sure you want to log out of your SmartGrow account?",
         buttons: [
           { label: "Cancel", className: "btn-outline" },
           {
@@ -4894,7 +5416,7 @@
       showModal({
         type: "info",
         title: "Exit Admin Panel?",
-        html: "Admin Panel se bahar jaane par aapka Admin session auto-logout ho jayega.",
+        note: "Admin Panel se bahar jaane par aapka Admin session auto-logout ho jayega.",
         buttons: [
           { label: "Cancel", className: "btn-outline" },
           {
@@ -5200,15 +5722,15 @@
       showActionLoader(decision === "APPROVED" ? "Approving package..." : "Rejecting package...");
       try {
         const res = await apiCall({ action: "processPackageRequest", adminToken: state.adminToken, entryId, decision });
-        if (!res.success) return showModal({ type: "err", title: "Error", html: escapeHtml(res.message) });
+        if (!res.success) return showModal({ type: "err", title: "Error", note: escapeHtml(res.message) });
         const pkgs = res.pendingPackages || [];
         state.adminPackages = pkgs;
         state.snapshots.adminPackages = snapshotOf(pkgs);
         updateAdminApprovalCounts();
         renderAdminPackageRequests(pkgs);
-        showModal({ type: "ok", title: "Updated!", html: escapeHtml(res.message) });
+        showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) });
       } catch (e) {
-        showModal({ type: "err", title: "Error", html: escapeHtml(e.message) });
+        showModal({ type: "err", title: "Error", note: escapeHtml(e.message) });
       } finally {
         hideActionLoader();
       }
@@ -5354,7 +5876,7 @@
         closePlanModal();
         renderAdminPlansList();
         renderDashboardPlans();
-        showModal({ type: "ok", title: isEdit ? "Plan Updated!" : "Plan Added!", html: escapeHtml(res.message || "Plan saved successfully.") });
+        showModal({ type: "ok", title: isEdit ? "Plan Updated!" : "Plan Added!", note: escapeHtml(res.message || "Plan saved successfully.") });
       } catch (err) {
         showErr("errPlanModal", "Error: " + err.message);
       } finally {
@@ -5370,7 +5892,11 @@
       showModal({
         type: "info",
         title: "Delete Plan?",
-        html: "Are you sure you want to delete the <b>₹" + escapeHtml(plan.pkg) + "</b> plan (" + escapeHtml(plan.tenure) + " Days)?",
+        rows: [
+          { label: "Package", value: "₹" + plan.pkg },
+          { label: "Validity", value: plan.tenure + " Days" }
+        ],
+        note: "Are you sure you want to delete this plan?",
         buttons: [
           { label: "Cancel", className: "btn-outline" },
           {
@@ -5380,16 +5906,16 @@
               showActionLoader("Deleting plan...");
               try {
                 const res = await apiCall({ action: "deletePlan", adminToken: state.adminToken, id: planId });
-                if (!res.success) return showModal({ type: "err", title: "Error", html: escapeHtml(res.message) });
+                if (!res.success) return showModal({ type: "err", title: "Error", note: escapeHtml(res.message) });
                 if (Array.isArray(res.plans)) {
                   state.plans = res.plans;
                   state.snapshots.plans = snapshotOf(res.plans);
                 }
                 renderAdminPlansList();
                 renderDashboardPlans();
-                showModal({ type: "ok", title: "Deleted!", html: "Plan removed successfully." });
+                showModal({ type: "ok", title: "Deleted!", note: "Plan removed successfully." });
               } catch (err) {
-                showModal({ type: "err", title: "Error", html: escapeHtml(err.message) });
+                showModal({ type: "err", title: "Error", note: escapeHtml(err.message) });
               } finally {
                 hideActionLoader();
               }
@@ -5554,15 +6080,15 @@
       showActionLoader(decision === "APPROVED" ? "Approving withdrawal..." : "Rejecting & refunding...");
       try {
         const res = await apiCall({ action: "processWithdrawal", adminToken: state.adminToken, transactionId: txId, decision });
-        if (!res.success) return showModal({ type: "err", title: "Error", html: escapeHtml(res.message) });
+        if (!res.success) return showModal({ type: "err", title: "Error", note: escapeHtml(res.message) });
         const wdrs = res.withdrawals || [];
         state.adminWithdrawals = wdrs;
         state.snapshots.adminWithdrawals = snapshotOf(wdrs);
         updateAdminApprovalCounts();
         renderAdminWithdrawals(wdrs);
-        showModal({ type: "ok", title: "Updated!", html: escapeHtml(res.message) });
+        showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) });
       } catch (e) {
-        showModal({ type: "err", title: "Error", html: escapeHtml(e.message) });
+        showModal({ type: "err", title: "Error", note: escapeHtml(e.message) });
       } finally {
         hideActionLoader();
       }
