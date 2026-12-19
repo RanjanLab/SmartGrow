@@ -75,6 +75,17 @@
         });
       }
 
+      if (OneSignal.Notifications && OneSignal.Notifications.addEventListener) {
+        OneSignal.Notifications.addEventListener("foregroundWillDisplay", function(event) {
+          try {
+            const n = event && event.notification;
+            if (n && typeof showToastBanner === "function") {
+              showToastBanner(n.title || "SmartGrow", n.body || "");
+            }
+          } catch (e) {}
+        });
+      }
+
       const isOptedIn = !!(
         OneSignal.User &&
         OneSignal.User.PushSubscription &&
@@ -119,6 +130,29 @@
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
     .hidden { display: none !important; }
+
+    /* Instant In-App Notification Toast */
+    .sg-toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #93c5fd;
+      border-left: 4px solid #22c55e;
+      border-radius: 14px;
+      padding: 12px 14px;
+      z-index: 4000;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+    .sg-toast.show { transform: translateX(-50%) translateY(0); }
+    .sg-toast-title { font-size: 13.5px; font-weight: 800; color: #fef08a; margin-bottom: 2px; }
+    .sg-toast-body { font-size: 12.5px; color: #f8fafc; line-height: 1.35; }
 
     /* Hide install icons & banners automatically when already running as installed PWA */
     @media (display-mode: standalone) {
@@ -1893,6 +1927,12 @@
 </head>
 <body>
 
+  <!-- Instant In-App Notification Toast -->
+  <div id="sgToast" class="sg-toast" onclick="this.classList.remove('show')">
+    <div class="sg-toast-title" id="sgToastTitle">SmartGrow</div>
+    <div class="sg-toast-body" id="sgToastBody"></div>
+  </div>
+
   <!-- ================= SHIMMER LOADING SCREEN ================= -->
   <div id="shimmerLoader">
     <div class="shimmer-header">
@@ -2925,6 +2965,177 @@
     const PAYMENT_MERCHANT_NAME = "SmartGrow";
     const GOOGLE_CLIENT_ID = "897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com";
 
+    // ================= INSTANT NOTIFICATION HELPERS =================
+    let toastTimer = null;
+    let adminPollTimer = null;
+
+    function showToastBanner(title, body) {
+      const el = document.getElementById("sgToast");
+      if (!el) return;
+      document.getElementById("sgToastTitle").textContent = title || "SmartGrow";
+      document.getElementById("sgToastBody").textContent = body || "";
+      el.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 4500);
+    }
+
+    function triggerInstantMobileNotification(title, body, tag) {
+      showToastBanner(title, body);
+      try {
+        if ("Notification" in window && Notification.permission === "granted") {
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+            navigator.serviceWorker.getRegistration().then(reg => {
+              if (reg && reg.showNotification) {
+                reg.showNotification(title, {
+                  body: body,
+                  tag: tag || ("sg_" + Date.now()),
+                  renotify: true,
+                  icon: document.getElementById("sgAppleIcon")?.href || undefined
+                }).catch(() => {
+                  new Notification(title, { body: body, tag: tag || undefined });
+                });
+              } else {
+                new Notification(title, { body: body, tag: tag || undefined });
+              }
+            }).catch(() => {
+              new Notification(title, { body: body, tag: tag || undefined });
+            });
+          } else {
+            new Notification(title, { body: body, tag: tag || undefined });
+          }
+        }
+      } catch (e) {}
+    }
+
+    function notifyNewDailyEarningsIfAny(txList) {
+      if (!Array.isArray(txList) || !state.session || !state.session.mobile) return;
+      const key = "sg_notified_daily_" + state.session.mobile;
+      let seen = new Set();
+      try {
+        const arr = JSON.parse(localStorage.getItem(key) || "[]");
+        if (Array.isArray(arr)) seen = new Set(arr);
+      } catch (e) {}
+
+      const dailyTx = txList.filter(t => String(t.type || "").toUpperCase() === "DAILY_EARNING");
+      if (!dailyTx.length) return;
+
+      if (!state.dailyAlertInitialized) {
+        dailyTx.forEach(t => seen.add(String(t.transactionId || (t.dateTime + "|" + t.amount))));
+        state.dailyAlertInitialized = true;
+        try { localStorage.setItem(key, JSON.stringify(Array.from(seen).slice(-200))); } catch (e) {}
+        return;
+      }
+
+      let alerted = false;
+      dailyTx.forEach(t => {
+        const id = String(t.transactionId || (t.dateTime + "|" + t.amount));
+        if (!seen.has(id)) {
+          seen.add(id);
+          alerted = true;
+          triggerInstantMobileNotification(
+            "Daily Earning Received",
+            "+" + fmtRs(Math.abs(Number(t.amount || 0))) + " credited to your SmartGrow account.",
+            "daily_" + id
+          );
+        }
+      });
+
+      if (alerted) {
+        try { localStorage.setItem(key, JSON.stringify(Array.from(seen).slice(-200))); } catch (e) {}
+      }
+    }
+
+    function notifyNewAdminRequestsIfAny(pkgs, wdrs, users) {
+      if (!state.adminToken) return;
+      const key = "sg_admin_seen_reqs";
+      let seen = new Set();
+      try {
+        const arr = JSON.parse(localStorage.getItem(key) || "[]");
+        if (Array.isArray(arr)) seen = new Set(arr);
+      } catch (e) {}
+
+      const pkgList = (Array.isArray(pkgs) ? pkgs : []).filter(p => String(p.status || "").toLowerCase() === "pending");
+      const wdrList = (Array.isArray(wdrs) ? wdrs : []).filter(w => String(w.status || "").toLowerCase() === "pending");
+      const bankList = (Array.isArray(users) ? users : []).filter(u => {
+        const b = u.bank || {};
+        return !!(b.accountNumber && b.ifsc) || !!b.upi;
+      });
+
+      if (!state.adminAlertInitialized) {
+        pkgList.forEach(p => seen.add("pkg_" + String(p.id || p.utr || "")));
+        wdrList.forEach(w => seen.add("wdr_" + String(w.transactionId || "")));
+        bankList.forEach(u => {
+          const b = u.bank || {};
+          seen.add("bank_" + String(u.mobile || "") + "_" + String(b.accountNumber || b.upi || ""));
+        });
+        state.adminAlertInitialized = true;
+        try { localStorage.setItem(key, JSON.stringify(Array.from(seen).slice(-400))); } catch (e) {}
+        return;
+      }
+
+      let changed = false;
+
+      pkgList.forEach(p => {
+        const id = "pkg_" + String(p.id || p.utr || "");
+        if (!seen.has(id)) {
+          seen.add(id);
+          changed = true;
+          triggerInstantMobileNotification(
+            "Package Buy Request",
+            "₹" + (p.pkg || "") + " from " + (p.userName || p.mobile || "User") + " (UTR: " + (p.utr || "-") + ")",
+            id
+          );
+        }
+      });
+
+      wdrList.forEach(w => {
+        const id = "wdr_" + String(w.transactionId || "");
+        if (!seen.has(id)) {
+          seen.add(id);
+          changed = true;
+          triggerInstantMobileNotification(
+            "Withdrawal Request",
+            fmtRs(w.amount) + " from " + (w.userName || w.mobile || "User"),
+            id
+          );
+        }
+      });
+
+      bankList.forEach(u => {
+        const b = u.bank || {};
+        const id = "bank_" + String(u.mobile || "") + "_" + String(b.accountNumber || b.upi || "");
+        if (!seen.has(id)) {
+          seen.add(id);
+          changed = true;
+          triggerInstantMobileNotification(
+            "Bank Details Request",
+            (u.name || "User") + " (" + (u.mobile || "") + ") — " + (b.bankName || "UPI"),
+            id
+          );
+        }
+      });
+
+      if (changed) {
+        try { localStorage.setItem(key, JSON.stringify(Array.from(seen).slice(-400))); } catch (e) {}
+      }
+    }
+
+    function startAdminPolling() {
+      stopAdminPolling();
+      adminPollTimer = setInterval(() => {
+        if (state.adminToken && state.currentSection === "admin") {
+          loadAdminData().catch(() => {});
+        }
+      }, 20000);
+    }
+
+    function stopAdminPolling() {
+      if (adminPollTimer) {
+        clearInterval(adminPollTimer);
+        adminPollTimer = null;
+      }
+    }
+
     // ================= ONESIGNAL PUSH ID HELPERS =================
     function getCurrentOneSignalId() {
       const id = String(window.sgOneSignalId || "").trim();
@@ -3143,6 +3354,8 @@
       scratchRevealed: false,
       scratchClaiming: false,
       bankMasked: true,
+      dailyAlertInitialized: false,
+      adminAlertInitialized: false,
       prevSection: "dashboard",
       currentSection: "dashboard",
       suppressPopState: false,
@@ -3265,6 +3478,8 @@
       Object.keys(state.loaded).forEach(k => { state.loaded[k] = false; });
       Object.keys(state.snapshots).forEach(k => { state.snapshots[k] = ""; });
       state.currentTxFilter = "ALL";
+      state.dailyAlertInitialized = false;
+      state.adminAlertInitialized = false;
     }
 
     function snapshotOf(obj) {
@@ -3472,6 +3687,7 @@
     }
 
     function clearSessionAndShowAuth() {
+      stopAdminPolling();
       state.session = null;
       state.user = null;
       state.adminToken = "";
@@ -3717,6 +3933,7 @@
         saveSession(res.user.mobile, res.token, res.isTempPin);
         state.user = res.user;
         if (res.settings) state.settings = Object.assign({}, state.settings, res.settings);
+        syncPushIdToBackend();
         enterAppAndLoadDashboard();
       } catch (e) {
         showErr("errLogin", "Error: " + e.message);
@@ -3830,6 +4047,7 @@
       activateSectionView("dashboard");
 
       await refreshDashboard(true);
+      loadAllTransactions().catch(() => {});
 
       if (state.session) {
         state.appVisible = true;
@@ -3915,6 +4133,7 @@
           state.allTransactions = txRes.transactions;
           state.snapshots.transactions = snapshotOf(txRes.transactions);
           state.loaded.transactions = true;
+          notifyNewDailyEarningsIfAny(txRes.transactions);
         }
         if (rewRes && rewRes.success) {
           if (Array.isArray(rewRes.history)) state.scratchHistory = rewRes.history;
@@ -4289,7 +4508,8 @@
           mobile: state.session.mobile,
           token: state.session.token,
           pkg, total, tenure,
-          utr: utrValue
+          utr: utrValue,
+          oneSignalId: getCurrentOneSignalId()
         });
 
         if (!res.success) {
@@ -4858,7 +5078,8 @@
           action: "requestWithdrawal",
           mobile: state.session.mobile,
           token: state.session.token,
-          amount: amount
+          amount: amount,
+          oneSignalId: getCurrentOneSignalId()
         });
 
         if (!res.success) {
@@ -4940,6 +5161,8 @@
         if (!res.success) return;
 
         const nextTx = res.transactions || [];
+        notifyNewDailyEarningsIfAny(nextTx);
+
         const txSnap = snapshotOf(nextTx);
         if (!state.loaded.transactions || txSnap !== state.snapshots.transactions) {
           state.allTransactions = nextTx;
@@ -5290,7 +5513,8 @@
           bankName: bankName,
           accountNumber: accNum,
           ifsc: ifsc,
-          upi: upi
+          upi: upi,
+          oneSignalId: getCurrentOneSignalId()
         });
         if (!res.success) {
           showModal({ type: "err", title: "Bank Details Error", note: escapeHtml(res.message) });
@@ -5397,6 +5621,7 @@
     // ---------------- ADMIN PANEL ----------------
 
     function openAdminPanelSection() {
+      stopAdminPolling();
       if (state.adminToken) {
         const oldToken = state.adminToken;
         state.adminToken = "";
@@ -5439,8 +5664,10 @@
     }
 
     function lockAdminPanelUI(msg) {
+      stopAdminPolling();
       state.adminToken = "";
       state.loaded.admin = false;
+      state.adminAlertInitialized = false;
       state.snapshots.adminUsers = "";
       state.snapshots.adminPackages = "";
       state.snapshots.adminWithdrawals = "";
@@ -5468,9 +5695,11 @@
         if (!res.success) return showErr("errAdminLogin", res.message || "Invalid Admin ID or Password.");
 
         state.adminToken = res.adminToken;
+        syncPushIdToBackend();
         syncAdminGateUI();
         switchAdminTab("overview");
         applyAdminResponse(res, true);
+        startAdminPolling();
         state.loaded.admin = true;
       } catch (err) {
         showErr("errAdminLogin", "Error: " + err.message);
@@ -5527,10 +5756,12 @@
         }
       }
 
+      notifyNewAdminRequestsIfAny(res.pendingPackages, res.withdrawals, res.users);
       updateAdminApprovalCounts();
     }
 
     function handleAdminLogout() {
+      stopAdminPolling();
       if (state.adminToken) {
         apiCall({ action: "adminLogout", adminToken: state.adminToken }).catch(() => {});
       }
@@ -5975,6 +6206,7 @@
           statusDiv.innerText = response.message;
           document.getElementById("notifForm").reset();
           updateStatsUI(response);
+          triggerInstantMobileNotification(title, message, "admin_notif_" + Date.now());
         } else {
           statusDiv.className = "error";
           statusDiv.innerText = response.message;
