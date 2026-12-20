@@ -1038,6 +1038,27 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
       margin-bottom: 16px;
     }
+    .utr-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .utr-input-wrap input {
+      padding-right: 76px;
+    }
+    .utr-paste-btn {
+      position: absolute;
+      right: 8px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .utr-paste-btn:active { background: #dbeafe; }
 
     /* ================= CLEAN MINIMAL COINS WALLET CARD ================= */
     .coins-card {
@@ -2471,7 +2492,7 @@
               <i class="fas fa-copy"></i> Copy UPI ID
             </button>
             <button type="button" class="qr-action-btn" id="btnShareQr" onclick="sharePaymentQrSilently()">
-              <i class="fas fa-share-nodes"></i> Pay
+              <i class="fas fa-share-nodes"></i> Share QR
             </button>
           </div>
 
@@ -2491,7 +2512,10 @@
           <form onsubmit="submitPaymentUtr(event)">
             <div class="form-group">
               <label for="utrNumberInput">UTR / Reference Number (12 Digits)</label>
-              <input type="tel" id="utrNumberInput" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR" required>
+              <div class="utr-input-wrap">
+                <input type="tel" id="utrNumberInput" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR" required>
+                <button type="button" class="utr-paste-btn" onclick="pasteUtrNumber()">Paste</button>
+              </div>
             </div>
             <button type="submit" class="btn-primary" id="btnSubmitUtr">
               <i class="fas fa-check-circle"></i> Submit UTR &amp; Activate
@@ -4522,7 +4546,26 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(activeUpi).catch(() => {});
       }
-      showModal({ type: "ok", title: "UPI ID Copied", rows: [{ label: "UPI ID", value: activeUpi }], note: "UPI ID copied to clipboard." });
+      showToastBanner("UPI ID Copied", activeUpi);
+    }
+
+    async function pasteUtrNumber() {
+      const inp = document.getElementById("utrNumberInput");
+      if (!inp) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const txt = await navigator.clipboard.readText();
+          const digits = String(txt || "").replace(/\D/g, "").slice(0, 12);
+          if (digits) {
+            inp.value = digits;
+            inp.focus();
+            showToastBanner("UTR Pasted", digits);
+            return;
+          }
+        }
+      } catch (e) {}
+      inp.focus();
+      showToastBanner("Paste UTR", "Press and hold inside the box to paste.");
     }
 
     async function submitPaymentUtr(e) {
