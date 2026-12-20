@@ -3137,9 +3137,10 @@
         if (!seen.has(id)) {
           seen.add(id);
           changed = true;
+          const pkgDate = String(p.createdAt || p.dateTime || getMobileDateTime()).split(" | ")[0];
           triggerInstantMobileNotification(
             "Package Buy Request",
-            "₹" + (p.pkg || "") + " from " + (p.userName || p.mobile || "User") + " (UTR: " + (p.utr || "-") + ")",
+            "₹" + (p.pkg || "") + " from " + (p.userName || p.mobile || "User") + " (UTR: " + (p.utr || "-") + ") • Date: " + pkgDate,
             id
           );
         }
