@@ -124,13 +124,13 @@
       -webkit-tap-highlight-color: transparent;
     }
     html, body {
-      background-color: #ffffff;
+      background-color: var(--sg-bg);
       color: var(--sg-ink);
       min-height: 100dvh;
       overflow-x: hidden;
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    /* Pure white status bar strip matching header seamlessly */
+    /* Seamless white status bar strip matching header without divider/shadow */
     body::before {
       content: "";
       position: fixed;
@@ -197,8 +197,8 @@
       padding-top: env(safe-area-inset-top, 0px);
       background: #ffffff;
       width: 100%;
-      border-bottom: 1px solid #e2e8f0;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      border: 0;
+      box-shadow: none;
     }
     .shimmer-header-inner {
       height: 60px;
@@ -507,8 +507,8 @@
       left: 0;
       width: 100%;
       z-index: 1000;
-      border-bottom: 1px solid #e2e8f0;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      border: 0;
+      box-shadow: none;
     }
     .header-inner {
       height: 60px;
@@ -2256,7 +2256,7 @@
   <!-- ================= MAIN APP ================= -->
   <div id="appContainer" class="hidden">
 
-    <!-- Header (Shown ONLY on Home / Dashboard Page — Pure #ffffff matching mobile status bar) -->
+    <!-- Header (Shown ONLY on Home / Dashboard Page — Pure #ffffff seamless with status bar) -->
     <header>
       <div class="header-inner">
         <div class="header-left">
