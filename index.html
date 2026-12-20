@@ -270,7 +270,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 28px 16px;
+      padding: 26px 16px;
       color: #475569;
       font-size: 13.5px;
       font-weight: 700;
@@ -3006,6 +3006,25 @@
     let adminPollTimer = null;
     let userPollTimer = null;
     let silentSyncInFlight = false;
+    const sectionSpinnerTimers = {};
+
+    function scheduleSectionSpinner(containerId, label, wrapInCard, delayMs) {
+      clearSectionSpinner(containerId);
+      const wait = typeof delayMs === "number" ? delayMs : 450;
+      sectionSpinnerTimers[containerId] = setTimeout(() => {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const inner = '<div class="nav-loading-box"><div class="nav-spinner"></div><span>' + escapeHtml(label || "Loading...") + '</span></div>';
+        el.innerHTML = wrapInCard ? ('<div class="panel-card">' + inner + '</div>') : inner;
+      }, wait);
+    }
+
+    function clearSectionSpinner(containerId) {
+      if (sectionSpinnerTimers[containerId]) {
+        clearTimeout(sectionSpinnerTimers[containerId]);
+        delete sectionSpinnerTimers[containerId];
+      }
+    }
 
     function showToastBanner(title, body) {
       const el = document.getElementById("sgToast");
@@ -4294,6 +4313,10 @@
       renderCoinHistoryPage();
       if (!state.session) return;
 
+      if (!state.loaded.transactions || !state.loaded.rewards) {
+        scheduleSectionSpinner("coinHistoryList", "Updating coins history...", false, 450);
+      }
+
       try {
         const [txRes, rewRes] = await Promise.all([
           apiCall({ action: "getTransactions", mobile: state.session.mobile, token: state.session.token }),
@@ -4322,11 +4345,13 @@
           applyUserAndSettingsIfChanged(rewRes.user, rewRes.settings, undefined, rewRes.rewardsSummary, rewRes.conversionInfo);
           state.loaded.rewards = true;
         }
-        if (updated) {
-          persistCache();
-          renderCoinHistoryPage();
-        }
-      } catch (e) {}
+        clearSectionSpinner("coinHistoryList");
+        if (updated) persistCache();
+        renderCoinHistoryPage();
+      } catch (e) {
+        clearSectionSpinner("coinHistoryList");
+        renderCoinHistoryPage();
+      }
     }
 
     function renderCoinHistoryPage() {
@@ -4528,6 +4553,10 @@
     async function refreshDashboard(isSilent) {
       if (!state.session) return;
 
+      if (!state.loaded.dashboard && !isSilent) {
+        scheduleSectionSpinner("dashPlansList", "Loading plans...", true, 450);
+      }
+
       try {
         const res = await apiCall({
           action: "getDashboard",
@@ -4535,6 +4564,7 @@
           token: state.session.token,
           oneSignalId: getCurrentOneSignalId()
         });
+        clearSectionSpinner("dashPlansList");
         if (!res.success) return;
 
         const badgeCount = typeof res.unscratchedCount !== "undefined"
@@ -4572,6 +4602,7 @@
 
         state.loaded.dashboard = true;
       } catch (e) {
+        clearSectionSpinner("dashPlansList");
         if (!state.loaded.dashboard && !isSilent) renderDashboardPlans();
       }
     }
@@ -4828,12 +4859,17 @@
       renderMyPackages();
       if (!state.session) return;
 
+      if (!state.loaded.packages) {
+        scheduleSectionSpinner("myPackagesList", "Loading packages...", true, 450);
+      }
+
       try {
         const res = await apiCall({
           action: "getPackages",
           mobile: state.session.mobile,
           token: state.session.token
         });
+        clearSectionSpinner("myPackagesList");
         if (!res.success) return;
 
         applyUserAndSettingsIfChanged(res.user, res.settings, undefined);
@@ -4856,7 +4892,10 @@
           persistCache();
         }
         state.loaded.packages = true;
-      } catch (e) {}
+      } catch (e) {
+        clearSectionSpinner("myPackagesList");
+        renderMyPackages();
+      }
     }
 
     function renderMyPackages() {
@@ -4926,12 +4965,17 @@
       renderScratchGridUI();
       if (!state.session) return;
 
+      if (!state.loaded.rewards) {
+        scheduleSectionSpinner("scratchCardsGrid", "Loading scratch cards...", false, 450);
+      }
+
       try {
         const res = await apiCall({
           action: "getRewardsData",
           mobile: state.session.mobile,
           token: state.session.token
         });
+        clearSectionSpinner("scratchCardsGrid");
         if (!res.success) return;
 
         const cardsTmp = Array.isArray(res.history) ? res.history.slice() : [];
@@ -4957,7 +5001,10 @@
           persistCache();
         }
         state.loaded.rewards = true;
-      } catch (e) {}
+      } catch (e) {
+        clearSectionSpinner("scratchCardsGrid");
+        renderScratchGridUI();
+      }
     }
 
     function renderScratchGridUI() {
@@ -5404,12 +5451,17 @@
       renderFilteredTransactions();
       if (!state.session) return;
 
+      if (!state.loaded.transactions) {
+        scheduleSectionSpinner("fullTxList", "Loading transactions...", false, 450);
+      }
+
       try {
         const res = await apiCall({
           action: "getTransactions",
           mobile: state.session.mobile,
           token: state.session.token
         });
+        clearSectionSpinner("fullTxList");
         if (!res.success) return;
 
         const nextTx = res.transactions || [];
@@ -5423,7 +5475,10 @@
           persistCache();
         }
         state.loaded.transactions = true;
-      } catch (e) {}
+      } catch (e) {
+        clearSectionSpinner("fullTxList");
+        renderFilteredTransactions();
+      }
     }
 
     function filterTransactions(type, btn) {
@@ -5585,12 +5640,17 @@
       renderReferralsList(state.referrals);
       if (!state.session) return;
 
+      if (!state.loaded.referrals) {
+        scheduleSectionSpinner("referredUsersList", "Loading referrals...", false, 450);
+      }
+
       try {
         const res = await apiCall({
           action: "getReferrals",
           mobile: state.session.mobile,
           token: state.session.token
         });
+        clearSectionSpinner("referredUsersList");
         if (!res.success) return;
 
         const nextTotalRefs = typeof res.totalReferrals !== "undefined"
@@ -5621,7 +5681,10 @@
           persistCache();
         }
         state.loaded.referrals = true;
-      } catch (e) {}
+      } catch (e) {
+        clearSectionSpinner("referredUsersList");
+        renderReferralsList(state.referrals);
+      }
     }
 
     function getReferralCodeForShare() {
@@ -6028,17 +6091,20 @@
       const box = document.getElementById("adminUsersResultList");
       const btn = document.getElementById("btnAdminSearch");
 
+      scheduleSectionSpinner("adminUsersResultList", "Searching users...", false, 350);
       btn.disabled = true;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
 
       try {
         const res = await apiCall({ action: "searchUsers", adminToken: state.adminToken, query: q });
+        clearSectionSpinner("adminUsersResultList");
         if (!res.success) {
           box.innerHTML = '<div class="empty-state">' + escapeHtml(res.message || "Search failed.") + '</div>';
           return;
         }
         renderAdminUsersList(res.users || []);
       } catch (err) {
+        clearSectionSpinner("adminUsersResultList");
         box.innerHTML = '<div class="empty-state">Error searching users.</div>';
       } finally {
         btn.disabled = false;
@@ -6468,16 +6534,35 @@
     async function loadAdminData() {
       if (!state.adminToken) return;
 
+      if (!state.loaded.admin) {
+        scheduleSectionSpinner("adminWithdrawalsList", "Loading requests...", false, 450);
+        scheduleSectionSpinner("adminPackageRequestsList", "Loading package requests...", false, 450);
+        scheduleSectionSpinner("adminBankRequestsList", "Loading bank requests...", false, 450);
+        scheduleSectionSpinner("adminUsersResultList", "Loading users...", false, 450);
+        scheduleSectionSpinner("adminPlansList", "Loading plans...", false, 450);
+      }
+
       try {
         const res = await apiCall({
           action: "getAdminData",
           adminToken: state.adminToken,
           oneSignalId: getCurrentOneSignalId()
         });
+        clearSectionSpinner("adminWithdrawalsList");
+        clearSectionSpinner("adminPackageRequestsList");
+        clearSectionSpinner("adminBankRequestsList");
+        clearSectionSpinner("adminUsersResultList");
+        clearSectionSpinner("adminPlansList");
         if (!res.success) return;
         applyAdminResponse(res, !state.loaded.admin);
         state.loaded.admin = true;
-      } catch (e) {}
+      } catch (e) {
+        clearSectionSpinner("adminWithdrawalsList");
+        clearSectionSpinner("adminPackageRequestsList");
+        clearSectionSpinner("adminBankRequestsList");
+        clearSectionSpinner("adminUsersResultList");
+        clearSectionSpinner("adminPlansList");
+      }
     }
 
     function renderAdminWithdrawals(listOverride) {
