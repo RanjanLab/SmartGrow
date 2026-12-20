@@ -3349,13 +3349,11 @@
           canvas.height = size;
           const ctx = canvas.getContext("2d");
 
-          // Safe-zone scale so the exact same logo renders completely inside all phone launchers
-          const pad = size * 0.11;
-          const drawSize = size - pad * 2;
-          const r = drawSize * 0.23;
+          // Full-bleed icon without outer white border
+          const drawSize = size;
+          const r = drawSize * 0.22;
 
           ctx.save();
-          ctx.translate(pad, pad);
           ctx.beginPath();
           ctx.moveTo(r, 0);
           ctx.lineTo(drawSize - r, 0);
@@ -3367,13 +3365,14 @@
           ctx.lineTo(0, r);
           ctx.quadraticCurveTo(0, 0, r, 0);
           ctx.closePath();
+          ctx.clip();
 
           const grad = ctx.createLinearGradient(0, 0, drawSize, drawSize);
           grad.addColorStop(0, "#0f172a");
           grad.addColorStop(0.55, "#1d4ed8");
           grad.addColorStop(1, "#16a34a");
           ctx.fillStyle = grad;
-          ctx.fill();
+          ctx.fillRect(0, 0, drawSize, drawSize);
 
           ctx.beginPath();
           ctx.arc(drawSize * 0.5, drawSize * 0.5, drawSize * 0.34, 0, Math.PI * 2);
@@ -6516,7 +6515,6 @@
           statusDiv.innerText = response.message;
           document.getElementById("notifForm").reset();
           updateStatsUI(response);
-          triggerInstantMobileNotification(title, message, "admin_notif_" + Date.now());
         } else {
           statusDiv.className = "error";
           statusDiv.innerText = response.message;
