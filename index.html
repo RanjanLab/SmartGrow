@@ -483,7 +483,6 @@
     #appContainer.no-header .main-content { margin-top: 0; }
     #appContainer.admin-fullscreen { padding-bottom: 24px; min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); background: var(--sg-bg); }
 
-    /* WHITE HEADER (Aligned with balance card right edge) */
     header {
       background-color: #ffffff;
       color: #0f172a;
@@ -611,7 +610,6 @@
     }
     .header-reward-count.show { display: inline-flex; }
 
-    /* Clean Slide Menu */
     .sidebar {
       position: fixed;
       top: calc(60px + env(safe-area-inset-top, 0px));
@@ -653,7 +651,6 @@
     }
     .sidebar a.logout-link i { color: #dc2626; }
 
-    /* Overlay */
     .overlay {
       display: none;
       position: fixed;
@@ -666,7 +663,6 @@
     }
     .overlay.active { display: block; }
 
-    /* Main Content */
     .main-content {
       margin-top: 60px;
       padding: 16px;
@@ -768,7 +764,6 @@
       flex-shrink: 0;
     }
 
-    /* White Cards */
     .panel-card {
       background: var(--sg-card-grad);
       border-radius: 14px;
@@ -978,10 +973,30 @@
       background: #ffffff;
       border: 1.5px solid #93c5fd;
       border-radius: 16px;
-      margin: 0 auto 14px auto;
+      margin: 0 auto 12px auto;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
     .qr-frame img { width: 192px; height: 192px; max-width: 100%; max-height: 100%; display: none; object-fit: contain; }
+    .qr-share-row {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .qr-share-btn {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      border-radius: 11px;
+      padding: 9px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .qr-share-btn:active { transform: scale(0.96); background: #dbeafe; }
     .qr-loader {
       display: flex;
       flex-direction: column;
@@ -2458,7 +2473,13 @@
               <div class="qr-spinner"></div>
               <span>Generating QR...</span>
             </div>
-            <img id="payQrImage" src="" alt="UPI QR Code">
+            <img id="payQrImage" src="" alt="UPI QR Code" crossorigin="anonymous">
+          </div>
+
+          <div class="qr-share-row">
+            <button type="button" class="qr-share-btn" id="btnShareQr" onclick="sharePaymentQrSilently()">
+              <i class="fas fa-share-nodes"></i> Share QR
+            </button>
           </div>
 
           <div class="upi-apps-strip">
@@ -4477,6 +4498,40 @@
       state.pendingActivationPlan = null;
       const target = state.prevSection || "dashboard";
       navigateTo(target === "paymentPage" ? "dashboard" : target, false, true);
+    }
+
+    async function sharePaymentQrSilently() {
+      const plan = state.pendingActivationPlan;
+      const pkg = plan ? plan.pkg : "";
+      const activeUpi = (state.settings && state.settings.adminUpiId) || "paytm.s2sqzza@pty";
+      const upiUri = pkg
+        ? ("upi://pay?pa=" + activeUpi + "&pn=" + encodeURIComponent(PAYMENT_MERCHANT_NAME) + "&am=" + pkg + "&cu=INR&tn=" + encodeURIComponent("Package " + pkg))
+        : activeUpi;
+      const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=" + encodeURIComponent(upiUri);
+
+      try {
+        const resp = await fetch(qrUrl);
+        const blob = await resp.blob();
+        const file = new File([blob], "SmartGrow-QR-" + (pkg || "UPI") + ".png", { type: "image/png" });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "SmartGrow QR",
+            text: "UPI: " + activeUpi + (pkg ? (" | Amount: ₹" + pkg) : "")
+          });
+          return;
+        }
+      } catch (e) {}
+
+      if (navigator.share) {
+        navigator.share({
+          title: "SmartGrow QR",
+          text: "UPI: " + activeUpi + (pkg ? (" | Amount: ₹" + pkg) : ""),
+          url: qrUrl
+        }).catch(() => {});
+      } else {
+        copyPaymentUpi();
+      }
     }
 
     function copyPaymentUpi() {
