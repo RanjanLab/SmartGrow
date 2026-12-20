@@ -154,7 +154,6 @@
     .sg-toast-title { font-size: 13.5px; font-weight: 800; color: #fef08a; margin-bottom: 2px; }
     .sg-toast-body { font-size: 12.5px; color: #f8fafc; line-height: 1.35; }
 
-    /* Hide install icons & banners automatically when already running as installed PWA */
     @media (display-mode: standalone) {
       .auth-download-btn,
       .header-install-btn,
@@ -249,7 +248,6 @@
       gap: 16px;
     }
 
-    /* ================= LOADERS ================= */
     .nav-loading-box {
       display: flex;
       flex-direction: column;
@@ -973,30 +971,42 @@
       background: #ffffff;
       border: 1.5px solid #93c5fd;
       border-radius: 16px;
-      margin: 0 auto 12px auto;
+      margin: 0 auto 10px auto;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
     .qr-frame img { width: 192px; height: 192px; max-width: 100%; max-height: 100%; display: none; object-fit: contain; }
-    .qr-share-row {
+    .qr-upi-text {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+    .qr-action-row {
       display: flex;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 14px;
     }
-    .qr-share-btn {
+    .qr-action-btn {
+      flex: 1;
       background: #eff6ff;
       color: #1d4ed8;
       border: 1.5px solid #93c5fd;
       border-radius: 11px;
-      padding: 9px 18px;
-      font-size: 13.5px;
+      padding: 10px 12px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
       transition: transform 0.15s ease, background 0.15s ease;
     }
-    .qr-share-btn:active { transform: scale(0.96); background: #dbeafe; }
+    .qr-action-btn:active { transform: scale(0.96); background: #dbeafe; }
     .qr-loader {
       display: flex;
       flex-direction: column;
@@ -1017,22 +1027,9 @@
       border-radius: 50%;
       animation: rotate 0.75s linear infinite;
     }
-    .upi-apps-strip { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .upi-apps-strip { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .upi-app-pill { font-size: 11px; font-weight: 700; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 4px 10px; border-radius: 20px; }
-    .upi-copy-bar {
-      background: #f8fafc;
-      border: 1px dashed #60a5fa;
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .upi-copy-info { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; flex: 1; }
-    .upi-copy-info small { font-size: 10.5px; font-weight: 700; color: #475569; margin-bottom: 1px; }
-    .upi-copy-info span { font-size: 13px; font-weight: 800; color: #0f172a; overflow-wrap: anywhere; text-align: left; }
-    .qr-helper-note { font-size: 12.5px; color: #475569; font-weight: 600; margin-top: 12px; line-height: 1.5; text-align: center; padding: 0 6px; }
+    .qr-helper-note { font-size: 12.5px; color: #475569; font-weight: 600; margin-top: 10px; line-height: 1.5; text-align: center; padding: 0 6px; }
     .utr-form-card {
       background: #ffffff;
       border: 1px solid #bfdbfe;
@@ -1562,7 +1559,6 @@
     }
     .admin-order-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* Transaction & History Rows (Minimal: Title + Date Time + Amount + Status) */
     .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
     .pill-btn {
       white-space: nowrap;
@@ -1600,7 +1596,6 @@
     .st-rejected, .st-failed { background: #fee2e2; color: #991b1b; }
     .st-unscratched { background: #dbeafe; color: #1d4ed8; }
 
-    /* Transaction Detail Page */
     .tx-detail-hero {
       text-align: center;
       padding-bottom: 16px;
@@ -1621,7 +1616,6 @@
     .tx-detail-rows .detail-row span { color: #475569; font-weight: 600; }
     .tx-detail-rows .detail-row b { color: #0f172a; font-weight: 800; text-align: right; overflow-wrap: anywhere; }
 
-    /* Withdraw Page */
     .coin-withdraw-banner {
       background: linear-gradient(135deg, #eff6ff 0%, #dcfce7 100%);
       border: 1.5px solid #93c5fd;
@@ -1655,7 +1649,6 @@
     .wdr-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; padding: 5px 0; color: #1e293b; }
     .wdr-row.net { border-top: 1px dashed #93c5fd; margin-top: 6px; padding-top: 9px; font-size: 16px; font-weight: 900; color: #15803d; }
 
-    /* Bank Card */
     .bank-pro-card {
       background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
       color: #fff;
@@ -1683,7 +1676,6 @@
     .bank-pro-grid span.lbl { display: block; color: #dbeafe; font-size: 10px; text-transform: uppercase; font-weight: 700; }
     .bank-pro-grid span.val { display: block; font-size: 13px; font-weight: 800; margin-top: 2px; }
 
-    /* ================= REFERRAL PAGE & REFERRED USER CARDS ================= */
     .ref-code-box {
       display: flex;
       align-items: center;
@@ -1750,14 +1742,12 @@
     }
     .wa-redirect-btn:active { transform: scale(0.93); }
 
-    /* Support FAQ */
     .faq-item { border-bottom: 1px solid #dbeafe; padding: 12px 0; }
     .faq-item:last-child { border-bottom: none; }
     .faq-q { font-size: 14px; font-weight: 700; color: #0f172a; cursor: pointer; display: flex; justify-content: space-between; }
     .faq-a { font-size: 13px; color: #475569; margin-top: 6px; display: none; line-height: 1.45; }
     .faq-item.open .faq-a { display: block; }
 
-    /* Admin Shared */
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 4px; margin-bottom: 16px; }
     .card { background: #ffffff; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); border: 1px solid #dbeafe; border-left: 4px solid #1d4ed8; }
     .card h3 { font-size: 13px; color: #475569; margin-bottom: 6px; font-weight: 700; }
@@ -1822,7 +1812,6 @@
     .btn-reject { background: #dc2626; color: #fff; }
     .btn-edit { background: #1d4ed8; color: #fff; }
 
-    /* Bottom Navigation Bar (White mobile navigation safe area) */
     .bottom-nav {
       position: fixed;
       bottom: env(safe-area-inset-bottom, 0px);
@@ -1852,7 +1841,6 @@
     .bottom-nav button i { font-size: 18px; }
     .bottom-nav button.active { color: #1d4ed8; }
 
-    /* ================= CUSTOM POP-UP MODALS (SUMMARY LEFT/RIGHT + BOTTOM CENTER HINT) ================= */
     .modal-backdrop {
       position: fixed;
       top: env(safe-area-inset-top, 0px);
@@ -2476,9 +2464,14 @@
             <img id="payQrImage" src="" alt="UPI QR Code" crossorigin="anonymous">
           </div>
 
-          <div class="qr-share-row">
-            <button type="button" class="qr-share-btn" id="btnShareQr" onclick="sharePaymentQrSilently()">
-              <i class="fas fa-share-nodes"></i> Share QR
+          <div class="qr-upi-text" id="payUpiIdText">-</div>
+
+          <div class="qr-action-row">
+            <button type="button" class="qr-action-btn" onclick="copyPaymentUpi()">
+              <i class="fas fa-copy"></i> Copy UPI ID
+            </button>
+            <button type="button" class="qr-action-btn" id="btnShareQr" onclick="sharePaymentQrSilently()">
+              <i class="fas fa-share-nodes"></i> Pay
             </button>
           </div>
 
@@ -2487,16 +2480,6 @@
             <span class="upi-app-pill">Google Pay</span>
             <span class="upi-app-pill">Paytm</span>
             <span class="upi-app-pill">BHIM UPI</span>
-          </div>
-
-          <div class="upi-copy-bar">
-            <div class="upi-copy-info">
-              <small>UPI ID</small>
-              <span id="payUpiIdText">-</span>
-            </div>
-            <button type="button" class="btn-sm" style="background:#1d4ed8;color:#fff;" onclick="copyPaymentUpi()">
-              <i class="fas fa-copy"></i> Copy UPI
-            </button>
           </div>
 
           <p class="qr-helper-note">
