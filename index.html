@@ -1580,6 +1580,7 @@
     }
     .admin-order-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
+    /* Transaction & History Rows (Minimal: Title + Date Time + Amount + Status) */
     .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
     .pill-btn {
       white-space: nowrap;
@@ -1617,6 +1618,7 @@
     .st-rejected, .st-failed { background: #fee2e2; color: #991b1b; }
     .st-unscratched { background: #dbeafe; color: #1d4ed8; }
 
+    /* Transaction Detail Page */
     .tx-detail-hero {
       text-align: center;
       padding-bottom: 16px;
@@ -1637,6 +1639,7 @@
     .tx-detail-rows .detail-row span { color: #475569; font-weight: 600; }
     .tx-detail-rows .detail-row b { color: #0f172a; font-weight: 800; text-align: right; overflow-wrap: anywhere; }
 
+    /* Withdraw Page */
     .coin-withdraw-banner {
       background: linear-gradient(135deg, #eff6ff 0%, #dcfce7 100%);
       border: 1.5px solid #93c5fd;
@@ -1670,6 +1673,7 @@
     .wdr-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; padding: 5px 0; color: #1e293b; }
     .wdr-row.net { border-top: 1px dashed #93c5fd; margin-top: 6px; padding-top: 9px; font-size: 16px; font-weight: 900; color: #15803d; }
 
+    /* Bank Card */
     .bank-pro-card {
       background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
       color: #fff;
@@ -1697,6 +1701,7 @@
     .bank-pro-grid span.lbl { display: block; color: #dbeafe; font-size: 10px; text-transform: uppercase; font-weight: 700; }
     .bank-pro-grid span.val { display: block; font-size: 13px; font-weight: 800; margin-top: 2px; }
 
+    /* ================= REFERRAL PAGE & REFERRED USER CARDS ================= */
     .ref-code-box {
       display: flex;
       align-items: center;
@@ -1763,12 +1768,14 @@
     }
     .wa-redirect-btn:active { transform: scale(0.93); }
 
+    /* Support FAQ */
     .faq-item { border-bottom: 1px solid #dbeafe; padding: 12px 0; }
     .faq-item:last-child { border-bottom: none; }
     .faq-q { font-size: 14px; font-weight: 700; color: #0f172a; cursor: pointer; display: flex; justify-content: space-between; }
     .faq-a { font-size: 13px; color: #475569; margin-top: 6px; display: none; line-height: 1.45; }
     .faq-item.open .faq-a { display: block; }
 
+    /* Admin Shared */
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 4px; margin-bottom: 16px; }
     .card { background: #ffffff; padding: 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(15,23,42,0.06); border: 1px solid #dbeafe; border-left: 4px solid #1d4ed8; }
     .card h3 { font-size: 13px; color: #475569; margin-bottom: 6px; font-weight: 700; }
@@ -1833,6 +1840,7 @@
     .btn-reject { background: #dc2626; color: #fff; }
     .btn-edit { background: #1d4ed8; color: #fff; }
 
+    /* Bottom Navigation Bar (White mobile navigation safe area) */
     .bottom-nav {
       position: fixed;
       bottom: env(safe-area-inset-bottom, 0px);
@@ -1862,6 +1870,7 @@
     .bottom-nav button i { font-size: 18px; }
     .bottom-nav button.active { color: #1d4ed8; }
 
+    /* ================= CUSTOM POP-UP MODALS (SUMMARY LEFT/RIGHT + BOTTOM CENTER HINT) ================= */
     .modal-backdrop {
       position: fixed;
       top: env(safe-area-inset-top, 0px);
@@ -2996,6 +3005,8 @@
     // ================= INSTANT NOTIFICATION HELPERS =================
     let toastTimer = null;
     let adminPollTimer = null;
+    let userPollTimer = null;
+    let silentSyncInFlight = false;
 
     function showToastBanner(title, body) {
       const el = document.getElementById("sgToast");
@@ -3148,10 +3159,37 @@
       }
     }
 
+    function runSilentBackgroundSync() {
+      if (silentSyncInFlight) return;
+      if (document.hidden) return;
+      if (!state.session || !state.session.mobile || !state.session.token) return;
+      if (state.currentSection === "paymentPage" || state.currentSection === "admin") return;
+
+      silentSyncInFlight = true;
+      Promise.all([
+        refreshDashboard(true).catch(() => {}),
+        loadAllTransactions().catch(() => {})
+      ]).finally(() => {
+        silentSyncInFlight = false;
+      });
+    }
+
+    function startUserBackgroundSync() {
+      stopUserBackgroundSync();
+      userPollTimer = setInterval(runSilentBackgroundSync, 30000);
+    }
+
+    function stopUserBackgroundSync() {
+      if (userPollTimer) {
+        clearInterval(userPollTimer);
+        userPollTimer = null;
+      }
+    }
+
     function startAdminPolling() {
       stopAdminPolling();
       adminPollTimer = setInterval(() => {
-        if (state.adminToken && state.currentSection === "admin") {
+        if (!document.hidden && state.adminToken && state.currentSection === "admin") {
           loadAdminData().catch(() => {});
         }
       }, 20000);
@@ -3163,6 +3201,24 @@
         adminPollTimer = null;
       }
     }
+
+    document.addEventListener("visibilitychange", function() {
+      if (!document.hidden) {
+        if (state.adminToken && state.currentSection === "admin") {
+          loadAdminData().catch(() => {});
+        } else {
+          runSilentBackgroundSync();
+        }
+      }
+    });
+
+    window.addEventListener("focus", function() {
+      if (state.adminToken && state.currentSection === "admin") {
+        loadAdminData().catch(() => {});
+      } else {
+        runSilentBackgroundSync();
+      }
+    });
 
     // ================= ONESIGNAL PUSH ID HELPERS =================
     function getCurrentOneSignalId() {
@@ -3716,6 +3772,7 @@
 
     function clearSessionAndShowAuth() {
       stopAdminPolling();
+      stopUserBackgroundSync();
       state.session = null;
       state.user = null;
       state.adminToken = "";
@@ -4082,6 +4139,7 @@
         document.getElementById("appContainer").classList.remove("hidden");
         hideShimmer();
         updateInstallButtonsVisibility();
+        startUserBackgroundSync();
         try { history.replaceState({ sgSection: "dashboard" }, "", window.location.href); } catch (e) {}
         window.scrollTo({ top: 0, behavior: "auto" });
       }
