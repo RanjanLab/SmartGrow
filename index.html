@@ -160,7 +160,7 @@
       padding: 12px 14px;
       z-index: 4000;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
-      transition: transform 0.25s ease;
+      transition: transform 0.22s ease;
       cursor: pointer;
     }
     .sg-toast.show { transform: translateX(-50%) translateY(0); }
@@ -180,7 +180,7 @@
       display: none !important;
     }
 
-    /* ================= SHIMMER LOADING SCREEN ================= */
+    /* ================= SHIMMER LOADING SCREEN (ONLY INITIAL COLD BOOT IF NO CACHE) ================= */
     #shimmerLoader {
       position: fixed;
       top: 0;
@@ -270,15 +270,15 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 34px 16px;
+      padding: 28px 16px;
       color: #475569;
       font-size: 13.5px;
       font-weight: 700;
     }
     .nav-spinner {
-      width: 30px;
-      height: 30px;
-      border: 3.5px solid #dbeafe;
+      width: 28px;
+      height: 28px;
+      border: 3px solid #dbeafe;
       border-top-color: #1d4ed8;
       border-radius: 50%;
       animation: rotate 0.75s linear infinite;
@@ -635,7 +635,7 @@
       background-color: #ffffff;
       color: #0f172a;
       border-right: 1px solid #dbeafe;
-      transition: left 0.28s ease;
+      transition: left 0.24s ease;
       z-index: 999;
       display: flex;
       flex-direction: column;
@@ -651,7 +651,7 @@
       text-decoration: none;
       font-size: 15px;
       font-weight: 600;
-      transition: background 0.2s;
+      transition: background 0.18s;
       cursor: pointer;
     }
     .sidebar a i { margin-right: 12px; width: 20px; text-align: center; color: #1d4ed8; }
@@ -2352,14 +2352,7 @@
 
         <div id="popularPlansSection">
           <div class="section-heading-accent">Popular Plans</div>
-          <div id="dashPlansList">
-            <div class="panel-card">
-              <div class="nav-loading-box">
-                <div class="nav-spinner"></div>
-                <span>Loading plans...</span>
-              </div>
-            </div>
-          </div>
+          <div id="dashPlansList"></div>
         </div>
       </div>
 
@@ -2410,14 +2403,9 @@
         <div class="panel-card">
           <div class="panel-title">
             <span>Scratch Cards</span>
-            <span class="status-badge st-unscratched" id="scratchStatusBadge">Loading...</span>
+            <span class="status-badge st-unscratched" id="scratchStatusBadge">Ready</span>
           </div>
-          <div id="scratchCardsGrid">
-            <div class="nav-loading-box">
-              <div class="nav-spinner"></div>
-              <span>Loading scratch cards...</span>
-            </div>
-          </div>
+          <div id="scratchCardsGrid"></div>
         </div>
       </div>
 
@@ -2438,12 +2426,7 @@
             <span>Scratch Card &amp; Referral History</span>
             <span class="tenure-badge" id="coinHistoryCountBadge">0 Entries</span>
           </div>
-          <div id="coinHistoryList">
-            <div class="nav-loading-box">
-              <div class="nav-spinner"></div>
-              <span>Loading coins history...</span>
-            </div>
-          </div>
+          <div id="coinHistoryList"></div>
         </div>
       </div>
 
@@ -2496,14 +2479,7 @@
         <div class="page-bar">
           <h2>My Package</h2>
         </div>
-        <div id="myPackagesList">
-          <div class="panel-card">
-            <div class="nav-loading-box">
-              <div class="nav-spinner"></div>
-              <span>Loading your active packages...</span>
-            </div>
-          </div>
-        </div>
+        <div id="myPackagesList"></div>
       </div>
 
       <!-- 4B. PAY & ACTIVATE QR PAGE -->
@@ -2612,12 +2588,7 @@
             <span>Referred Users</span>
             <span class="tenure-badge" id="refListCountBadge">0 Joined</span>
           </div>
-          <div id="referredUsersList">
-            <div class="nav-loading-box">
-              <div class="nav-spinner"></div>
-              <span>Loading referrals...</span>
-            </div>
-          </div>
+          <div id="referredUsersList"></div>
         </div>
       </div>
 
@@ -2637,12 +2608,7 @@
           <button class="pill-btn" onclick="filterTransactions('WITHDRAWAL', this)">Withdraw</button>
         </div>
         <div class="panel-card">
-          <div id="fullTxList">
-            <div class="nav-loading-box">
-              <div class="nav-spinner"></div>
-              <span>Loading transactions...</span>
-            </div>
-          </div>
+          <div id="fullTxList"></div>
         </div>
       </div>
 
@@ -2833,7 +2799,7 @@
                 <input type="text" id="adminUserSearchInput" placeholder="Search by Name or Mobile Number...">
                 <button type="submit" id="btnAdminSearch"><i class="fas fa-search"></i> Search</button>
               </form>
-              <div id="adminUsersResultList"><div class="nav-loading-box"><div class="nav-spinner"></div><span>Loading users...</span></div></div>
+              <div id="adminUsersResultList"></div>
             </div>
           </div>
 
@@ -2844,7 +2810,7 @@
                 <input type="text" id="pkgRequestSearchInput" placeholder="Search by UTR or Mobile Number..." oninput="renderAdminPackageRequests()">
                 <button type="button" onclick="renderAdminPackageRequests()"><i class="fas fa-search"></i> Search</button>
               </div>
-              <div id="adminPackageRequestsList"><div class="nav-loading-box"><div class="nav-spinner"></div><span>Loading package requests...</span></div></div>
+              <div id="adminPackageRequestsList"></div>
             </div>
           </div>
 
@@ -2855,7 +2821,7 @@
                 <input type="text" id="wdrRequestSearchInput" placeholder="Search by Transaction ID or Mobile Number..." oninput="renderAdminWithdrawals()">
                 <button type="button" onclick="renderAdminWithdrawals()"><i class="fas fa-search"></i> Search</button>
               </div>
-              <div id="adminWithdrawalsList"><div class="nav-loading-box"><div class="nav-spinner"></div><span>Loading withdrawal requests...</span></div></div>
+              <div id="adminWithdrawalsList"></div>
             </div>
           </div>
 
@@ -2866,7 +2832,7 @@
                 <input type="text" id="bankRequestSearchInput" placeholder="Search by Name or Mobile Number..." oninput="renderAdminBankRequests()">
                 <button type="button" onclick="renderAdminBankRequests()"><i class="fas fa-search"></i> Search</button>
               </div>
-              <div id="adminBankRequestsList"><div class="nav-loading-box"><div class="nav-spinner"></div><span>Loading bank requests...</span></div></div>
+              <div id="adminBankRequestsList"></div>
             </div>
           </div>
 
@@ -2876,7 +2842,7 @@
               <button type="button" class="btn-add-plan-top" onclick="openAddPlanPopup()"><i class="fas fa-plus"></i> Add Plan</button>
             </div>
             <div class="admin-box">
-              <div id="adminPlansList"><div class="nav-loading-box"><div class="nav-spinner"></div><span>Loading plans...</span></div></div>
+              <div id="adminPlansList"></div>
             </div>
           </div>
 
@@ -3210,7 +3176,7 @@
 
     function startUserBackgroundSync() {
       stopUserBackgroundSync();
-      userPollTimer = setInterval(runSilentBackgroundSync, 30000);
+      userPollTimer = setInterval(runSilentBackgroundSync, 12000);
     }
 
     function stopUserBackgroundSync() {
@@ -3226,7 +3192,7 @@
         if (!document.hidden && state.adminToken && state.currentSection === "admin") {
           loadAdminData().catch(() => {});
         }
-      }, 20000);
+      }, 12000);
     }
 
     function stopAdminPolling() {
@@ -3506,6 +3472,88 @@
       }
     };
 
+    // ================= SILENT CACHE STORAGE =================
+    function getCacheKey() {
+      const m = (state.session && state.session.mobile) || "";
+      return m ? ("sg_cache_" + m) : "";
+    }
+
+    function persistCache() {
+      const key = getCacheKey();
+      if (!key) return;
+      try {
+        localStorage.setItem(key, JSON.stringify({
+          user: state.user,
+          settings: state.settings,
+          rewardsSummary: state.rewardsSummary,
+          conversionInfo: state.conversionInfo,
+          plans: state.plans,
+          myPackages: state.myPackages,
+          allTransactions: state.allTransactions,
+          referrals: state.referrals,
+          lifetimeEarnedCoins: state.lifetimeEarnedCoins,
+          scratchHistory: state.scratchHistory,
+          todayCard: state.todayCard
+        }));
+      } catch (e) {}
+    }
+
+    function hydrateFromCache() {
+      const key = getCacheKey();
+      if (!key) return false;
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return false;
+        const c = JSON.parse(raw);
+        if (!c || !c.user) return false;
+        state.user = c.user;
+        if (c.settings) state.settings = Object.assign({}, state.settings, c.settings);
+        state.rewardsSummary = c.rewardsSummary || null;
+        state.conversionInfo = c.conversionInfo || null;
+        state.plans = Array.isArray(c.plans) ? c.plans : [];
+        state.myPackages = Array.isArray(c.myPackages) ? c.myPackages : [];
+        state.allTransactions = Array.isArray(c.allTransactions) ? c.allTransactions : [];
+        state.referrals = Array.isArray(c.referrals) ? c.referrals : [];
+        state.lifetimeEarnedCoins = Number(c.lifetimeEarnedCoins || 0);
+        state.scratchHistory = Array.isArray(c.scratchHistory) ? c.scratchHistory : [];
+        state.todayCard = c.todayCard || null;
+
+        state.snapshots.userSettings = snapshotOf({
+          user: state.user,
+          settings: state.settings,
+          unscratchedCount: undefined,
+          rewardsSummary: state.rewardsSummary,
+          conversionInfo: state.conversionInfo
+        });
+        state.snapshots.plans = snapshotOf(state.plans);
+        state.snapshots.myPackages = snapshotOf(state.myPackages);
+        state.snapshots.transactions = snapshotOf(state.allTransactions);
+        state.snapshots.referrals = snapshotOf({
+          totalReferrals: state.referrals.length,
+          lifetimeEarnedCoins: state.lifetimeEarnedCoins,
+          referrals: state.referrals
+        });
+        state.snapshots.rewards = snapshotOf({ todayCard: state.todayCard, history: state.scratchHistory });
+
+        syncUserUI();
+        renderDashboardPlans();
+        renderMyPackages();
+        renderFilteredTransactions();
+        renderReferralsList(state.referrals);
+        renderScratchGridUI();
+        renderCoinHistoryPage();
+
+        state.loaded.dashboard = true;
+        state.loaded.packages = true;
+        state.loaded.transactions = true;
+        state.loaded.referrals = true;
+        state.loaded.rewards = true;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     // ================= MOBILE BACK BUTTON SUPPORT =================
     function pushSectionHistory(sectionId) {
       if (state.suppressPopState) return;
@@ -3644,11 +3692,6 @@
       document.getElementById("actionLoaderBackdrop").classList.remove("active");
     }
 
-    function navLoaderHtml(label, wrapInCard) {
-      const inner = '<div class="nav-loading-box"><div class="nav-spinner"></div><span>' + escapeHtml(label || "Loading...") + '</span></div>';
-      return wrapInCard ? ('<div class="panel-card">' + inner + '</div>') : inner;
-    }
-
     function getVisitorId() {
       let id = localStorage.getItem("smartgrow_visitor_id");
       if (!id) {
@@ -3766,7 +3809,6 @@
     // ---------------- INITIALIZATION ----------------
 
     window.addEventListener("DOMContentLoaded", function() {
-      showShimmer();
       updateInstallButtonsVisibility();
       try { history.replaceState({ sgSection: "dashboard" }, "", window.location.href); } catch (e) {}
 
@@ -3803,13 +3845,11 @@
         }
       } catch (e) {}
 
-      setTimeout(function() {
-        document.getElementById("authContainer").classList.remove("hidden");
-        document.getElementById("appContainer").classList.add("hidden");
-        state.appVisible = false;
-        hideShimmer();
-        updateInstallButtonsVisibility();
-      }, 300);
+      document.getElementById("authContainer").classList.remove("hidden");
+      document.getElementById("appContainer").classList.add("hidden");
+      state.appVisible = false;
+      hideShimmer();
+      updateInstallButtonsVisibility();
     });
 
     function saveSession(mobile, token, isTempPin) {
@@ -3820,6 +3860,8 @@
     function clearSessionAndShowAuth() {
       stopAdminPolling();
       stopUserBackgroundSync();
+      const cacheKey = getCacheKey();
+      if (cacheKey) { try { localStorage.removeItem(cacheKey); } catch (e) {} }
       state.session = null;
       state.user = null;
       state.adminToken = "";
@@ -4021,6 +4063,7 @@
         state.user = res.user;
         if (res.settings) state.settings = Object.assign({}, state.settings, res.settings);
         if (res.stats) updateStatsUI(res.stats);
+        persistCache();
 
         showModal({
           type: "ok",
@@ -4065,6 +4108,7 @@
         saveSession(res.user.mobile, res.token, res.isTempPin);
         state.user = res.user;
         if (res.settings) state.settings = Object.assign({}, state.settings, res.settings);
+        persistCache();
         syncPushIdToBackend();
         enterAppAndLoadDashboard();
       } catch (e) {
@@ -4174,12 +4218,10 @@
     }
 
     async function enterAppAndLoadDashboard() {
-      showShimmer();
+      const hadCache = hydrateFromCache();
+      if (!hadCache) showShimmer();
       document.getElementById("authContainer").classList.add("hidden");
       activateSectionView("dashboard");
-
-      await refreshDashboard(true);
-      loadAllTransactions().catch(() => {});
 
       if (state.session) {
         state.appVisible = true;
@@ -4190,6 +4232,9 @@
         try { history.replaceState({ sgSection: "dashboard" }, "", window.location.href); } catch (e) {}
         window.scrollTo({ top: 0, behavior: "auto" });
       }
+
+      refreshDashboard(true).catch(() => {});
+      loadAllTransactions().catch(() => {});
     }
 
     function toggleMenu() {
@@ -4211,9 +4256,9 @@
         pushSectionHistory(sectionId);
       }
       if (fromSidebar) toggleMenu();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
 
-      if (sectionId === "dashboard") refreshDashboard(false);
+      if (sectionId === "dashboard") refreshDashboard(true);
       if (sectionId === "transactions") loadAllTransactions();
       if (sectionId === "transactionDetail") renderTransactionDetailPage();
       if (sectionId === "referral") loadReferralsPage();
@@ -4246,37 +4291,42 @@
 
     async function openCoinHistoryPage() {
       navigateTo("coinHistory");
+      renderCoinHistoryPage();
       if (!state.session) return;
-
-      if (!state.loaded.transactions || !state.loaded.rewards) {
-        document.getElementById("coinHistoryList").innerHTML = navLoaderHtml("Loading coins history...", false);
-      }
 
       try {
         const [txRes, rewRes] = await Promise.all([
-          !state.loaded.transactions
-            ? apiCall({ action: "getTransactions", mobile: state.session.mobile, token: state.session.token })
-            : Promise.resolve({ success: true, transactions: state.allTransactions }),
-          !state.loaded.rewards
-            ? apiCall({ action: "getRewardsData", mobile: state.session.mobile, token: state.session.token })
-            : Promise.resolve({ success: true, history: state.scratchHistory, todayCard: state.todayCard, rewardsSummary: state.rewardsSummary, user: state.user, settings: state.settings })
+          apiCall({ action: "getTransactions", mobile: state.session.mobile, token: state.session.token }),
+          apiCall({ action: "getRewardsData", mobile: state.session.mobile, token: state.session.token })
         ]);
 
+        let updated = false;
         if (txRes && txRes.success && Array.isArray(txRes.transactions)) {
-          state.allTransactions = txRes.transactions;
-          state.snapshots.transactions = snapshotOf(txRes.transactions);
+          const txSnap = snapshotOf(txRes.transactions);
+          if (txSnap !== state.snapshots.transactions) {
+            state.allTransactions = txRes.transactions;
+            state.snapshots.transactions = txSnap;
+            updated = true;
+          }
           state.loaded.transactions = true;
           notifyNewDailyEarningsIfAny(txRes.transactions);
         }
         if (rewRes && rewRes.success) {
-          if (Array.isArray(rewRes.history)) state.scratchHistory = rewRes.history;
-          if (rewRes.todayCard) state.todayCard = rewRes.todayCard;
+          const rewSnap = snapshotOf({ todayCard: rewRes.todayCard || null, history: rewRes.history || [] });
+          if (rewSnap !== state.snapshots.rewards) {
+            state.todayCard = rewRes.todayCard;
+            state.scratchHistory = rewRes.history || [];
+            state.snapshots.rewards = rewSnap;
+            updated = true;
+          }
           applyUserAndSettingsIfChanged(rewRes.user, rewRes.settings, undefined, rewRes.rewardsSummary, rewRes.conversionInfo);
           state.loaded.rewards = true;
         }
+        if (updated) {
+          persistCache();
+          renderCoinHistoryPage();
+        }
       } catch (e) {}
-
-      renderCoinHistoryPage();
     }
 
     function renderCoinHistoryPage() {
@@ -4465,6 +4515,7 @@
           state.lifetimeEarnedCoins = Number(rewardsSummary.lifetimeReferralCoins || 0);
         }
         syncUserUI();
+        persistCache();
         if (typeof unscratchedCount !== "undefined") {
           const countNum = typeof unscratchedCount === "boolean" ? (unscratchedCount ? 1 : 0) : Number(unscratchedCount || 0);
           updateHeaderRewardBadge(countNum);
@@ -4474,13 +4525,8 @@
       return false;
     }
 
-    async function refreshDashboard(isInitialBoot) {
+    async function refreshDashboard(isSilent) {
       if (!state.session) return;
-
-      if (!state.loaded.dashboard && !isInitialBoot) {
-        const listEl = document.getElementById("dashPlansList");
-        if (listEl) listEl.innerHTML = navLoaderHtml("Loading plans...", true);
-      }
 
       try {
         const res = await apiCall({
@@ -4510,6 +4556,7 @@
           state.plans = nextPlans;
           state.snapshots.plans = plansSnap;
           renderDashboardPlans();
+          persistCache();
         }
 
         if (Array.isArray(res.myPackages)) {
@@ -4518,13 +4565,14 @@
             state.myPackages = res.myPackages;
             state.snapshots.myPackages = pkgSnap;
             renderMyPackages();
+            persistCache();
           }
           state.loaded.packages = true;
         }
 
         state.loaded.dashboard = true;
       } catch (e) {
-        if (!state.loaded.dashboard) renderDashboardPlans();
+        if (!state.loaded.dashboard && !isSilent) renderDashboardPlans();
       }
     }
 
@@ -4748,6 +4796,7 @@
           renderDashboardPlans();
         }
         state.snapshots.transactions = "";
+        persistCache();
 
         const submittedAt = res.dateTime || res.createdAt || getMobileDateTime();
         document.getElementById("utrNumberInput").value = "";
@@ -4776,14 +4825,8 @@
     // ---------------- MY PACKAGE ----------------
 
     async function loadPackagesPage() {
+      renderMyPackages();
       if (!state.session) return;
-      const box = document.getElementById("myPackagesList");
-
-      if (!state.loaded.packages) {
-        if (box) box.innerHTML = navLoaderHtml("Loading your active packages...", true);
-      } else {
-        renderMyPackages();
-      }
 
       try {
         const res = await apiCall({
@@ -4810,11 +4853,10 @@
           state.myPackages = nextPkgs;
           state.snapshots.myPackages = pkgSnap;
           renderMyPackages();
+          persistCache();
         }
         state.loaded.packages = true;
-      } catch (e) {
-        if (!state.loaded.packages) renderMyPackages();
-      }
+      } catch (e) {}
     }
 
     function renderMyPackages() {
@@ -4880,14 +4922,9 @@
 
     async function openRewardsPage() {
       navigateTo("rewards");
-      if (!state.session) return;
-
       renderRewardsSummaryUI();
-
-      if (!state.loaded.rewards) {
-        document.getElementById("scratchStatusBadge").textContent = "Loading...";
-        document.getElementById("scratchCardsGrid").innerHTML = navLoaderHtml("Loading scratch cards...", false);
-      }
+      renderScratchGridUI();
+      if (!state.session) return;
 
       try {
         const res = await apiCall({
@@ -4917,13 +4954,10 @@
           state.scratchHistory = res.history || [];
           state.snapshots.rewards = rewardsSnap;
           renderScratchGridUI();
+          persistCache();
         }
         state.loaded.rewards = true;
-      } catch (e) {
-        if (!state.loaded.rewards) {
-          showModal({ type: "err", title: "Error", note: escapeHtml(e.message) });
-        }
-      }
+      } catch (e) {}
     }
 
     function renderScratchGridUI() {
@@ -5120,6 +5154,7 @@
         applyUserAndSettingsIfChanged(res.user, null, remUnscratched, res.rewardsSummary, res.conversionInfo);
         state.snapshots.rewards = snapshotOf({ todayCard: state.todayCard, history: state.scratchHistory });
         state.snapshots.transactions = "";
+        persistCache();
         renderScratchGridUI();
 
         document.getElementById("scratchPrizeBadge").textContent = "REWARD WON";
@@ -5166,6 +5201,7 @@
         }
         applyUserAndSettingsIfChanged(res.user, null, undefined, res.rewardsSummary, res.conversionInfo);
         state.snapshots.transactions = "";
+        persistCache();
         showModal({
           type: "ok",
           title: "Cash Added!",
@@ -5325,6 +5361,7 @@
           state.snapshots.myPackages = snapshotOf(res.myPackages);
         }
         state.snapshots.transactions = "";
+        persistCache();
 
         document.getElementById("wdrAmountInput").value = "";
         updateWithdrawPreview();
@@ -5364,14 +5401,8 @@
     }
 
     async function loadAllTransactions() {
+      renderFilteredTransactions();
       if (!state.session) return;
-      const box = document.getElementById("fullTxList");
-
-      if (!state.loaded.transactions) {
-        if (box) box.innerHTML = navLoaderHtml("Loading transactions...", false);
-      } else {
-        renderFilteredTransactions();
-      }
 
       try {
         const res = await apiCall({
@@ -5389,11 +5420,10 @@
           state.allTransactions = nextTx;
           state.snapshots.transactions = txSnap;
           renderFilteredTransactions();
+          persistCache();
         }
         state.loaded.transactions = true;
-      } catch (e) {
-        if (!state.loaded.transactions) renderFilteredTransactions();
-      }
+      } catch (e) {}
     }
 
     function filterTransactions(type, btn) {
@@ -5550,16 +5580,10 @@
     }
 
     async function loadReferralsPage() {
+      document.getElementById("refTotalCount").textContent = (state.referrals || []).length;
+      document.getElementById("refLifetimeCoins").textContent = state.lifetimeEarnedCoins || 0;
+      renderReferralsList(state.referrals);
       if (!state.session) return;
-      const box = document.getElementById("referredUsersList");
-
-      if (!state.loaded.referrals) {
-        if (box) box.innerHTML = navLoaderHtml("Loading referrals...", false);
-      } else {
-        document.getElementById("refTotalCount").textContent = (state.referrals || []).length;
-        document.getElementById("refLifetimeCoins").textContent = state.lifetimeEarnedCoins || 0;
-        renderReferralsList(state.referrals);
-      }
 
       try {
         const res = await apiCall({
@@ -5594,13 +5618,10 @@
           document.getElementById("refTotalCount").textContent = nextTotalRefs;
           document.getElementById("refLifetimeCoins").textContent = nextLifetimeCoins;
           renderReferralsList(state.referrals);
+          persistCache();
         }
         state.loaded.referrals = true;
-      } catch (e) {
-        if (!state.loaded.referrals && box) {
-          box.innerHTML = '<div class="empty-state">Unable to load referrals.</div>';
-        }
-      }
+      } catch (e) {}
     }
 
     function getReferralCodeForShare() {
@@ -6007,7 +6028,6 @@
       const box = document.getElementById("adminUsersResultList");
       const btn = document.getElementById("btnAdminSearch");
 
-      box.innerHTML = navLoaderHtml("Searching users...", false);
       btn.disabled = true;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
 
@@ -6328,6 +6348,7 @@
         closePlanModal();
         renderAdminPlansList();
         renderDashboardPlans();
+        persistCache();
         showModal({ type: "ok", title: isEdit ? "Plan Updated!" : "Plan Added!", note: escapeHtml(res.message || "Plan saved successfully.") });
       } catch (err) {
         showErr("errPlanModal", "Error: " + err.message);
@@ -6365,6 +6386,7 @@
                 }
                 renderAdminPlansList();
                 renderDashboardPlans();
+                persistCache();
                 showModal({ type: "ok", title: "Deleted!", note: "Plan removed successfully." });
               } catch (err) {
                 showModal({ type: "err", title: "Error", note: escapeHtml(err.message) });
@@ -6392,6 +6414,7 @@
       state.snapshots.plans = snapshotOf(state.plans);
       renderAdminPlansList();
       renderDashboardPlans();
+      persistCache();
 
       showActionLoader("Updating order...");
       try {
@@ -6444,19 +6467,6 @@
 
     async function loadAdminData() {
       if (!state.adminToken) return;
-      const box = document.getElementById("adminWithdrawalsList");
-      const pkgBox = document.getElementById("adminPackageRequestsList");
-      const bankBox = document.getElementById("adminBankRequestsList");
-      const usrBox = document.getElementById("adminUsersResultList");
-      const plnBox = document.getElementById("adminPlansList");
-
-      if (!state.loaded.admin) {
-        if (box) box.innerHTML = navLoaderHtml("Loading withdrawal requests...", false);
-        if (pkgBox) pkgBox.innerHTML = navLoaderHtml("Loading package requests...", false);
-        if (bankBox) bankBox.innerHTML = navLoaderHtml("Loading bank requests...", false);
-        if (usrBox) usrBox.innerHTML = navLoaderHtml("Loading registered users...", false);
-        if (plnBox) plnBox.innerHTML = navLoaderHtml("Loading plans...", false);
-      }
 
       try {
         const res = await apiCall({
@@ -6464,23 +6474,10 @@
           adminToken: state.adminToken,
           oneSignalId: getCurrentOneSignalId()
         });
-        if (!res.success) {
-          if (!state.loaded.admin) {
-            if (box) box.innerHTML = '<div class="empty-state">' + escapeHtml(res.message) + '</div>';
-            if (pkgBox) pkgBox.innerHTML = '<div class="empty-state">' + escapeHtml(res.message) + '</div>';
-          }
-          return;
-        }
+        if (!res.success) return;
         applyAdminResponse(res, !state.loaded.admin);
         state.loaded.admin = true;
-      } catch (e) {
-        if (!state.loaded.admin) {
-          if (box) box.innerHTML = '<div class="empty-state">Error loading requests.</div>';
-          if (pkgBox) pkgBox.innerHTML = '<div class="empty-state">Error loading package requests.</div>';
-          if (bankBox) bankBox.innerHTML = '<div class="empty-state">Error loading bank requests.</div>';
-          if (usrBox) usrBox.innerHTML = '<div class="empty-state">Error loading users.</div>';
-        }
-      }
+      } catch (e) {}
     }
 
     function renderAdminWithdrawals(listOverride) {
