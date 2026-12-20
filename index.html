@@ -180,7 +180,7 @@
       display: none !important;
     }
 
-    /* ================= SHIMMER LOADING SCREEN (ONLY INITIAL COLD BOOT IF NO CACHE) ================= */
+    /* ================= SHIMMER LOADING SCREEN ================= */
     #shimmerLoader {
       position: fixed;
       top: 0;
@@ -2550,7 +2550,7 @@
 
         <div class="panel-card">
           <div style="font-size:14px;color:#334155;font-weight:600;margin-bottom:8px;">
-            Share your referral link with friends. <Br>Earn <b id="refBonusCoinsTxt">50 Coins</b> in your Coins Wallet for every new registration!
+            Share your referral link with friends. Earn <b id="refBonusCoinsTxt">50 Coins</b> in your Coins Wallet for every new registration!
           </div>
           <div class="ref-code-box">
             <div>
@@ -3006,6 +3006,7 @@
     let adminPollTimer = null;
     let userPollTimer = null;
     let silentSyncInFlight = false;
+    let shimmerTransitionInFlight = false;
     const sectionSpinnerTimers = {};
 
     function scheduleSectionSpinner(containerId, label, wrapInCard, delayMs) {
@@ -3489,6 +3490,75 @@
         adminWithdrawals: ""
       }
     };
+
+    // ================= NEW-DATA-ONLY SNAPSHOT (IGNORES DATES) =================
+    const DATE_KEYS_REGEX = /(date|time|at|key|login|joined|created|updated|start|end|expiry|scratched|timestamp)/i;
+
+    function stripDatesForDataCheck(val) {
+      if (val === null || val === undefined) return val;
+      if (Array.isArray(val)) return val.map(stripDatesForDataCheck);
+      if (typeof val === "object") {
+        const out = {};
+        Object.keys(val).sort().forEach(k => {
+          if (DATE_KEYS_REGEX.test(k)) return;
+          out[k] = stripDatesForDataCheck(val[k]);
+        });
+        return out;
+      }
+      return val;
+    }
+
+    function dataSnapshotOf(obj) {
+      try { return JSON.stringify(stripDatesForDataCheck(obj)); } catch (e) { return ""; }
+    }
+
+    function getHasNewDataFromDashboard(res) {
+      if (!res || !res.success) return false;
+      const nextUserSnap = dataSnapshotOf({
+        user: res.user || state.user,
+        settings: res.settings ? Object.assign({}, state.settings, res.settings) : state.settings,
+        rewardsSummary: res.rewardsSummary !== undefined ? res.rewardsSummary : state.rewardsSummary,
+        conversionInfo: res.conversionInfo !== undefined ? res.conversionInfo : state.conversionInfo
+      });
+      const prevUserSnap = dataSnapshotOf({
+        user: state.user,
+        settings: state.settings,
+        rewardsSummary: state.rewardsSummary,
+        conversionInfo: state.conversionInfo
+      });
+      const nextPlansSnap = dataSnapshotOf(Array.isArray(res.plans) ? res.plans : state.plans);
+      const prevPlansSnap = dataSnapshotOf(state.plans);
+      const nextPkgSnap = dataSnapshotOf(Array.isArray(res.myPackages) ? res.myPackages : state.myPackages);
+      const prevPkgSnap = dataSnapshotOf(state.myPackages);
+
+      return (
+        (state.snapshots.userSettings && nextUserSnap !== prevUserSnap) ||
+        (state.snapshots.plans && nextPlansSnap !== prevPlansSnap) ||
+        (Array.isArray(res.myPackages) && state.snapshots.myPackages && nextPkgSnap !== prevPkgSnap)
+      );
+    }
+
+    function getHasNewDataFromTransactions(txList) {
+      if (!state.snapshots.transactions) return false;
+      return dataSnapshotOf(txList || []) !== dataSnapshotOf(state.allTransactions || []);
+    }
+
+    function runShimmerThenRender(renderFn) {
+      if (shimmerTransitionInFlight) {
+        if (typeof renderFn === "function") renderFn();
+        return;
+      }
+      shimmerTransitionInFlight = true;
+      showShimmer();
+      setTimeout(() => {
+        try {
+          if (typeof renderFn === "function") renderFn();
+        } finally {
+          hideShimmer();
+          shimmerTransitionInFlight = false;
+        }
+      }, 360);
+    }
 
     // ================= SILENT CACHE STORAGE =================
     function getCacheKey() {
@@ -4244,14 +4314,14 @@
       if (state.session) {
         state.appVisible = true;
         document.getElementById("appContainer").classList.remove("hidden");
-        hideShimmer();
+        if (hadCache) hideShimmer();
         updateInstallButtonsVisibility();
         startUserBackgroundSync();
         try { history.replaceState({ sgSection: "dashboard" }, "", window.location.href); } catch (e) {}
         window.scrollTo({ top: 0, behavior: "auto" });
       }
 
-      refreshDashboard(true).catch(() => {});
+      refreshDashboard(true, !hadCache).catch(() => {});
       loadAllTransactions().catch(() => {});
     }
 
@@ -4549,7 +4619,7 @@
       return false;
     }
 
-    async function refreshDashboard(isSilent) {
+    async function refreshDashboard(isSilent, forceInitialShimmer) {
       if (!state.session) return;
 
       if (!state.loaded.dashboard && !isSilent) {
@@ -4564,44 +4634,58 @@
           oneSignalId: getCurrentOneSignalId()
         });
         clearSectionSpinner("dashPlansList");
-        if (!res.success) return;
-
-        const badgeCount = typeof res.unscratchedCount !== "undefined"
-          ? Number(res.unscratchedCount || 0)
-          : (res.hasUnscratchedCard ? 1 : 0);
-
-        applyUserAndSettingsIfChanged(
-          res.user,
-          res.settings,
-          badgeCount,
-          res.rewardsSummary,
-          res.conversionInfo
-        );
-        if (res.stats) updateStatsUI(res.stats);
-
-        const nextPlans = Array.isArray(res.plans) ? res.plans : [];
-        const plansSnap = snapshotOf(nextPlans);
-        if (!state.loaded.dashboard || plansSnap !== state.snapshots.plans) {
-          state.plans = nextPlans;
-          state.snapshots.plans = plansSnap;
-          renderDashboardPlans();
-          persistCache();
+        if (!res.success) {
+          hideShimmer();
+          return;
         }
 
-        if (Array.isArray(res.myPackages)) {
-          const pkgSnap = snapshotOf(res.myPackages);
-          if (!state.loaded.packages || pkgSnap !== state.snapshots.myPackages) {
-            state.myPackages = res.myPackages;
-            state.snapshots.myPackages = pkgSnap;
-            renderMyPackages();
+        const hasNewData = getHasNewDataFromDashboard(res);
+        const applyUpdates = () => {
+          const badgeCount = typeof res.unscratchedCount !== "undefined"
+            ? Number(res.unscratchedCount || 0)
+            : (res.hasUnscratchedCard ? 1 : 0);
+
+          applyUserAndSettingsIfChanged(
+            res.user,
+            res.settings,
+            badgeCount,
+            res.rewardsSummary,
+            res.conversionInfo
+          );
+          if (res.stats) updateStatsUI(res.stats);
+
+          const nextPlans = Array.isArray(res.plans) ? res.plans : [];
+          const plansSnap = snapshotOf(nextPlans);
+          if (!state.loaded.dashboard || plansSnap !== state.snapshots.plans) {
+            state.plans = nextPlans;
+            state.snapshots.plans = plansSnap;
+            renderDashboardPlans();
             persistCache();
           }
-          state.loaded.packages = true;
-        }
 
-        state.loaded.dashboard = true;
+          if (Array.isArray(res.myPackages)) {
+            const pkgSnap = snapshotOf(res.myPackages);
+            if (!state.loaded.packages || pkgSnap !== state.snapshots.myPackages) {
+              state.myPackages = res.myPackages;
+              state.snapshots.myPackages = pkgSnap;
+              renderMyPackages();
+              persistCache();
+            }
+            state.loaded.packages = true;
+          }
+
+          state.loaded.dashboard = true;
+        };
+
+        if (forceInitialShimmer && hasNewData) {
+          runShimmerThenRender(applyUpdates);
+        } else {
+          applyUpdates();
+          hideShimmer();
+        }
       } catch (e) {
         clearSectionSpinner("dashPlansList");
+        hideShimmer();
         if (!state.loaded.dashboard && !isSilent) renderDashboardPlans();
       }
     }
@@ -5468,10 +5552,15 @@
 
         const txSnap = snapshotOf(nextTx);
         if (!state.loaded.transactions || txSnap !== state.snapshots.transactions) {
+          const hadNewTx = getHasNewDataFromTransactions(nextTx);
           state.allTransactions = nextTx;
           state.snapshots.transactions = txSnap;
-          renderFilteredTransactions();
           persistCache();
+          if (hadNewTx && state.currentSection === "transactions") {
+            runShimmerThenRender(() => renderFilteredTransactions());
+          } else {
+            renderFilteredTransactions();
+          }
         }
         state.loaded.transactions = true;
       } catch (e) {
