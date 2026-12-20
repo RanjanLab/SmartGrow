@@ -1888,7 +1888,7 @@
     .bottom-nav button i { font-size: 18px; }
     .bottom-nav button.active { color: #1d4ed8; }
 
-    /* ================= CUSTOM POP-UP MODALS (SUMMARY LEFT/RIGHT + BOTTOM CENTER HINT) ================= */
+    /* ================= CUSTOM POP-UP MODALS (BALANCED BUTTON SIZING) ================= */
     .modal-backdrop {
       position: fixed;
       top: 0;
@@ -1906,9 +1906,9 @@
     .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 390px;
+      max-width: 360px;
       border-radius: 16px;
-      padding: 22px;
+      padding: 20px 18px;
       border: 1px solid #dbeafe;
       box-shadow: 0 14px 36px rgba(0,0,0,0.22);
       text-align: center;
@@ -1931,14 +1931,14 @@
       justify-content: center;
     }
     .modal-icon {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       margin: 0 auto 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 22px;
     }
     .modal-icon.ok { background: #dcfce7; color: #15803d; }
     .modal-icon.err { background: #fee2e2; color: #dc2626; }
@@ -1965,14 +1965,29 @@
     .modal-body .detail-row b { text-align: right; color: #0f172a; font-weight: 800; overflow-wrap: anywhere; }
     .modal-body .detail-row:last-child { border-bottom: none; }
     .modal-note {
-      font-size: 12.5px;
-      color: #475569;
+      font-size: 13.5px;
+      color: #1e293b;
       font-weight: 600;
       text-align: center;
-      line-height: 1.45;
-      margin-top: 8px;
+      line-height: 1.5;
+      margin-top: 4px;
     }
-    .modal-actions { display: flex; gap: 10px; justify-content: center; }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: stretch;
+    }
+    .modal-actions .btn-primary,
+    .modal-actions .btn-outline {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+      padding: 11px 14px;
+      font-size: 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
     .empty-state { text-align: center; padding: 26px 12px; color: #475569; font-size: 13.5px; font-weight: 600; }
   </style>
 </head>
@@ -2465,7 +2480,7 @@
             <div class="wdr-row"><span>Selected Source</span><b>Main Wallet</b></div>
             <div class="wdr-row"><span>Withdrawal Amount</span><b id="wdrSumAmt">₹0.00</b></div>
             <div class="wdr-row"><span id="wdrSumChargeLbl">Withdrawal Charge (5%)</span><b style="color:#dc2626;" id="wdrSumCharge">- ₹0.00</b></div>
-            <div class="wdr-row net"><span>Net Receivable Amount</span><span id="wdrSumNet">₹0.00</span></div>
+            <div class="wdr-row net"><span>Net Receivable Amount</span><span id="wdrSumNet">₹0</span></div>
           </div>
 
           <div id="wdrBankPreview" class="info-box" style="margin-bottom:14px;"></div>
@@ -2494,7 +2509,7 @@
       <!-- 4B. PAY & ACTIVATE QR PAGE -->
       <div id="paymentPage" class="section">
         <div class="page-bar">
-          <button class="back-btn" onclick="closePaymentPage()"><i class="fas fa-arrow-left"></i></button>
+          <button class="back-btn" onclick="promptLeavePaymentPage()"><i class="fas fa-arrow-left"></i></button>
           <h2>Pay &amp; Activate</h2>
         </div>
 
@@ -3349,20 +3364,26 @@
           canvas.height = size;
           const ctx = canvas.getContext("2d");
 
-          const r = size * 0.22;
+          // Safe-zone scale so the exact same logo renders completely inside all phone launchers
+          const pad = size * 0.11;
+          const drawSize = size - pad * 2;
+          const r = drawSize * 0.23;
+
+          ctx.save();
+          ctx.translate(pad, pad);
           ctx.beginPath();
           ctx.moveTo(r, 0);
-          ctx.lineTo(size - r, 0);
-          ctx.quadraticCurveTo(size, 0, size, r);
-          ctx.lineTo(size, size - r);
-          ctx.quadraticCurveTo(size, size, size - r, size);
-          ctx.lineTo(r, size);
-          ctx.quadraticCurveTo(0, size, 0, size - r);
+          ctx.lineTo(drawSize - r, 0);
+          ctx.quadraticCurveTo(drawSize, 0, drawSize, r);
+          ctx.lineTo(drawSize, drawSize - r);
+          ctx.quadraticCurveTo(drawSize, drawSize, drawSize - r, drawSize);
+          ctx.lineTo(r, drawSize);
+          ctx.quadraticCurveTo(0, drawSize, 0, drawSize - r);
           ctx.lineTo(0, r);
           ctx.quadraticCurveTo(0, 0, r, 0);
           ctx.closePath();
 
-          const grad = ctx.createLinearGradient(0, 0, size, size);
+          const grad = ctx.createLinearGradient(0, 0, drawSize, drawSize);
           grad.addColorStop(0, "#0f172a");
           grad.addColorStop(0.55, "#1d4ed8");
           grad.addColorStop(1, "#16a34a");
@@ -3370,18 +3391,19 @@
           ctx.fill();
 
           ctx.beginPath();
-          ctx.arc(size * 0.5, size * 0.5, size * 0.34, 0, Math.PI * 2);
+          ctx.arc(drawSize * 0.5, drawSize * 0.5, drawSize * 0.34, 0, Math.PI * 2);
           ctx.fillStyle = "rgba(255,255,255,0.12)";
           ctx.fill();
-          ctx.lineWidth = size * 0.028;
+          ctx.lineWidth = drawSize * 0.028;
           ctx.strokeStyle = "#fde047";
           ctx.stroke();
 
           ctx.fillStyle = "#ffffff";
-          ctx.font = "bold " + Math.round(size * 0.46) + "px 'Segoe UI', Arial, sans-serif";
+          ctx.font = "bold " + Math.round(drawSize * 0.46) + "px 'Segoe UI', Arial, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText("₹", size * 0.5, size * 0.53);
+          ctx.fillText("₹", drawSize * 0.5, drawSize * 0.53);
+          ctx.restore();
 
           return canvas.toDataURL("image/png");
         }
@@ -3518,7 +3540,7 @@
         return;
       }
       if (state.currentSection === "paymentPage") {
-        closePaymentPage();
+        promptLeavePaymentPage();
         return;
       }
       if (state.currentSection === "coinHistory") {
@@ -3564,6 +3586,11 @@
       if (state.currentSection === "admin" && state.adminToken) {
         pushSectionHistory("admin");
         exitAdminPanel();
+        return;
+      }
+      if (state.currentSection === "paymentPage") {
+        pushSectionHistory("paymentPage");
+        promptLeavePaymentPage();
         return;
       }
       if (state.appVisible) {
@@ -3645,6 +3672,7 @@
     }
 
     function fmtRs(num) { return "₹" + (Number(num || 0)).toFixed(2); }
+    function fmtRoundRs(num) { return "₹" + Math.round(Number(num || 0)); }
     function fmtDaily(total, tenure) { return "₹" + (Number(total || 0) / Math.max(1, Number(tenure) || 1)).toFixed(2); }
     function getUserMainWallet(u) { return u ? Number(u.mainWallet !== undefined ? u.mainWallet : (u.totalBalance || 0)) : 0; }
     function getUserWithdrawable(u) {
@@ -4578,10 +4606,42 @@
       });
     }
 
-    function closePaymentPage() {
-      state.pendingActivationPlan = null;
+    function promptLeavePaymentPage() {
       const target = state.prevSection || "dashboard";
-      navigateTo(target === "paymentPage" ? "dashboard" : target, false, true);
+      const dest = target === "paymentPage" ? "dashboard" : target;
+
+      showModal({
+        type: "info",
+        title: "UTR नंबर आवश्यक है",
+        note: "भुगतान पूरा होने पर UTR नंबर डालकर सबमिट करें। बिना UTR नंबर के पैकेज नहीं खरीदा जा सकेगा।",
+        buttons: [
+          {
+            label: "Back",
+            className: "btn-outline",
+            onClick: () => {
+              state.pendingActivationPlan = null;
+              state.suppressPopState = true;
+              navigateTo(dest, false, true);
+              state.suppressPopState = false;
+            }
+          },
+          {
+            label: "Enter UTR",
+            className: "btn-primary",
+            onClick: () => {
+              const utrInp = document.getElementById("utrNumberInput");
+              if (utrInp) {
+                utrInp.scrollIntoView({ behavior: "smooth", block: "center" });
+                setTimeout(() => utrInp.focus(), 220);
+              }
+            }
+          }
+        ]
+      });
+    }
+
+    function closePaymentPage() {
+      promptLeavePaymentPage();
     }
 
     async function sharePaymentQrSilently() {
@@ -4689,6 +4749,7 @@
         }
         state.snapshots.transactions = "";
 
+        const submittedAt = res.dateTime || res.createdAt || getMobileDateTime();
         document.getElementById("utrNumberInput").value = "";
         state.pendingActivationPlan = null;
         navigateTo("packages");
@@ -4699,6 +4760,7 @@
           rows: [
             { label: "Package", value: "₹" + pkg },
             { label: "UTR Number", value: utrValue },
+            { label: "Date & Time", value: submittedAt },
             { label: "Status", value: "Pending Approval" }
           ],
           note: "Your ₹" + pkg + " package will activate once verified by admin."
@@ -5183,11 +5245,11 @@
 
       const chargePct = Number(state.settings.withdrawChargePercent) || 0;
       const chargeAmt = Math.round(((amount * chargePct) / 100 + Number.EPSILON) * 100) / 100;
-      const netAmt = Math.max(0, Math.round((amount - chargeAmt + Number.EPSILON) * 100) / 100);
+      const netAmt = Math.max(0, Math.round(amount - chargeAmt));
 
       document.getElementById("wdrSumAmt").textContent = fmtRs(amount);
       document.getElementById("wdrSumCharge").textContent = "- " + fmtRs(chargeAmt);
-      document.getElementById("wdrSumNet").textContent = fmtRs(netAmt);
+      document.getElementById("wdrSumNet").textContent = fmtRoundRs(netAmt);
 
       if (amount < minW) {
         if (hintEl) {
@@ -5268,6 +5330,7 @@
         updateWithdrawPreview();
 
         const w = res.withdrawal;
+        const roundNet = Math.max(0, Math.round(Number(w.netAmount !== undefined ? w.netAmount : (Number(w.amount || 0) - Number(w.chargeAmount || 0)))));
         showModal({
           type: "ok",
           title: "Withdrawal Request Submitted!",
@@ -5275,7 +5338,7 @@
             { label: "Source", value: w.walletLabel },
             { label: "Amount", value: fmtRs(w.amount) },
             { label: "Charge (" + w.chargePercent + "%)", value: "- " + fmtRs(w.chargeAmount), style: "color:#dc2626;" },
-            { label: "Net Receivable", value: fmtRs(w.netAmount), style: "color:#15803d;" },
+            { label: "Net Receivable", value: fmtRoundRs(roundNet), style: "color:#15803d;" },
             { label: "Transaction ID", value: w.transactionId },
             { label: "Date & Time", value: w.dateTime },
             { label: "Status", value: w.status }
