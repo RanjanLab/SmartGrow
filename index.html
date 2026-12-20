@@ -3373,45 +3373,27 @@
           canvas.height = size;
           const ctx = canvas.getContext("2d");
 
-          // Full-bleed icon without outer white border
-          const drawSize = size;
-          const r = drawSize * 0.22;
-
-          ctx.save();
-          ctx.beginPath();
-          ctx.moveTo(r, 0);
-          ctx.lineTo(drawSize - r, 0);
-          ctx.quadraticCurveTo(drawSize, 0, drawSize, r);
-          ctx.lineTo(drawSize, drawSize - r);
-          ctx.quadraticCurveTo(drawSize, drawSize, drawSize - r, drawSize);
-          ctx.lineTo(r, drawSize);
-          ctx.quadraticCurveTo(0, drawSize, 0, drawSize - r);
-          ctx.lineTo(0, r);
-          ctx.quadraticCurveTo(0, 0, r, 0);
-          ctx.closePath();
-          ctx.clip();
-
-          const grad = ctx.createLinearGradient(0, 0, drawSize, drawSize);
-          grad.addColorStop(0, "#0f172a");
+          // Larger blue gradient background with launcher-safe ₹ & ring
+          const grad = ctx.createLinearGradient(0, 0, size, size);
+          grad.addColorStop(0, "#1e3a8a");
           grad.addColorStop(0.55, "#1d4ed8");
-          grad.addColorStop(1, "#16a34a");
+          grad.addColorStop(1, "#2563eb");
           ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, drawSize, drawSize);
+          ctx.fillRect(0, 0, size, size);
 
           ctx.beginPath();
-          ctx.arc(drawSize * 0.5, drawSize * 0.5, drawSize * 0.34, 0, Math.PI * 2);
+          ctx.arc(size * 0.5, size * 0.5, size * 0.42, 0, Math.PI * 2);
           ctx.fillStyle = "rgba(255,255,255,0.12)";
           ctx.fill();
-          ctx.lineWidth = drawSize * 0.028;
+          ctx.lineWidth = Math.max(3, size * 0.032);
           ctx.strokeStyle = "#fde047";
           ctx.stroke();
 
           ctx.fillStyle = "#ffffff";
-          ctx.font = "bold " + Math.round(drawSize * 0.46) + "px 'Segoe UI', Arial, sans-serif";
+          ctx.font = "bold " + Math.round(size * 0.48) + "px 'Segoe UI', Arial, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText("₹", drawSize * 0.5, drawSize * 0.53);
-          ctx.restore();
+          ctx.fillText("₹", size * 0.5, size * 0.53);
 
           return canvas.toDataURL("image/png");
         }
@@ -3423,30 +3405,50 @@
         if (appleIcon) appleIcon.href = icon192;
 
         const manifestLink = document.getElementById("sgManifestLink");
+        const fallbackManifest = {
+          id: "/SmartGrow/",
+          name: "SmartGrow",
+          short_name: "SmartGrow",
+          start_url: "/SmartGrow/",
+          scope: "/SmartGrow/",
+          display: "standalone",
+          display_override: ["standalone", "minimal-ui"],
+          orientation: "portrait",
+          background_color: "#1d4ed8",
+          theme_color: "#ffffff",
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
+            { src: icon512, sizes: "512x512", type: "image/png", purpose: "maskable" }
+          ]
+        };
+
         fetch("manifest.json", { cache: "no-store" })
           .then(res => {
             if (!res.ok) throw new Error("No manifest.json");
             return res.json();
           })
-          .catch(() => {
-            const manifest = {
-              id: "/SmartGrow/",
-              name: "SmartGrow",
-              short_name: "SmartGrow",
-              start_url: "/SmartGrow/",
-              scope: "/SmartGrow/",
+          .then(existing => {
+            const merged = Object.assign({}, fallbackManifest, existing, {
+              id: existing.id || "/SmartGrow/",
+              start_url: existing.start_url || "/SmartGrow/",
+              scope: existing.scope || "/SmartGrow/",
               display: "standalone",
-              orientation: "portrait",
-              background_color: "#ffffff",
-              theme_color: "#ffffff",
               icons: [
                 { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
                 { src: icon512, sizes: "512x512", type: "image/png", purpose: "maskable" }
               ]
-            };
-            const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+            });
+            const blob = new Blob([JSON.stringify(merged)], { type: "application/manifest+json" });
+            if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+          })
+          .catch(() => {
+            const blob = new Blob([JSON.stringify(fallbackManifest)], { type: "application/manifest+json" });
             if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
           });
+
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.register("/SmartGrow/OneSignalSDKWorker.js", { scope: "/SmartGrow/" }).catch(() => {});
+        }
       } catch (e) {}
     })();
 
