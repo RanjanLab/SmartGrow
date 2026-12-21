@@ -177,114 +177,25 @@
       overflow: hidden;
     }
     .sg-toast.show { transform: translateX(-50%) translateY(0); }
-    .sg-toast-inner {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding-right: 24px;
-      position: relative;
-    }
-    .sg-toast-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      border: 1.5px solid #facc15;
-      object-fit: cover;
-      flex-shrink: 0;
-      background: #1d4ed8;
-    }
-    .sg-toast-content {
-      flex: 1;
-      min-width: 0;
-    }
-    .sg-toast-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 3px;
-    }
-    .sg-toast-brand {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--sg-primary);
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-    }
-    .sg-toast-time {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--sg-muted);
-      white-space: nowrap;
-    }
-    .sg-toast-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--sg-ink);
-      line-height: 1.25;
-      margin-bottom: 3px;
-      word-break: break-word;
-    }
-    .sg-toast-body {
-      font-size: 12.5px;
-      color: #334155;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-    .sg-toast-close {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: none;
-      background: var(--sg-surface-alt);
-      color: var(--sg-muted);
-      font-size: 13px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
+    .sg-toast-inner { display: flex; align-items: flex-start; gap: 11px; padding-right: 24px; position: relative; }
+    .sg-toast-logo { width: 40px; height: 40px; border-radius: 11px; border: 1.5px solid #facc15; object-fit: cover; flex-shrink: 0; background: #1d4ed8; }
+    .sg-toast-content { flex: 1; min-width: 0; }
+    .sg-toast-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+    .sg-toast-brand { font-size: 11px; font-weight: 800; color: var(--sg-primary); letter-spacing: 0.3px; text-transform: uppercase; }
+    .sg-toast-time { font-size: 11px; font-weight: 700; color: var(--sg-muted); white-space: nowrap; }
+    .sg-toast-title { font-size: 14px; font-weight: 900; color: var(--sg-ink); line-height: 1.25; margin-bottom: 3px; word-break: break-word; }
+    .sg-toast-body { font-size: 12.5px; color: #334155; line-height: 1.4; word-break: break-word; }
+    .sg-toast-close { position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 50%; border: none; background: var(--sg-surface-alt); color: var(--sg-muted); font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .sg-toast-close:active { background: var(--sg-red-tint); color: var(--sg-red); }
-    .sg-toast-progress {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 3px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--sg-primary), var(--sg-accent));
-      transform-origin: left center;
-    }
+    .sg-toast-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--sg-primary), var(--sg-accent)); transform-origin: left center; }
 
     @media (display-mode: standalone) {
-      .auth-download-btn,
-      .header-install-btn,
-      .pwa-install-banner {
-        display: none !important;
-      }
+      .auth-download-btn, .header-install-btn, .pwa-install-banner { display: none !important; }
     }
-    html.sg-installed .auth-download-btn,
-    html.sg-installed .header-install-btn,
-    html.sg-installed .pwa-install-banner {
-      display: none !important;
-    }
+    html.sg-installed .auth-download-btn, html.sg-installed .header-install-btn, html.sg-installed .pwa-install-banner { display: none !important; }
 
     /* ================= FULL-SCREEN SHIMMER LOADING SCREEN ================= */
-    #shimmerLoader {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: var(--sg-vh);
-      background: var(--sg-bg);
-      z-index: 3000;
-      display: flex;
-      flex-direction: column;
-      opacity: 1;
-      transition: opacity 0.2s ease;
-    }
+    #shimmerLoader { position: fixed; inset: 0; width: 100vw; height: var(--sg-vh); background: var(--sg-bg); z-index: 3000; display: flex; flex-direction: column; opacity: 1; transition: opacity 0.2s ease; }
     #shimmerLoader.hidden { opacity: 0; pointer-events: none; }
     .shimmer-header { height: var(--sg-header-h); padding-top: env(safe-area-inset-top, 0px); background: #ffffff; width: 100%; border-bottom: 1px solid #e2e8f0; }
     .shimmer-header-inner { height: 60px; width: 100%; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; background: #ffffff; }
@@ -315,19 +226,7 @@
     .auth-top { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 12px; }
     .auth-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
     .auth-brand-info { flex: 1; min-width: 0; }
-    .auth-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #0b2768 0%, #1d4ed8 55%, #15803d 100%);
-      border: 2px solid #facc15;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
+    .auth-logo { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #0b2768 0%, #1d4ed8 55%, #15803d 100%); border: 2px solid #facc15; color: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
     .auth-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .auth-brand-name { font-size: 20px; font-weight: 800; color: var(--sg-ink); line-height: 1.1; }
     .auth-brand-tag { font-size: 11.5px; color: var(--sg-muted); letter-spacing: 0.3px; font-weight: 700; }
@@ -372,19 +271,7 @@
     #appContainer.no-header.payment-fullscreen .main-content { height: calc(var(--sg-vh) - env(safe-area-inset-top, 0px)); padding-bottom: 0; }
     #appContainer.admin-fullscreen .main-content { height: calc(var(--sg-vh) - env(safe-area-inset-top, 0px)); padding-bottom: 24px; }
 
-    /* Header kept unchanged with light bottom divider */
-    header {
-      background-color: #ffffff;
-      color: var(--sg-ink);
-      height: var(--sg-header-h);
-      padding-top: env(safe-area-inset-top, 0px);
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-      border-bottom: 1px solid #e2e8f0;
-    }
+    header { background-color: #ffffff; color: var(--sg-ink); height: var(--sg-header-h); padding-top: env(safe-area-inset-top, 0px); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; border-bottom: 1px solid #e2e8f0; }
     .header-inner { height: 60px; width: 100%; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; background: #ffffff; }
     .header-left { display: flex; align-items: center; min-width: 0; flex: 1; }
     .hamburger { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: var(--sg-ink); cursor: pointer; margin-right: 10px; user-select: none; flex-shrink: 0; }
@@ -410,29 +297,18 @@
     .overlay { display: none; position: fixed; top: var(--sg-header-h); left: 0; width: 100%; height: calc(var(--sg-vh) - var(--sg-header-h) - env(safe-area-inset-bottom, 0px)); background: rgba(15, 23, 42, 0.35); z-index: 998; }
     .overlay.active { display: block; }
 
-    .main-content {
-      margin-top: var(--sg-header-h);
-      height: calc(var(--sg-vh) - var(--sg-header-h) - var(--sg-bnav-h));
-      padding: 0 16px 16px;
-      width: 100%;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
+    .main-content { margin-top: var(--sg-header-h); height: calc(var(--sg-vh) - var(--sg-header-h) - var(--sg-bnav-h)); padding: 0 16px 16px; width: 100%; overflow: hidden; display: flex; flex-direction: column; }
     .section { display: none; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 14px; }
     .section.active { display: block; }
 
-    /* Payment Page full-height scroll so bottom button is never clipped */
     #paymentPage.section.active { display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 0; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
     #paymentPage .page-bar { position: sticky; top: 0; z-index: 20; background: var(--sg-bg); padding: 14px 0 10px; margin-bottom: 10px; }
     #paymentPage .qr-card, #paymentPage .utr-form-card { flex-shrink: 0; }
 
-    /* Dashboard stationary top (Header + Balance Card + Popular Plans heading locked) */
     #dashboard.section.active { display: flex; flex-direction: column; overflow: hidden; padding-top: 14px; }
     #popularPlansSection { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
     #dashPlansList { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 14px; }
 
-    /* Full-Page Transactions with sticky heading & sticky search bar (NO BORDER) */
     #transactions.section.active { display: flex; flex-direction: column; overflow: hidden; padding-top: 0; }
     #transactions .page-bar { position: sticky; top: 0; z-index: 20; background: var(--sg-bg); padding: 14px 0 8px; margin-bottom: 0; }
     .tx-search-sticky { position: sticky; top: 54px; z-index: 19; background: var(--sg-bg); padding: 4px 0 12px; flex-shrink: 0; }
@@ -445,7 +321,6 @@
 
     .temp-pin-banner { background: var(--sg-red-bg); border: 1px solid #fecaca; color: var(--sg-red); padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-top: 10px; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
 
-    /* Sticky Headings across all pages */
     .page-bar { position: sticky; top: 0; z-index: 20; background: var(--sg-bg); display: flex; align-items: center; gap: 10px; padding: 4px 0 10px; margin-bottom: 12px; }
     .page-bar-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
     .history-link-btn { background: #ffffff; color: var(--sg-primary); border: 1px solid #cbd5e1; border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
@@ -453,7 +328,6 @@
     .back-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; color: var(--sg-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .page-bar h2 { font-size: 19px; color: var(--sg-ink); font-weight: 900; }
 
-    /* ================= PROFESSIONAL MAIN WALLET CARD ================= */
     .balance-card { flex-shrink: 0; background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 65%, #16a34a 180%); color: #ffffff; border: 1px solid #1d4ed8; border-radius: 16px; padding: 20px; margin-bottom: 16px; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.15s ease; }
     .balance-card:active { transform: scale(0.985); }
     .balance-card-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
@@ -469,7 +343,6 @@
     .section-heading-accent::before { content: ""; display: inline-block; width: 4px; height: 18px; border-radius: 4px; background: var(--sg-primary); }
     .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
 
-    /* ================= POPULAR PLAN & MY PACKAGE CARDS ================= */
     .popular-plan-card { position: relative; background: var(--sg-surface); border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-bottom: 14px; overflow: hidden; transition: transform 0.16s ease; }
     .popular-plan-card:active { transform: scale(0.99); }
     .popular-plan-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed #cbd5e1; }
@@ -496,7 +369,6 @@
     .pkg-progress-fill { height: 100%; width: 0%; background: var(--sg-accent); border-radius: 999px; position: relative; overflow: hidden; transition: width 0.5s ease; }
     .pkg-maturity-note { margin-top: 11px; padding: 9px 11px; border-radius: 10px; background: var(--sg-blue-tint); border: 1px solid #bfdbfe; font-size: 12px; color: var(--sg-primary-dark); font-weight: 600; line-height: 1.4; }
 
-    /* ================= PAYMENT QR PAGE ================= */
     .qr-card { text-align: center; padding: 18px 16px; border: 1px solid #cbd5e1; border-radius: 16px; background: var(--sg-surface); margin-bottom: 12px; }
     .qr-amount-chip { display: inline-flex; flex-direction: column; align-items: center; padding: 4px 12px; margin-bottom: 10px; }
     .qr-amount-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--sg-muted); margin-bottom: 2px; }
@@ -518,7 +390,6 @@
     .utr-paste-btn { position: absolute; right: 8px; background: #ffffff; color: var(--sg-primary); border: 1px solid #cbd5e1; border-radius: 7px; padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .utr-paste-btn:active { background: var(--sg-blue-tint); }
 
-    /* ================= PROFESSIONAL COINS WALLET CARD ================= */
     .coins-card { background: linear-gradient(135deg, #1e40af 0%, #2563eb 60%, #15803d 190%); color: #fff; border: 1px solid #1d4ed8; border-radius: 16px; padding: 18px; margin-bottom: 16px; cursor: pointer; transition: transform 0.15s ease; }
     .coins-card:active { transform: scale(0.99); }
     .coins-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
@@ -562,7 +433,6 @@
     .scratch-tile.unscratched .st-tile-pill { background: #ffffff; color: var(--sg-primary-dark); }
     .scratch-tile.scratched .st-tile-pill { background: var(--sg-green-tint); color: #166534; }
 
-    /* ================= VERTICAL SCRATCH POPUP ================= */
     .scratch-modal-box { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; width: 100%; max-width: 340px; border-radius: 16px; padding: 20px 18px 22px; text-align: center; position: relative; }
     .scratch-modal-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.22); color: #ffffff; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; z-index: 5; }
     .scratch-modal-close:active { transform: scale(0.92); background: var(--sg-red); }
@@ -583,7 +453,6 @@
     #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: none; }
     .scratch-hint { font-size: 12.5px; color: #ffffff; font-weight: 600; margin-top: 12px; text-align: center; min-height: 18px; }
 
-    /* ================= ADMIN & SHARED ================= */
     .admin-top-nav { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; margin-bottom: 12px; -webkit-overflow-scrolling: touch; }
     .admin-top-nav::-webkit-scrollbar { display: none; }
     .admin-nav-btn { white-space: nowrap; flex-shrink: 0; padding: 9px 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: var(--sg-surface); color: var(--sg-ink); font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease; }
@@ -1772,6 +1641,38 @@
     let adminActionBusy = false, notifSending = false;
     const sectionSpinnerTimers = {};
 
+    const VALID_APP_SECTIONS = ["dashboard", "rewards", "coinHistory", "withdraw", "packages", "paymentPage", "referral", "transactions", "transactionDetail", "profile", "support", "admin"];
+    const VALID_AUTH_STEPS = ["auth-step-mobile", "auth-step-google", "auth-step-profile-edit", "auth-step-set-pin", "auth-step-confirm-pin", "auth-step-login", "auth-step-reset-pin"];
+
+    function getLastSectionKey(mobile) { return mobile ? ("smartgrow_last_section_" + mobile) : "smartgrow_last_section_guest"; }
+    function getPendingPlanKey(mobile) { return mobile ? ("smartgrow_pending_plan_" + mobile) : ""; }
+
+    function persistLastSection(sectionId) {
+      if (!VALID_APP_SECTIONS.includes(sectionId)) return;
+      const m = state?.session?.mobile || "";
+      try {
+        localStorage.setItem(getLastSectionKey(m), sectionId);
+        if (sectionId === "paymentPage" && state.pendingActivationPlan && m) {
+          localStorage.setItem(getPendingPlanKey(m), JSON.stringify(state.pendingActivationPlan));
+        }
+      } catch (e) {}
+    }
+
+    function readSavedSection(mobile) {
+      try {
+        const raw = String(localStorage.getItem(getLastSectionKey(mobile)) || "").trim();
+        if (!VALID_APP_SECTIONS.includes(raw)) return "dashboard";
+        if (raw === "admin") return "dashboard";
+        if (raw === "transactionDetail" && !state.selectedTransaction) return "transactions";
+        return raw;
+      } catch (e) { return "dashboard"; }
+    }
+
+    function persistAuthStep(stepId) {
+      if (!VALID_AUTH_STEPS.includes(stepId)) return;
+      try { localStorage.setItem("smartgrow_last_auth_step", stepId); } catch (e) {}
+    }
+
     (function setupViewportKeyboardHandler() {
       const syncViewportHeight = () => {
         const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
@@ -1815,43 +1716,27 @@
     }
 
     function getCurrentHHmm() {
-      try {
-        return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
-      } catch (e) {
-        const d = new Date();
-        return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-      }
+      try { return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()); }
+      catch (e) { const d = new Date(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
     }
 
     function dismissToastBanner() {
-      const el = document.getElementById("sgToast");
-      if (el) el.classList.remove("show");
+      const el = document.getElementById("sgToast"); if (el) el.classList.remove("show");
       if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
       if (toastRafId) { cancelAnimationFrame(toastRafId); toastRafId = null; }
     }
 
     function showToastBanner(title, body) {
-      const el = document.getElementById("sgToast");
-      const bar = document.getElementById("sgToastProgress");
-      if (!el) return;
+      const el = document.getElementById("sgToast"), bar = document.getElementById("sgToastProgress"); if (!el) return;
       document.getElementById("sgToastTitle").textContent = title || "Notification";
       document.getElementById("sgToastBody").textContent = body || "";
       document.getElementById("sgToastTime").textContent = getCurrentHHmm();
       const logoEl = document.getElementById("sgToastLogo");
       if (logoEl && window.sgBrandLogoPng && !logoEl.src) logoEl.src = window.sgBrandLogoPng;
-
-      dismissToastBanner();
-      el.classList.add("show");
-
-      const durationMs = 4000;
-      const startTs = performance.now();
+      dismissToastBanner(); el.classList.add("show");
+      const durationMs = 4000, startTs = performance.now();
       if (bar) bar.style.transform = "scaleX(1)";
-
-      const tick = (now) => {
-        const ratio = Math.max(0, 1 - ((now - startTs) / durationMs));
-        if (bar) bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
-        if (ratio > 0) toastRafId = requestAnimationFrame(tick);
-      };
+      const tick = (now) => { const ratio = Math.max(0, 1 - ((now - startTs) / durationMs)); if (bar) bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")"; if (ratio > 0) toastRafId = requestAnimationFrame(tick); };
       toastRafId = requestAnimationFrame(tick);
       toastTimer = setTimeout(() => dismissToastBanner(), durationMs);
     }
@@ -1961,82 +1846,26 @@
     (function setupBrandLogoAndManifest() {
       try {
         function makeSmartGrowLogoPng(size) {
-          const canvas = document.createElement("canvas");
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-
-          const bgGrad = ctx.createLinearGradient(0, 0, size, size);
-          bgGrad.addColorStop(0, "#0b2768");
-          bgGrad.addColorStop(0.55, "#1d4ed8");
-          bgGrad.addColorStop(1, "#15803d");
-          ctx.fillStyle = bgGrad;
-          ctx.fillRect(0, 0, size, size);
-
-          const cx = size * 0.5;
-          const cy = size * 0.5;
-          const ringR = size * 0.345;
-          ctx.beginPath();
-          ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
-          ctx.lineWidth = Math.max(3, size * 0.043);
-          ctx.strokeStyle = "#facc15";
-          ctx.stroke();
-
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "900 " + Math.round(size * 0.44) + "px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("₹", cx, cy + size * 0.025);
+          const canvas = document.createElement("canvas"); canvas.width = size; canvas.height = size; const ctx = canvas.getContext("2d");
+          const bgGrad = ctx.createLinearGradient(0, 0, size, size); bgGrad.addColorStop(0, "#0b2768"); bgGrad.addColorStop(0.55, "#1d4ed8"); bgGrad.addColorStop(1, "#15803d");
+          ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, size, size);
+          const cx = size * 0.5, cy = size * 0.5, ringR = size * 0.345;
+          ctx.beginPath(); ctx.arc(cx, cy, ringR, 0, Math.PI * 2); ctx.lineWidth = Math.max(3, size * 0.043); ctx.strokeStyle = "#facc15"; ctx.stroke();
+          ctx.fillStyle = "#ffffff"; ctx.font = "900 " + Math.round(size * 0.44) + "px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("₹", cx, cy + size * 0.025);
           return canvas.toDataURL("image/png");
         }
-
-        const icon192 = makeSmartGrowLogoPng(192);
-        const icon512 = makeSmartGrowLogoPng(512);
+        const icon192 = makeSmartGrowLogoPng(192), icon512 = makeSmartGrowLogoPng(512);
         window.sgBrandLogoPng = icon512;
-
-        document.querySelectorAll(".sg-brand-logo-img").forEach(img => {
-          img.src = icon512;
-        });
-
-        const favIcon = document.getElementById("sgFaviconIcon");
-        if (favIcon) { favIcon.type = "image/png"; favIcon.href = icon192; }
-        const appleIcon = document.getElementById("sgAppleIcon");
-        if (appleIcon) appleIcon.href = icon512;
-
+        document.querySelectorAll(".sg-brand-logo-img").forEach(img => { img.src = icon512; });
+        const favIcon = document.getElementById("sgFaviconIcon"); if (favIcon) { favIcon.type = "image/png"; favIcon.href = icon192; }
+        const appleIcon = document.getElementById("sgAppleIcon"); if (appleIcon) appleIcon.href = icon512;
         const manifestLink = document.getElementById("sgManifestLink");
-        const fallbackManifest = {
-          id: "/SmartGrow/",
-          name: "SmartGrow",
-          short_name: "SmartGrow",
-          start_url: "/SmartGrow/",
-          scope: "/SmartGrow/",
-          display: "standalone",
-          display_override: ["standalone", "minimal-ui"],
-          orientation: "portrait",
-          background_color: "#ffffff",
-          theme_color: "#ffffff",
-          icons: [
-            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
-            { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-          ]
-        };
-
-        fetch("manifest.json", { cache: "no-store" })
-          .then(r => { if (!r.ok) throw new Error(); return r.json(); })
-          .then(existing => {
-            const merged = Object.assign({}, fallbackManifest, existing, {
-              id: existing.id || "/SmartGrow/",
-              start_url: existing.start_url || "/SmartGrow/",
-              scope: existing.scope || "/SmartGrow/",
-              display: "standalone",
-              icons: fallbackManifest.icons
-            });
-            if (manifestLink) manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(merged)], { type: "application/manifest+json" }));
-          })
-          .catch(() => {
-            if (manifestLink) manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(fallbackManifest)], { type: "application/manifest+json" }));
-          });
-
+        const fallbackManifest = { id: "/SmartGrow/", name: "SmartGrow", short_name: "SmartGrow", start_url: "/SmartGrow/", scope: "/SmartGrow/", display: "standalone", display_override: ["standalone", "minimal-ui"], orientation: "portrait", background_color: "#ffffff", theme_color: "#ffffff", icons: [{ src: icon192, sizes: "192x192", type: "image/png", purpose: "any" }, { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
+        fetch("manifest.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(existing => {
+          const merged = Object.assign({}, fallbackManifest, existing, { id: existing.id || "/SmartGrow/", start_url: existing.start_url || "/SmartGrow/", scope: existing.scope || "/SmartGrow/", display: "standalone", icons: fallbackManifest.icons });
+          if (manifestLink) manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(merged)], { type: "application/manifest+json" }));
+        }).catch(() => { if (manifestLink) manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(fallbackManifest)], { type: "application/manifest+json" })); });
         if ("serviceWorker" in navigator) navigator.serviceWorker.register("/SmartGrow/OneSignalSDKWorker.js", { scope: "/SmartGrow/" }).catch(() => {});
       } catch (e) {}
     })();
@@ -2084,14 +1913,7 @@
     }
 
     function getAuthPrevStep(stepId) {
-      const map = {
-        "auth-step-google": "auth-step-mobile",
-        "auth-step-profile-edit": "auth-step-google",
-        "auth-step-set-pin": "auth-step-profile-edit",
-        "auth-step-confirm-pin": "auth-step-set-pin",
-        "auth-step-login": "auth-step-mobile",
-        "auth-step-reset-pin": "auth-step-login"
-      };
+      const map = { "auth-step-google": "auth-step-mobile", "auth-step-profile-edit": "auth-step-google", "auth-step-set-pin": "auth-step-profile-edit", "auth-step-confirm-pin": "auth-step-set-pin", "auth-step-login": "auth-step-mobile", "auth-step-reset-pin": "auth-step-login" };
       return map[stepId] || "auth-step-mobile";
     }
 
@@ -2102,10 +1924,7 @@
       if (document.getElementById("planFormModal").classList.contains("active")) return closePlanModal();
       if (document.getElementById("customModal").classList.contains("active")) return closeModal();
       if (document.getElementById("sidebar").classList.contains("active")) return toggleMenu();
-      if (!state.appVisible) {
-        if (state.currentAuthStep !== "auth-step-mobile") goToAuthStep(getAuthPrevStep(state.currentAuthStep), true);
-        return;
-      }
+      if (!state.appVisible) { if (state.currentAuthStep !== "auth-step-mobile") goToAuthStep(getAuthPrevStep(state.currentAuthStep), true); return; }
       if (state.currentSection === "admin" && state.adminToken) return exitAdminPanel();
       if (state.currentSection === "paymentPage") return promptLeavePaymentPage();
       if (state.currentSection === "coinHistory") return navigateTo("rewards", false, true);
@@ -2120,14 +1939,7 @@
       if (document.getElementById("planFormModal").classList.contains("active")) { closePlanModal(); return; }
       if (document.getElementById("customModal").classList.contains("active")) { closeModal(); return; }
       if (document.getElementById("sidebar").classList.contains("active")) { toggleMenu(); return; }
-
-      if (!state.appVisible) {
-        const step = event.state?.sgAuthStep || getAuthPrevStep(state.currentAuthStep);
-        if (state.currentAuthStep !== "auth-step-mobile") {
-          goToAuthStep(step, true);
-        }
-        return;
-      }
+      if (!state.appVisible) { const step = event.state?.sgAuthStep || getAuthPrevStep(state.currentAuthStep); if (state.currentAuthStep !== "auth-step-mobile") goToAuthStep(step, true); return; }
       if (state.currentSection === "admin" && state.adminToken) { pushHistoryState("admin", "admin"); exitAdminPanel(); return; }
       if (state.currentSection === "paymentPage") { pushHistoryState("paymentPage", "paymentPage"); promptLeavePaymentPage(); return; }
       const fallback = state.currentSection === "transactionDetail" ? "transactions" : (state.currentSection === "coinHistory" ? "rewards" : (state.prevSection || "dashboard"));
@@ -2142,8 +1954,7 @@
     }
 
     function getMobileDateTime() {
-      const now = new Date();
-      let hrs = now.getHours(); const ampm = hrs >= 12 ? "PM" : "AM"; hrs = hrs % 12 || 12;
+      const now = new Date(); let hrs = now.getHours(); const ampm = hrs >= 12 ? "PM" : "AM"; hrs = hrs % 12 || 12;
       return String(now.getDate()).padStart(2, "0") + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + now.getFullYear() + " | " + String(hrs).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ":" + String(now.getSeconds()).padStart(2, "0") + " " + ampm;
     }
 
@@ -2152,11 +1963,7 @@
     function showActionLoader(text) { document.getElementById("actionLoaderText").textContent = text || "Please wait..."; document.getElementById("actionLoaderBackdrop").classList.add("active"); }
     function hideActionLoader() { document.getElementById("actionLoaderBackdrop").classList.remove("active"); }
 
-    function getVisitorId() {
-      let id = localStorage.getItem("smartgrow_visitor_id");
-      if (!id) { id = "sg_" + Date.now() + "_" + Math.random().toString(36).substring(2, 10); localStorage.setItem("smartgrow_visitor_id", id); }
-      return id;
-    }
+    function getVisitorId() { let id = localStorage.getItem("smartgrow_visitor_id"); if (!id) { id = "sg_" + Date.now() + "_" + Math.random().toString(36).substring(2, 10); localStorage.setItem("smartgrow_visitor_id", id); } return id; }
 
     async function apiCall(payload) {
       const res = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({}, payload, { clientDateTime: getMobileDateTime() })) });
@@ -2185,17 +1992,12 @@
     }
 
     function showModal({ type = "info", title = "Alert", html = "", rows = null, note = "", buttons = null }) {
-      const iconEl = document.getElementById("modalIcon");
-      iconEl.className = "modal-icon " + type;
+      const iconEl = document.getElementById("modalIcon"); iconEl.className = "modal-icon " + type;
       iconEl.innerHTML = type === "ok" ? '<i class="fas fa-check-circle"></i>' : (type === "err" ? '<i class="fas fa-times-circle"></i>' : '<i class="fas fa-info-circle"></i>');
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = renderModalContent({ html, rows, note });
+      document.getElementById("modalTitle").textContent = title; document.getElementById("modalBody").innerHTML = renderModalContent({ html, rows, note });
       const actions = document.getElementById("modalActions"); actions.innerHTML = "";
-      if (buttons?.length) {
-        buttons.forEach(b => { const btn = document.createElement("button"); btn.className = b.className || "btn-primary"; btn.textContent = b.label; btn.onclick = () => { closeModal(); b.onClick?.(); }; actions.appendChild(btn); });
-      } else {
-        const okBtn = document.createElement("button"); okBtn.className = "btn-primary"; okBtn.textContent = "OK"; okBtn.onclick = closeModal; actions.appendChild(okBtn);
-      }
+      if (buttons?.length) { buttons.forEach(b => { const btn = document.createElement("button"); btn.className = b.className || "btn-primary"; btn.textContent = b.label; btn.onclick = () => { closeModal(); b.onClick?.(); }; actions.appendChild(btn); }); }
+      else { const okBtn = document.createElement("button"); okBtn.className = "btn-primary"; okBtn.textContent = "OK"; okBtn.onclick = closeModal; actions.appendChild(okBtn); }
       document.getElementById("customModal").classList.add("active");
     }
     function closeModal() { document.getElementById("customModal").classList.remove("active"); }
@@ -2208,17 +2010,25 @@
       if (ref) { document.getElementById("regRefInput").value = ref.trim().toUpperCase(); localStorage.setItem("smartgrow_pending_ref", ref.trim().toUpperCase()); }
       else { const savedRef = localStorage.getItem("smartgrow_pending_ref"); if (savedRef) document.getElementById("regRefInput").value = savedRef; }
       apiCall({ action: "arrival", visitorId: getVisitorId() }).then(updateStatsUI).catch(() => {});
-      try { const parsed = JSON.parse(localStorage.getItem("smartgrow_session") || "null"); if (parsed?.mobile && parsed?.token) { state.session = parsed; enterAppAndLoadDashboard(); return; } } catch (e) {}
-      document.getElementById("authContainer").classList.remove("hidden"); document.getElementById("appContainer").classList.add("hidden"); state.appVisible = false; hideShimmer(); updateInstallButtonsVisibility();
+      try {
+        const parsed = JSON.parse(localStorage.getItem("smartgrow_session") || "null");
+        if (parsed?.mobile && parsed?.token) { state.session = parsed; enterAppAndLoadDashboard(); return; }
+      } catch (e) {}
+      document.getElementById("authContainer").classList.remove("hidden"); document.getElementById("appContainer").classList.add("hidden"); state.appVisible = false; hideShimmer();
+      const savedStep = localStorage.getItem("smartgrow_last_auth_step");
+      if (savedStep && VALID_AUTH_STEPS.includes(savedStep) && savedStep !== "auth-step-login" && savedStep !== "auth-step-reset-pin") goToAuthStep(savedStep, true);
+      updateInstallButtonsVisibility();
     });
 
     function saveSession(mobile, token, isTempPin) { state.session = { mobile, token, isTempPin: !!isTempPin }; localStorage.setItem("smartgrow_session", JSON.stringify(state.session)); }
     function clearSessionAndShowAuth() {
       stopAdminPolling(); stopUserBackgroundSync();
+      const m = state?.session?.mobile || "";
       const cacheKey = getCacheKey(); if (cacheKey) { try { localStorage.removeItem(cacheKey); } catch (e) {} }
+      try { localStorage.removeItem(getLastSectionKey(m)); localStorage.removeItem(getPendingPlanKey(m)); localStorage.removeItem("smartgrow_last_auth_step"); } catch (e) {}
       state.session = null; state.user = null; state.adminToken = ""; state.appVisible = false; state.rewardsSummary = null; state.conversionInfo = null;
       state.plans = []; state.myPackages = []; state.adminPackages = []; state.adminWithdrawals = []; state.adminUsers = []; state.allTransactions = [];
-      state.selectedTransaction = null; state.referrals = []; state.lifetimeEarnedCoins = 0; state.scratchHistory = []; state.todayCard = null; state.activeScratchCard = null;
+      state.selectedTransaction = null; state.referrals = []; state.lifetimeEarnedCoins = 0; state.scratchHistory = []; state.todayCard = null; state.activeScratchCard = null; state.pendingActivationPlan = null;
       resetLoadedCache(); localStorage.removeItem("smartgrow_session"); hideShimmer();
       document.getElementById("appContainer").classList.add("hidden"); document.getElementById("authContainer").classList.remove("hidden");
       document.getElementById("forgotPinWrap").classList.remove("show"); document.getElementById("loginPinInput").value = "";
@@ -2247,9 +2057,8 @@
       document.querySelectorAll(".auth-step").forEach(el => el.classList.remove("active"));
       document.getElementById(stepId).classList.add("active");
       state.currentAuthStep = stepId;
-      if (!skipPush) {
-        try { history.pushState({ sgTag: "auth", sgAuthStep: stepId }, "", window.location.href); } catch (e) {}
-      }
+      persistAuthStep(stepId);
+      if (!skipPush) { try { history.pushState({ sgTag: "auth", sgAuthStep: stepId }, "", window.location.href); } catch (e) {} }
       updateInstallButtonsVisibility();
     }
 
@@ -2288,26 +2097,20 @@
     }
 
     function proceedToSetPin() {
-      hideErr("errRegDetails");
-      const name = document.getElementById("regNameInput").value.trim(), email = document.getElementById("regEmailInput").value.trim();
+      hideErr("errRegDetails"); const name = document.getElementById("regNameInput").value.trim(), email = document.getElementById("regEmailInput").value.trim();
       if (name.length < 2) return showErr("errRegDetails", "Please enter your full name.");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr("errRegDetails", "Please enter a valid email address.");
-      hideErr("errRegPin");
-      goToAuthStep("auth-step-set-pin");
+      hideErr("errRegPin"); goToAuthStep("auth-step-set-pin");
     }
 
     function proceedToConfirmPin() {
-      hideErr("errRegPin");
-      const pin = document.getElementById("regPinInput").value.trim();
+      hideErr("errRegPin"); const pin = document.getElementById("regPinInput").value.trim();
       if (!/^\d{6}$/.test(pin)) return showErr("errRegPin", "PIN must be a 6-digit number.");
-      document.getElementById("regConfirmPinInput").value = "";
-      hideErr("errRegConfirmPin");
-      goToAuthStep("auth-step-confirm-pin");
+      document.getElementById("regConfirmPinInput").value = ""; hideErr("errRegConfirmPin"); goToAuthStep("auth-step-confirm-pin");
     }
 
     async function submitRegistration() {
-      hideErr("errRegConfirmPin");
-      const pin = document.getElementById("regPinInput").value.trim(), confirmPin = document.getElementById("regConfirmPinInput").value.trim();
+      hideErr("errRegConfirmPin"); const pin = document.getElementById("regPinInput").value.trim(), confirmPin = document.getElementById("regConfirmPinInput").value.trim();
       if (!/^\d{6}$/.test(pin)) return showErr("errRegConfirmPin", "PIN must be a 6-digit number.");
       if (pin !== confirmPin) return showErr("errRegConfirmPin", "Both PINs do not match.");
       const btn = document.getElementById("btnRegisterSubmit"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
@@ -2361,6 +2164,7 @@
       document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
       document.getElementById(sectionId)?.classList.add("active");
       state.currentSection = sectionId;
+      persistLastSection(sectionId);
       const appEl = document.getElementById("appContainer");
       appEl.classList.toggle("no-header", sectionId !== "dashboard");
       appEl.classList.toggle("payment-fullscreen", sectionId === "paymentPage");
@@ -2372,12 +2176,36 @@
       document.getElementById("menu-" + sectionId)?.classList.add("active-link");
     }
 
+    function restorePaymentPageIfSaved() {
+      const m = state?.session?.mobile || ""; if (!m) return false;
+      try {
+        const plan = JSON.parse(localStorage.getItem(getPendingPlanKey(m)) || "null");
+        if (!plan || !plan.pkg) return false;
+        state.pendingActivationPlan = plan;
+        const activeUpi = state.settings?.adminUpiId || "paytm.s2sqzza@pty";
+        document.getElementById("payQrAmount").textContent = "₹" + plan.pkg; document.getElementById("payUpiIdText").textContent = activeUpi;
+        const qrImg = document.getElementById("payQrImage"), qrLoader = document.getElementById("payQrLoader");
+        const upiUri = "upi://pay?pa=" + activeUpi + "&pn=" + encodeURIComponent(PAYMENT_MERCHANT_NAME) + "&am=" + plan.pkg + "&cu=INR&tn=" + encodeURIComponent("Package " + plan.pkg);
+        const qrImageUrl = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=" + encodeURIComponent(upiUri);
+        qrImg.onload = () => { qrLoader.style.display = "none"; qrImg.style.display = "block"; };
+        qrImg.src = qrImageUrl;
+        return true;
+      } catch (e) { return false; }
+    }
+
     async function enterAppAndLoadDashboard() {
       const hadCache = hydrateFromCache();
+      const targetSection = readSavedSection(state.session?.mobile || "");
+      if (targetSection === "paymentPage") restorePaymentPageIfSaved();
       document.getElementById("authContainer").classList.add("hidden");
-      activateSectionView("dashboard");
-      if (state.session) { state.appVisible = true; document.getElementById("appContainer").classList.remove("hidden"); updateInstallButtonsVisibility(); try { history.replaceState({ sgTag: "app", sgSection: "dashboard" }, "", window.location.href); } catch (e) {} window.scrollTo({ top: 0, behavior: "auto" }); }
+      activateSectionView(targetSection);
+      if (state.session) { state.appVisible = true; document.getElementById("appContainer").classList.remove("hidden"); updateInstallButtonsVisibility(); try { history.replaceState({ sgTag: "app", sgSection: targetSection }, "", window.location.href); } catch (e) {} window.scrollTo({ top: 0, behavior: "auto" }); }
       if (!hadCache || !state.plans.length) renderPlansLoadingCard();
+      if (targetSection === "profile") loadProfilePage();
+      if (targetSection === "support") renderSupportUI();
+      if (targetSection === "transactions") renderFilteredTransactions();
+      if (targetSection === "rewards") renderScratchGridUI();
+      if (targetSection === "coinHistory") renderCoinHistoryPage();
       if (!state.initialBootComplete) {
         showShimmer();
         const safetyTimer = setTimeout(() => { state.initialBootComplete = true; hideShimmer(); }, 4500);
@@ -2527,6 +2355,7 @@
 
     function activatePlan(pkg, total, tenure) {
       state.pendingActivationPlan = { pkg, total, tenure };
+      try { const m = state?.session?.mobile || ""; if (m) localStorage.setItem(getPendingPlanKey(m), JSON.stringify(state.pendingActivationPlan)); } catch (e) {}
       const activeUpi = state.settings?.adminUpiId || "paytm.s2sqzza@pty";
       document.getElementById("payQrAmount").textContent = "₹" + pkg; document.getElementById("payUpiIdText").textContent = activeUpi; document.getElementById("utrNumberInput").value = "";
       const qrImg = document.getElementById("payQrImage"), qrLoader = document.getElementById("payQrLoader");
@@ -2541,7 +2370,7 @@
 
     function promptLeavePaymentPage() {
       const dest = (state.prevSection === "paymentPage" ? "dashboard" : (state.prevSection || "dashboard"));
-      showModal({ type: "info", title: "UTR नंबर आवश्यक है", note: "भुगतान पूरा होने पर UTR नंबर डालकर सबमिट करें। बिना UTR नंबर के पैकेज नहीं खरीदा जा सकेगा।", buttons: [{ label: "Back", className: "btn-outline", onClick: () => { state.pendingActivationPlan = null; state.suppressPopState = true; navigateTo(dest, false, true); state.suppressPopState = false; } }, { label: "Enter UTR", className: "btn-primary", onClick: () => { const el = document.getElementById("utrNumberInput"); el?.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => el?.focus(), 220); } }] });
+      showModal({ type: "info", title: "UTR नंबर आवश्यक है", note: "भुगतान पूरा होने पर UTR नंबर डालकर सबमिट करें। बिना UTR नंबर के पैकेज नहीं खरीदा जा सकेगा।", buttons: [{ label: "Back", className: "btn-outline", onClick: () => { state.pendingActivationPlan = null; try { const m = state?.session?.mobile || ""; if (m) localStorage.removeItem(getPendingPlanKey(m)); } catch (e) {} state.suppressPopState = true; navigateTo(dest, false, true); state.suppressPopState = false; } }, { label: "Enter UTR", className: "btn-primary", onClick: () => { const el = document.getElementById("utrNumberInput"); el?.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => el?.focus(), 220); } }] });
     }
     function closePaymentPage() { promptLeavePaymentPage(); }
 
@@ -2569,7 +2398,9 @@
         if (Array.isArray(res.plans)) { state.plans = res.plans; state.snapshots.plans = snapshotOf(res.plans); renderDashboardPlans(); }
         state.snapshots.transactions = ""; persistCache();
         const submittedAt = res.dateTime || res.createdAt || getMobileDateTime();
-        document.getElementById("utrNumberInput").value = ""; state.pendingActivationPlan = null; navigateTo("packages");
+        document.getElementById("utrNumberInput").value = ""; state.pendingActivationPlan = null;
+        try { localStorage.removeItem(getPendingPlanKey(state.session.mobile)); } catch (e) {}
+        navigateTo("packages");
         showModal({ type: "ok", title: "Request Submitted!", rows: [{ label: "Package", value: "₹" + pkg }, { label: "UTR Number", value: utrValue }, { label: "Date & Time", value: submittedAt }, { label: "Status", value: "Pending Approval" }], note: "Your ₹" + pkg + " package will activate once verified by admin." });
       } catch (err) { showModal({ type: "err", title: "Error", note: escapeHtml(err.message) }); }
       finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-check-circle"></i> Submit UTR &amp; Activate'; }
@@ -2623,10 +2454,7 @@
       const unscratchedCount = cards.filter(c => String(c.status || "").toUpperCase() === "UNSCRATCHED").length;
       if (badge) { badge.className = "status-badge " + (unscratchedCount > 0 ? "st-unscratched" : "st-scratched"); badge.textContent = unscratchedCount > 0 ? (unscratchedCount + " New Ready") : "All Scratched"; }
       updateHeaderRewardBadge(unscratchedCount);
-      if (!cards.length) {
-        gridBox.innerHTML = '<div class="plans-loading-card"><div class="nav-spinner"></div><div class="plans-loading-title">Loading Please Wait...</div></div>';
-        return;
-      }
+      if (!cards.length) { gridBox.innerHTML = '<div class="plans-loading-card"><div class="nav-spinner"></div><div class="plans-loading-title">Loading Please Wait...</div></div>'; return; }
       gridBox.innerHTML = '<div class="scratch-grid">' + cards.map(c => {
         const isNew = String(c.status || "").toUpperCase() === "UNSCRATCHED", dateLabel = String(c.scratchedAt || c.createdAt || c.dateKey || "").split(" | ")[0];
         return isNew
@@ -2742,21 +2570,12 @@
       finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Withdraw Now'; }
     }
 
-    function clearTxSearch() {
-      const inp = document.getElementById("txSearchInput");
-      if (inp) inp.value = "";
-      renderFilteredTransactions();
-    }
+    function clearTxSearch() { const inp = document.getElementById("txSearchInput"); if (inp) inp.value = ""; renderFilteredTransactions(); }
     function renderFilteredTransactions() {
-      const inp = document.getElementById("txSearchInput");
-      const clearBtn = document.getElementById("btnClearTxSearch");
-      const q = String(inp?.value || "").trim().toLowerCase();
-      if (clearBtn) clearBtn.classList.toggle("hidden", !q);
+      const inp = document.getElementById("txSearchInput"), clearBtn = document.getElementById("btnClearTxSearch");
+      const q = String(inp?.value || "").trim().toLowerCase(); if (clearBtn) clearBtn.classList.toggle("hidden", !q);
       const baseList = Array.isArray(state.allTransactions) ? state.allTransactions : [];
-      const list = !q ? baseList : baseList.filter(t => {
-        const hay = [t.title, t.type, t.status, t.wallet, t.transactionId, t.dateTime, t.details, t.amount, t.coinsChange].map(v => String(v || "").toLowerCase()).join(" ");
-        return hay.includes(q);
-      });
+      const list = !q ? baseList : baseList.filter(t => [t.title, t.type, t.status, t.wallet, t.transactionId, t.dateTime, t.details, t.amount, t.coinsChange].map(v => String(v || "").toLowerCase()).join(" ").includes(q));
       renderTxList("fullTxList", list);
     }
     async function loadAllTransactions(isSilent) {
@@ -2945,34 +2764,13 @@
       box.innerHTML = list.map(p => { const stLow = String(p.status || "Pending").toLowerCase(), stClass = stLow === "pending" ? "st-pending" : (["failed", "rejected"].includes(stLow) ? "st-rejected" : "st-approved"); return '<div class="wdr-admin-card"><div style="display:flex;justify-content:space-between;"><b>₹' + escapeHtml(p.pkg) + ' — ' + escapeHtml(p.userName || p.mobile) + '</b><span class="status-badge ' + stClass + '">' + escapeHtml(p.status) + '</span></div><div class="tx-meta">UTR: <b>' + escapeHtml(p.utr || "-") + '</b></div>' + (stLow === "pending" ? '<div class="wdr-admin-actions"><button class="btn-sm btn-approve" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmPackageRequest(\'' + escapeHtml(p.id) + '\', \'APPROVED\', \'' + escapeHtml(p.pkg) + '\', \'' + escapeHtml(p.userName || p.mobile) + '\')">Approve</button><button class="btn-sm btn-reject" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmPackageRequest(\'' + escapeHtml(p.id) + '\', \'REJECTED\', \'' + escapeHtml(p.pkg) + '\', \'' + escapeHtml(p.userName || p.mobile) + '\')">Reject</button></div>' : '') + '</div>'; }).join("");
     }
     function confirmPackageRequest(entryId, decision, pkg, userLabel) {
-      if (adminActionBusy) return;
-      const isApprove = decision === "APPROVED";
-      showModal({
-        type: "info",
-        title: isApprove ? "Approve Package Request?" : "Reject Package Request?",
-        rows: [{ label: "User", value: userLabel || "-" }, { label: "Package", value: "₹" + (pkg || "-") }, { label: "Action", value: decision }],
-        note: isApprove ? "Accidental click se bachne ke liye confirm karein." : "Kya aap is request ko reject karna chahte hain?",
-        buttons: [
-          { label: "Cancel", className: "btn-outline" },
-          { label: isApprove ? "Confirm Approve" : "Confirm Reject", className: "btn-primary", onClick: () => processPackageRequest(entryId, decision) }
-        ]
-      });
+      if (adminActionBusy) return; const isApprove = decision === "APPROVED";
+      showModal({ type: "info", title: isApprove ? "Approve Package Request?" : "Reject Package Request?", rows: [{ label: "User", value: userLabel || "-" }, { label: "Package", value: "₹" + (pkg || "-") }, { label: "Action", value: decision }], note: isApprove ? "Accidental click se bachne ke liye confirm karein." : "Kya aap is request ko reject karna chahte hain?", buttons: [{ label: "Cancel", className: "btn-outline" }, { label: isApprove ? "Confirm Approve" : "Confirm Reject", className: "btn-primary", onClick: () => processPackageRequest(entryId, decision) }] });
     }
     async function processPackageRequest(entryId, decision) {
-      if (adminActionBusy) return;
-      adminActionBusy = true;
-      renderAdminPackageRequests();
-      showActionLoader(decision === "APPROVED" ? "Approving request..." : "Rejecting request...");
-      try {
-        const res = await apiCall({ action: "processPackageRequest", adminToken: state.adminToken, entryId, decision });
-        if (!res.success) return showModal({ type: "err", title: "Error", note: escapeHtml(res.message) });
-        const pkgs = res.pendingPackages || []; state.adminPackages = pkgs; state.snapshots.adminPackages = snapshotOf(pkgs); updateAdminApprovalCounts(); renderAdminPackageRequests(pkgs);
-        showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) });
-      } finally {
-        hideActionLoader();
-        adminActionBusy = false;
-        renderAdminPackageRequests();
-      }
+      if (adminActionBusy) return; adminActionBusy = true; renderAdminPackageRequests(); showActionLoader(decision === "APPROVED" ? "Approving request..." : "Rejecting request...");
+      try { const res = await apiCall({ action: "processPackageRequest", adminToken: state.adminToken, entryId, decision }); if (!res.success) return showModal({ type: "err", title: "Error", note: escapeHtml(res.message) }); const pkgs = res.pendingPackages || []; state.adminPackages = pkgs; state.snapshots.adminPackages = snapshotOf(pkgs); updateAdminApprovalCounts(); renderAdminPackageRequests(pkgs); showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) }); }
+      finally { hideActionLoader(); adminActionBusy = false; renderAdminPackageRequests(); }
     }
 
     function renderAdminBankRequests() {
@@ -3002,66 +2800,19 @@
     function confirmDeletePlan(id) { showModal({ type: "info", title: "Delete Plan?", note: "Are you sure?", buttons: [{ label: "Cancel", className: "btn-outline" }, { label: "Delete", className: "btn-primary", onClick: async () => { showActionLoader("Deleting..."); try { const res = await apiCall({ action: "deletePlan", adminToken: state.adminToken, id }); if (res.success && Array.isArray(res.plans)) { state.plans = res.plans; state.snapshots.plans = snapshotOf(res.plans); renderAdminPlansList(); renderDashboardPlans(); persistCache(); } } finally { hideActionLoader(); } } }] }); }
     async function movePlanPosition(id, dir) { const idx = state.plans.findIndex(p => String(p.id) === String(id)); if (idx === -1) return; const t = dir === "top" ? 0 : (dir === "up" ? Math.max(0, idx - 1) : (dir === "down" ? Math.min(state.plans.length - 1, idx + 1) : state.plans.length - 1)); if (t === idx) return; const [m] = state.plans.splice(idx, 1); state.plans.splice(t, 0, m); state.snapshots.plans = snapshotOf(state.plans); renderAdminPlansList(); renderDashboardPlans(); persistCache(); try { await apiCall({ action: "reorderPlans", adminToken: state.adminToken, orderedIds: state.plans.map(p => p.id) }); } catch (e) {} }
 
-    function openNotifPopup() {
-      if (notifSending) return;
-      hideErr("errNotifModal");
-      document.getElementById("notifModal").classList.add("active");
-      setTimeout(() => document.getElementById("title")?.focus(), 120);
-    }
-    function closeNotifPopup() {
-      if (notifSending) return;
-      document.getElementById("notifModal").classList.remove("active");
-    }
+    function openNotifPopup() { if (notifSending) return; hideErr("errNotifModal"); document.getElementById("notifModal").classList.add("active"); setTimeout(() => document.getElementById("title")?.focus(), 120); }
+    function closeNotifPopup() { if (notifSending) return; document.getElementById("notifModal").classList.remove("active"); }
     function sendMessage(e) {
-      e.preventDefault();
-      if (notifSending) return;
-      hideErr("errNotifModal");
-      const titleVal = document.getElementById("title").value.trim();
-      const msgVal = document.getElementById("message").value.trim();
+      e.preventDefault(); if (notifSending) return; hideErr("errNotifModal");
+      const titleVal = document.getElementById("title").value.trim(), msgVal = document.getElementById("message").value.trim();
       if (!titleVal || !msgVal) return showErr("errNotifModal", "Title aur Message dono zaroori hain.");
-
-      const btn = document.getElementById("sendBtn");
-      const cancelBtn = document.getElementById("btnCancelNotif");
-      const closeBtn = document.getElementById("btnCloseNotifModal");
-      const st = document.getElementById("status");
-
-      notifSending = true;
-      btn.disabled = true;
-      if (cancelBtn) cancelBtn.disabled = true;
-      if (closeBtn) closeBtn.disabled = true;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-      st.style.display = "none";
-      showActionLoader("Sending notification...");
-
+      const btn = document.getElementById("sendBtn"), cancelBtn = document.getElementById("btnCancelNotif"), closeBtn = document.getElementById("btnCloseNotifModal"), st = document.getElementById("status");
+      notifSending = true; btn.disabled = true; if (cancelBtn) cancelBtn.disabled = true; if (closeBtn) closeBtn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...'; st.style.display = "none"; showActionLoader("Sending notification...");
       apiCall({ action: "sendNotification", adminToken: state.adminToken, title: titleVal, message: msgVal })
-        .then(r => {
-          st.style.display = "block";
-          st.className = r.success ? "success" : "error";
-          st.innerText = r.message || (r.success ? "Notification sent!" : "Failed to send.");
-          if (r.success) {
-            document.getElementById("notifForm").reset();
-            updateStatsUI(r);
-            notifSending = false;
-            closeNotifPopup();
-            showToastBanner(titleVal, msgVal);
-          } else {
-            showErr("errNotifModal", r.message || "Failed to send.");
-          }
-        })
-        .catch(err => {
-          st.style.display = "block";
-          st.className = "error";
-          st.innerText = err.message || "Network error.";
-          showErr("errNotifModal", err.message || "Network error.");
-        })
-        .finally(() => {
-          hideActionLoader();
-          notifSending = false;
-          btn.disabled = false;
-          if (cancelBtn) cancelBtn.disabled = false;
-          if (closeBtn) closeBtn.disabled = false;
-          btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send';
-        });
+        .then(r => { st.style.display = "block"; st.className = r.success ? "success" : "error"; st.innerText = r.message || (r.success ? "Notification sent!" : "Failed to send."); if (r.success) { document.getElementById("notifForm").reset(); updateStatsUI(r); notifSending = false; closeNotifPopup(); showToastBanner(titleVal, msgVal); } else showErr("errNotifModal", r.message || "Failed to send."); })
+        .catch(err => { st.style.display = "block"; st.className = "error"; st.innerText = err.message || "Network error."; showErr("errNotifModal", err.message || "Network error."); })
+        .finally(() => { hideActionLoader(); notifSending = false; btn.disabled = false; if (cancelBtn) cancelBtn.disabled = false; if (closeBtn) closeBtn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send'; });
     }
     async function loadAdminData() { if (!state.adminToken) return; try { const res = await apiCall({ action: "getAdminData", adminToken: state.adminToken, oneSignalId: getCurrentOneSignalId() }); if (res.success) { applyAdminResponse(res, !state.loaded.admin); state.loaded.admin = true; } } catch (e) {} }
     function renderAdminWithdrawals(listOverride) {
@@ -3072,35 +2823,13 @@
       box.innerHTML = list.map(w => '<div class="wdr-admin-card"><b>' + escapeHtml(w.userName) + ' (' + escapeHtml(w.mobile) + ')</b><div class="tx-meta">Req: <b>' + fmtRs(w.amount) + '</b> | Net: <b>' + fmtRs(w.netAmount) + '</b></div>' + (w.status === "Pending" ? '<div class="wdr-admin-actions"><button class="btn-sm btn-approve" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmWithdrawal(\'' + escapeHtml(w.transactionId) + '\', \'APPROVED\', \'' + escapeHtml(w.userName) + '\', \'' + escapeHtml(fmtRs(w.netAmount)) + '\')">Approve</button><button class="btn-sm btn-reject" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmWithdrawal(\'' + escapeHtml(w.transactionId) + '\', \'REJECTED\', \'' + escapeHtml(w.userName) + '\', \'' + escapeHtml(fmtRs(w.netAmount)) + '\')">Reject</button></div>' : '') + '</div>').join("");
     }
     function confirmWithdrawal(txId, decision, userName, netLabel) {
-      if (adminActionBusy) return;
-      const isApprove = decision === "APPROVED";
-      showModal({
-        type: "info",
-        title: isApprove ? "Approve Withdrawal?" : "Reject Withdrawal?",
-        rows: [{ label: "User", value: userName || "-" }, { label: "Net Amount", value: netLabel || "-" }, { label: "Txn ID", value: txId }],
-        note: isApprove ? "Accidental click se bachne ke liye confirm karein." : "Kya aap is withdrawal ko reject karna chahte hain?",
-        buttons: [
-          { label: "Cancel", className: "btn-outline" },
-          { label: isApprove ? "Confirm Approve" : "Confirm Reject", className: "btn-primary", onClick: () => processWithdrawal(txId, decision) }
-        ]
-      });
+      if (adminActionBusy) return; const isApprove = decision === "APPROVED";
+      showModal({ type: "info", title: isApprove ? "Approve Withdrawal?" : "Reject Withdrawal?", rows: [{ label: "User", value: userName || "-" }, { label: "Net Amount", value: netLabel || "-" }, { label: "Txn ID", value: txId }], note: isApprove ? "Accidental click se bachne ke liye confirm karein." : "Kya aap is withdrawal ko reject karna chahte hain?", buttons: [{ label: "Cancel", className: "btn-outline" }, { label: isApprove ? "Confirm Approve" : "Confirm Reject", className: "btn-primary", onClick: () => processWithdrawal(txId, decision) }] });
     }
     async function processWithdrawal(txId, decision) {
-      if (adminActionBusy) return;
-      adminActionBusy = true;
-      renderAdminWithdrawals();
-      showActionLoader(decision === "APPROVED" ? "Approving withdrawal..." : "Rejecting withdrawal...");
-      try {
-        const res = await apiCall({ action: "processWithdrawal", adminToken: state.adminToken, transactionId: txId, decision });
-        if (res.success) {
-          const wdrs = res.withdrawals || []; state.adminWithdrawals = wdrs; state.snapshots.adminWithdrawals = snapshotOf(wdrs); updateAdminApprovalCounts(); renderAdminWithdrawals(wdrs);
-          showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) });
-        }
-      } finally {
-        hideActionLoader();
-        adminActionBusy = false;
-        renderAdminWithdrawals();
-      }
+      if (adminActionBusy) return; adminActionBusy = true; renderAdminWithdrawals(); showActionLoader(decision === "APPROVED" ? "Approving withdrawal..." : "Rejecting withdrawal...");
+      try { const res = await apiCall({ action: "processWithdrawal", adminToken: state.adminToken, transactionId: txId, decision }); if (res.success) { const wdrs = res.withdrawals || []; state.adminWithdrawals = wdrs; state.snapshots.adminWithdrawals = snapshotOf(wdrs); updateAdminApprovalCounts(); renderAdminWithdrawals(wdrs); showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) }); } }
+      finally { hideActionLoader(); adminActionBusy = false; renderAdminWithdrawals(); }
     }
   </script>
 </body>
