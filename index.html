@@ -158,7 +158,7 @@
     }
     .hidden { display: none !important; }
 
-    /* Instant In-App Notification Toast */
+    /* Professional On-Screen Notification Banner (Left Logo, Top Brand + HH:mm, Heading, Message, Top-Right ×, 4s Auto-Close) */
     .sg-toast {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top, 0px));
@@ -166,18 +166,98 @@
       transform: translateX(-50%) translateY(-160%);
       width: calc(100% - 28px);
       max-width: 520px;
-      background: var(--sg-primary);
-      color: #ffffff;
-      border-left: 5px solid var(--sg-accent);
-      border-radius: 14px;
-      padding: 12px 14px;
-      z-index: 4000;
-      transition: transform 0.22s ease;
-      cursor: pointer;
+      background: #ffffff;
+      color: var(--sg-ink);
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--sg-primary);
+      border-radius: 16px;
+      padding: 12px 14px 14px;
+      z-index: 4200;
+      transition: transform 0.24s ease;
+      overflow: hidden;
     }
     .sg-toast.show { transform: translateX(-50%) translateY(0); }
-    .sg-toast-title { font-size: 13.5px; font-weight: 800; color: #ffffff; margin-bottom: 2px; }
-    .sg-toast-body { font-size: 12.5px; color: var(--sg-blue-tint); line-height: 1.35; }
+    .sg-toast-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding-right: 24px;
+      position: relative;
+    }
+    .sg-toast-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1.5px solid #facc15;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #1d4ed8;
+    }
+    .sg-toast-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .sg-toast-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .sg-toast-brand {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--sg-primary);
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .sg-toast-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sg-muted);
+      white-space: nowrap;
+    }
+    .sg-toast-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--sg-ink);
+      line-height: 1.25;
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
+    .sg-toast-body {
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .sg-toast-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--sg-surface-alt);
+      color: var(--sg-muted);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sg-toast-close:active { background: var(--sg-red-tint); color: var(--sg-red); }
+    .sg-toast-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--sg-primary), var(--sg-accent));
+      transform-origin: left center;
+    }
 
     @media (display-mode: standalone) {
       .auth-download-btn,
@@ -343,14 +423,7 @@
     .section.active { display: block; }
 
     /* Payment Page full-height scroll so bottom button is never clipped */
-    #paymentPage.section.active {
-      display: flex;
-      flex-direction: column;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-top: 0;
-      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
-    }
+    #paymentPage.section.active { display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 0; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
     #paymentPage .page-bar { position: sticky; top: 0; z-index: 20; background: var(--sg-bg); padding: 14px 0 10px; margin-bottom: 10px; }
     #paymentPage .qr-card, #paymentPage .utr-form-card { flex-shrink: 0; }
 
@@ -618,7 +691,7 @@
     .form-group input, .form-group textarea { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; background: #ffffff; }
     .btn-send { background-color: var(--sg-primary); color: #fff; border: none; padding: 12px 20px; font-size: 15px; border-radius: 10px; cursor: pointer; width: 100%; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .btn-send:disabled { background-color: #94a3b8; cursor: not-allowed; }
-    #status, #settingsStatus { margin-top: 12px; padding: 11px; border-radius: 10px; display: none; font-size: 13px; font-weight: 700; }
+    #status, #settingsStatus { margin-top: 12px; margin-bottom: 12px; padding: 11px; border-radius: 10px; display: none; font-size: 13px; font-weight: 700; }
     .success { background-color: var(--sg-green-bg); color: #166534; }
     .error { background-color: var(--sg-red-bg); color: var(--sg-red); }
     .wdr-admin-card { border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; margin-bottom: 10px; background: var(--sg-surface); }
@@ -657,10 +730,21 @@
 </head>
 <body>
 
-  <!-- Instant In-App Notification Toast -->
-  <div id="sgToast" class="sg-toast" onclick="this.classList.remove('show')">
-    <div class="sg-toast-title" id="sgToastTitle">SmartGrow</div>
-    <div class="sg-toast-body" id="sgToastBody"></div>
+  <!-- Professional On-Screen Notification Banner -->
+  <div id="sgToast" class="sg-toast" onclick="dismissToastBanner()">
+    <button type="button" class="sg-toast-close" onclick="event.stopPropagation(); dismissToastBanner();" aria-label="Close notification">&times;</button>
+    <div class="sg-toast-inner">
+      <img id="sgToastLogo" class="sg-toast-logo sg-brand-logo-img" alt="SmartGrow">
+      <div class="sg-toast-content">
+        <div class="sg-toast-meta">
+          <span class="sg-toast-brand">SmartGrow</span>
+          <span class="sg-toast-time" id="sgToastTime">00:00</span>
+        </div>
+        <div class="sg-toast-title" id="sgToastTitle">Notification</div>
+        <div class="sg-toast-body" id="sgToastBody"></div>
+      </div>
+    </div>
+    <div class="sg-toast-progress" id="sgToastProgress"></div>
   </div>
 
   <!-- ================= FULL-APP SHIMMER LOADING SCREEN ================= -->
@@ -1684,7 +1768,7 @@
     const PAYMENT_MERCHANT_NAME = "SmartGrow";
     const GOOGLE_CLIENT_ID = "897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com";
 
-    let toastTimer = null, adminPollTimer = null, userPollTimer = null, silentSyncInFlight = false, shimmerHideTimer = null;
+    let toastTimer = null, toastRafId = null, adminPollTimer = null, userPollTimer = null, silentSyncInFlight = false, shimmerHideTimer = null;
     let adminActionBusy = false, notifSending = false;
     const sectionSpinnerTimers = {};
 
@@ -1730,13 +1814,46 @@
       if (sectionSpinnerTimers[containerId]) { clearTimeout(sectionSpinnerTimers[containerId]); delete sectionSpinnerTimers[containerId]; }
     }
 
+    function getCurrentHHmm() {
+      try {
+        return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+      } catch (e) {
+        const d = new Date();
+        return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+      }
+    }
+
+    function dismissToastBanner() {
+      const el = document.getElementById("sgToast");
+      if (el) el.classList.remove("show");
+      if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+      if (toastRafId) { cancelAnimationFrame(toastRafId); toastRafId = null; }
+    }
+
     function showToastBanner(title, body) {
-      const el = document.getElementById("sgToast"); if (!el) return;
-      document.getElementById("sgToastTitle").textContent = title || "SmartGrow";
+      const el = document.getElementById("sgToast");
+      const bar = document.getElementById("sgToastProgress");
+      if (!el) return;
+      document.getElementById("sgToastTitle").textContent = title || "Notification";
       document.getElementById("sgToastBody").textContent = body || "";
+      document.getElementById("sgToastTime").textContent = getCurrentHHmm();
+      const logoEl = document.getElementById("sgToastLogo");
+      if (logoEl && window.sgBrandLogoPng && !logoEl.src) logoEl.src = window.sgBrandLogoPng;
+
+      dismissToastBanner();
       el.classList.add("show");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 4500);
+
+      const durationMs = 4000;
+      const startTs = performance.now();
+      if (bar) bar.style.transform = "scaleX(1)";
+
+      const tick = (now) => {
+        const ratio = Math.max(0, 1 - ((now - startTs) / durationMs));
+        if (bar) bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+        if (ratio > 0) toastRafId = requestAnimationFrame(tick);
+      };
+      toastRafId = requestAnimationFrame(tick);
+      toastTimer = setTimeout(() => dismissToastBanner(), durationMs);
     }
 
     function triggerInstantMobileNotification(title, body, tag) {
@@ -2926,7 +3043,7 @@
             updateStatsUI(r);
             notifSending = false;
             closeNotifPopup();
-            showModal({ type: "ok", title: "Notification Sent!", note: escapeHtml(r.message || "Broadcast delivered.") });
+            showToastBanner(titleVal, msgVal);
           } else {
             showErr("errNotifModal", r.message || "Failed to send.");
           }
