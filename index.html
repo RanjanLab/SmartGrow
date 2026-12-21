@@ -135,7 +135,17 @@
       box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
       box-shadow: none !important;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
     }
     html, body {
       background-color: var(--sg-bg);
@@ -157,6 +167,25 @@
       pointer-events: none;
     }
     .hidden { display: none !important; }
+
+    /* Inline Copy Button for UTR & Transaction ID */
+    .copy-id-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid #bfdbfe;
+      background: var(--sg-blue-tint);
+      color: var(--sg-primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .copy-id-btn:active { background: #dbeafe; transform: scale(0.95); }
+    .id-copy-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 
     /* Professional On-Screen Notification Banner (Left Logo, Top Brand + HH:mm, Heading, Message, Top-Right ×, 4s Auto-Close) */
     .sg-toast {
@@ -630,7 +659,6 @@
         </div>
       </div>
     </div>
-
     <div class="shimmer-body">
       <div class="shimmer-hero-card">
         <div>
@@ -640,9 +668,7 @@
         </div>
         <div class="shimmer-box" style="width:105px;height:38px;border-radius:10px;"></div>
       </div>
-
       <div class="shimmer-box" style="width:125px;height:18px;margin-bottom:14px;"></div>
-
       <div class="shimmer-plan-card">
         <div style="display:flex;justify-content:space-between;margin-bottom:14px;">
           <div>
@@ -660,7 +686,6 @@
         </div>
       </div>
     </div>
-
     <div class="shimmer-bnav">
       <div class="shimmer-box" style="height:28px;"></div>
       <div class="shimmer-box" style="height:28px;"></div>
@@ -671,7 +696,6 @@
 
   <!-- ================= FULL-SCREEN AUTH FLOW ================= -->
   <div id="authContainer" class="hidden">
-    <!-- Step 1: Mobile Number -->
     <div id="auth-step-mobile" class="auth-step active">
       <div class="auth-top">
         <div class="auth-brand">
@@ -702,7 +726,6 @@
       </div>
     </div>
 
-    <!-- Step 2: Google Fetch -->
     <div id="auth-step-google" class="auth-step">
       <div class="auth-top">
         <div class="auth-brand">
@@ -738,7 +761,6 @@
       </div>
     </div>
 
-    <!-- Step 3: Profile Details -->
     <div id="auth-step-profile-edit" class="auth-step">
       <div class="auth-top">
         <h1 class="auth-heading">Confirm Your Details</h1>
@@ -774,7 +796,6 @@
       </div>
     </div>
 
-    <!-- Step 4: Set PIN (New Page) -->
     <div id="auth-step-set-pin" class="auth-step">
       <div class="auth-top">
         <h1 class="auth-heading">Set 6-Digit PIN</h1>
@@ -798,7 +819,6 @@
       </div>
     </div>
 
-    <!-- Step 5: Confirm PIN + Register (New Page) -->
     <div id="auth-step-confirm-pin" class="auth-step">
       <div class="auth-top">
         <h1 class="auth-heading">Confirm 6-Digit PIN</h1>
@@ -822,7 +842,6 @@
       </div>
     </div>
 
-    <!-- Login Step (Password / PIN only — no mobile chip or change option) -->
     <div id="auth-step-login" class="auth-step">
       <div class="auth-top">
         <div class="auth-brand">
@@ -858,13 +877,10 @@
       </div>
     </div>
 
-    <!-- Reset PIN Step -->
     <div id="auth-step-reset-pin" class="auth-step">
       <div class="auth-top">
         <h1 class="auth-heading">Set New PIN</h1>
-        <div class="info-box" id="resetEmailInfo">
-          A 6-digit Reset Code / Temporary PIN has been sent to your registered email.
-        </div>
+        <div class="info-box" id="resetEmailInfo">A 6-digit Reset Code / Temporary PIN has been sent to your registered email.</div>
         <div class="auth-field">
           <label for="resetOtpInput">OTP / Temporary PIN from Email</label>
           <input type="tel" id="resetOtpInput" class="auth-input" inputmode="numeric" maxlength="6" placeholder="6-digit code">
@@ -886,9 +902,7 @@
         <button class="btn-primary" id="btnResetPinSave" onclick="submitResetPin()">
           <i class="fas fa-check-circle"></i> Set New PIN
         </button>
-        <button class="btn-outline" onclick="skipResetPinForLater()">
-          Set Later
-        </button>
+        <button class="btn-outline" onclick="skipResetPinForLater()">Set Later</button>
       </div>
     </div>
   </div>
@@ -898,9 +912,7 @@
     <header>
       <div class="header-inner">
         <div class="header-left">
-          <div class="hamburger" onclick="toggleMenu()">
-            <i class="fas fa-bars"></i>
-          </div>
+          <div class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
           <div class="brand-box" onclick="navigateTo('dashboard')" style="cursor:pointer;">
             <div class="header-title" id="headerGreeting">Hi, User</div>
           </div>
@@ -910,14 +922,12 @@
             <i class="fas fa-download"></i>
           </button>
           <button type="button" class="header-pill-btn header-share-pill" onclick="shareReferralLink()" title="Share SmartGrow" aria-label="Share SmartGrow">
-            <i class="fas fa-share-nodes"></i>
-            <span>Share</span>
+            <i class="fas fa-share-nodes"></i><span>Share</span>
           </button>
           <div class="header-coin-wrap">
             <span class="header-reward-count" id="headerRewardCount">0</span>
             <button type="button" class="header-pill-btn header-coin-pill" onclick="openRewardsPage()" title="Coins Wallet & Scratch Card" aria-label="Coins Wallet & Scratch Card">
-              <span aria-hidden="true">🪙</span>
-              <span>Coins</span>
+              <span aria-hidden="true">🪙</span><span>Coins</span>
             </button>
           </div>
         </div>
@@ -927,21 +937,11 @@
     <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
 
     <nav class="sidebar" id="sidebar">
-      <a id="menu-profile" onclick="navigateTo('profile', true)">
-        <i class="fas fa-user-circle"></i> Profile
-      </a>
-      <a id="menu-support" onclick="navigateTo('support', true)">
-        <i class="fas fa-headset"></i> Support
-      </a>
-      <a id="menu-admin" onclick="navigateTo('admin', true)">
-        <i class="fas fa-shield-halved"></i> Admin Panel
-      </a>
-      <a href="privacy.html">
-        <i class="fas fa-lock"></i> Privacy Policy
-      </a>
-      <a class="logout-link" onclick="confirmLogout()">
-        <i class="fas fa-sign-out-alt"></i> Logout
-      </a>
+      <a id="menu-profile" onclick="navigateTo('profile', true)"><i class="fas fa-user-circle"></i> Profile</a>
+      <a id="menu-support" onclick="navigateTo('support', true)"><i class="fas fa-headset"></i> Support</a>
+      <a id="menu-admin" onclick="navigateTo('admin', true)"><i class="fas fa-shield-halved"></i> Admin Panel</a>
+      <a href="privacy.html"><i class="fas fa-lock"></i> Privacy Policy</a>
+      <a class="logout-link" onclick="confirmLogout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
     </nav>
 
     <div class="main-content">
@@ -958,15 +958,10 @@
               <div class="bal-label">Main Wallet Balance</div>
               <div class="bal-total" id="dashTotalBal">₹0.00</div>
             </div>
-            <div class="bal-cta-chip">
-              Withdraw <i class="fas fa-chevron-right"></i>
-            </div>
+            <div class="bal-cta-chip">Withdraw <i class="fas fa-chevron-right"></i></div>
           </div>
           <div class="bal-divider"></div>
-          <div class="bal-sub-hint">
-            <i class="fas fa-coins"></i>
-            <span id="dashWithdrawableHint">Withdrawable Balance: ₹0.00</span>
-          </div>
+          <div class="bal-sub-hint"><i class="fas fa-coins"></i> <span id="dashWithdrawableHint">Withdrawable Balance: ₹0.00</span></div>
         </div>
 
         <div id="popularPlansSection">
@@ -991,49 +986,27 @@
             </button>
           </div>
         </div>
-
         <div class="coins-card" onclick="openCoinsInfoPopup()" role="button" tabindex="0">
           <div class="coins-top-row">
             <div>
               <div class="c-lbl">Coins</div>
-              <div class="c-val">
-                <span aria-hidden="true">🪙</span>
-                <span id="rewardCoinsSummary">0 = ₹0.00</span>
-              </div>
+              <div class="c-val"><span aria-hidden="true">🪙</span> <span id="rewardCoinsSummary">0 = ₹0.00</span></div>
             </div>
             <div class="coins-rate-pill" id="rewardRatePill">🪙 10=₹1</div>
           </div>
-
           <div class="coins-action-row" onclick="event.stopPropagation()">
-            <button class="btn-convert" id="btnConvertCoins" onclick="convertCoinsToCash()">
-              <i class="fas fa-wallet"></i> Get Cash
-            </button>
-            <div class="lifetime-inline-pill">
-              <span class="li-lbl">Lifetime</span>
-              <span class="li-val" id="rewardLifetimeTotal">0</span>
-            </div>
+            <button class="btn-convert" id="btnConvertCoins" onclick="convertCoinsToCash()"><i class="fas fa-wallet"></i> Get Cash</button>
+            <div class="lifetime-inline-pill"><span class="li-lbl">Lifetime</span> <span class="li-val" id="rewardLifetimeTotal">0</span></div>
           </div>
-
           <div class="convert-progress-box">
-            <div class="convert-progress-track">
-              <div class="convert-progress-fill" id="convertProgressFill"></div>
-            </div>
-            <div class="convert-status-note" id="convertStatusNote">
-              <span>Need 0 more Coins to convert</span>
-            </div>
+            <div class="convert-progress-track"><div class="convert-progress-fill" id="convertProgressFill"></div></div>
+            <div class="convert-status-note" id="convertStatusNote"><span>Need 0 more Coins to convert</span></div>
           </div>
         </div>
-
         <div class="panel-card">
-          <div class="panel-title">
-            <span>Scratch Cards</span>
-            <span class="status-badge st-unscratched" id="scratchStatusBadge">Ready</span>
-          </div>
+          <div class="panel-title"><span>Scratch Cards</span> <span class="status-badge st-unscratched" id="scratchStatusBadge">Ready</span></div>
           <div id="scratchCardsGrid">
-            <div class="plans-loading-card">
-              <div class="nav-spinner"></div>
-              <div class="plans-loading-title">Loading Please Wait...</div>
-            </div>
+            <div class="plans-loading-card"><div class="nav-spinner"></div><div class="plans-loading-title">Loading Please Wait...</div></div>
           </div>
         </div>
       </div>
@@ -1044,17 +1017,12 @@
           <button class="back-btn" onclick="navigateTo('rewards')"><i class="fas fa-arrow-left"></i></button>
           <h2>Coins history</h2>
         </div>
-
         <div class="lifetime-hero-card">
           <div class="lh-lbl">Lifetime Earned Coins</div>
           <div class="lh-val"><i class="fas fa-trophy" style="font-size:24px;"></i> <span id="coinHistoryLifetimeVal">0</span></div>
         </div>
-
         <div class="panel-card">
-          <div class="panel-title">
-            <span>Scratch Card &amp; Referral History</span>
-            <span class="tenure-badge" id="coinHistoryCountBadge">0 Entries</span>
-          </div>
+          <div class="panel-title"><span>Scratch Card &amp; Referral History</span> <span class="tenure-badge" id="coinHistoryCountBadge">0 Entries</span></div>
           <div id="coinHistoryList"></div>
         </div>
       </div>
@@ -1065,49 +1033,35 @@
           <button class="back-btn" onclick="goBackApp()"><i class="fas fa-arrow-left"></i></button>
           <h2>Withdraw Funds</h2>
         </div>
-
         <div class="panel-card">
           <div class="coin-withdraw-banner">
-            <div>
-              <div class="cwb-lbl">Withdrawable Balance</div>
-              <div class="cwb-val" id="wdrCoinAvailBal">₹0.00</div>
-            </div>
-            <button type="button" class="wdr-info-btn" id="wdrInfoBtn" onclick="toggleWithdrawInfo()" title="Withdrawable Balance Info" aria-label="Withdrawable Balance Info">
-              <i class="fas fa-info"></i>
-            </button>
+            <div><div class="cwb-lbl">Withdrawable Balance</div><div class="cwb-val" id="wdrCoinAvailBal">₹0.00</div></div>
+            <button type="button" class="wdr-info-btn" id="wdrInfoBtn" onclick="toggleWithdrawInfo()" title="Withdrawable Balance Info" aria-label="Withdrawable Balance Info"><i class="fas fa-info"></i></button>
           </div>
           <div class="info-box hidden" id="wdrInfoBox" style="margin-top:12px;margin-bottom:0;">
             <i class="fas fa-circle-info"></i> Includes your <b>Converted Coins</b> and <b>Matured Package Returns</b>. Running package daily earnings automatically unlock here once maturity completes.
           </div>
         </div>
-
         <div class="panel-card">
           <div class="form-group">
             <label for="wdrAmountInput">Enter Amount</label>
             <input type="number" id="wdrAmountInput" step="0.01" min="1" placeholder="Enter amount" oninput="updateWithdrawPreview()">
             <div id="wdrAmountHint" class="inline-hint"></div>
           </div>
-
           <div class="wdr-summary hidden" id="wdrSummaryBox">
             <div class="wdr-row"><span>Selected Source</span><b>Main Wallet</b></div>
             <div class="wdr-row"><span>Withdrawal Amount</span><b id="wdrSumAmt">₹0.00</b></div>
             <div class="wdr-row"><span id="wdrSumChargeLbl">Withdrawal Charge (5%)</span><b style="color:#dc2626;" id="wdrSumCharge">- ₹0.00</b></div>
             <div class="wdr-row net"><span>Net Receivable Amount</span><span id="wdrSumNet">₹0</span></div>
           </div>
-
           <div id="wdrBankPreview" class="info-box" style="margin-bottom:14px;"></div>
-
-          <button class="btn-primary" id="btnSubmitWithdraw" onclick="submitWithdrawal()">
-            <i class="fas fa-paper-plane"></i> Withdraw Now
-          </button>
+          <button class="btn-primary" id="btnSubmitWithdraw" onclick="submitWithdrawal()"><i class="fas fa-paper-plane"></i> Withdraw Now</button>
         </div>
       </div>
 
       <!-- 4. MY PACKAGE -->
       <div id="packages" class="section">
-        <div class="page-bar">
-          <h2>My Package</h2>
-        </div>
+        <div class="page-bar"><h2>My Package</h2></div>
         <div id="myPackagesList"></div>
       </div>
 
@@ -1117,44 +1071,22 @@
           <button class="back-btn" onclick="promptLeavePaymentPage()"><i class="fas fa-arrow-left"></i></button>
           <h2>Pay &amp; Activate</h2>
         </div>
-
         <div class="qr-card">
-          <div class="qr-amount-chip">
-            <span class="qr-amount-label">Payable Amount</span>
-            <div class="qr-pay-amount" id="payQrAmount">₹0</div>
-          </div>
-
+          <div class="qr-amount-chip"><span class="qr-amount-label">Payable Amount</span><div class="qr-pay-amount" id="payQrAmount">₹0</div></div>
           <div class="qr-frame">
-            <div class="qr-loader" id="payQrLoader">
-              <div class="qr-spinner"></div>
-              <span>Generating QR...</span>
-            </div>
+            <div class="qr-loader" id="payQrLoader"><div class="qr-spinner"></div><span>Generating QR...</span></div>
             <img id="payQrImage" src="" alt="UPI QR Code" crossorigin="anonymous">
           </div>
-
           <div class="qr-upi-text" id="payUpiIdText">-</div>
-
           <div class="qr-action-row">
-            <button type="button" class="qr-action-btn" onclick="copyPaymentUpi()">
-              <i class="fas fa-copy"></i> Copy UPI ID
-            </button>
-            <button type="button" class="qr-action-btn" id="btnShareQr" onclick="sharePaymentQrSilently()">
-              <i class="fas fa-share-nodes"></i> Pay
-            </button>
+            <button type="button" class="qr-action-btn" onclick="copyPaymentUpi()"><i class="fas fa-copy"></i> Copy UPI ID</button>
+            <button type="button" class="qr-action-btn" id="btnShareQr" onclick="sharePaymentQrSilently()"><i class="fas fa-share-nodes"></i> Pay</button>
           </div>
-
           <div class="upi-apps-strip">
-            <span class="upi-app-pill">PhonePe</span>
-            <span class="upi-app-pill">Google Pay</span>
-            <span class="upi-app-pill">Paytm</span>
-            <span class="upi-app-pill">BHIM UPI</span>
+            <span class="upi-app-pill">PhonePe</span><span class="upi-app-pill">Google Pay</span><span class="upi-app-pill">Paytm</span><span class="upi-app-pill">BHIM UPI</span>
           </div>
-
-          <p class="qr-helper-note">
-            Scan the QR code using any UPI app, then submit the 12-digit UTR number below.
-          </p>
+          <p class="qr-helper-note">Scan the QR code using any UPI app, then submit the 12-digit UTR number below.</p>
         </div>
-
         <div class="utr-form-card">
           <form onsubmit="submitPaymentUtr(event)">
             <div class="form-group">
@@ -1164,80 +1096,43 @@
                 <button type="button" class="utr-paste-btn" onclick="pasteUtrNumber()">Paste</button>
               </div>
             </div>
-            <button type="submit" class="btn-primary" id="btnSubmitUtr">
-              <i class="fas fa-check-circle"></i> Submit UTR &amp; Activate
-            </button>
+            <button type="submit" class="btn-primary" id="btnSubmitUtr"><i class="fas fa-check-circle"></i> Submit UTR &amp; Activate</button>
           </form>
         </div>
       </div>
 
       <!-- 5. REFERRAL -->
       <div id="referral" class="section">
-        <div class="page-bar">
-          <h2>Refer &amp; Earn</h2>
-        </div>
-
+        <div class="page-bar"><h2>Refer &amp; Earn</h2></div>
         <div class="panel-card">
-          <div style="font-size:14px;color:#334155;font-weight:600;margin-bottom:8px;">
-            Share your referral link with friends. <Br>Earn <b id="refBonusCoinsTxt">50 Coins</b> in your Coins Wallet for every new registration!
-          </div>
+          <div style="font-size:14px;color:#334155;font-weight:600;margin-bottom:8px;">Share your referral link with friends. <Br>Earn <b id="refBonusCoinsTxt">50 Coins</b> in your Coins Wallet for every new registration!</div>
           <div class="ref-code-box">
-            <div>
-              <div style="font-size:11px;color:#475569;font-weight:700;">Your Referral Code</div>
-              <div class="code" id="myRefCodeDisplay">--------</div>
-            </div>
-            <button class="btn-sm" style="background:var(--sg-primary);color:#fff;" onclick="copyReferralLink()">
-              <i class="fas fa-copy"></i> Copy Link
-            </button>
+            <div><div style="font-size:11px;color:#475569;font-weight:700;">Your Referral Code</div><div class="code" id="myRefCodeDisplay">--------</div></div>
+            <button class="btn-sm" style="background:var(--sg-primary);color:#fff;" onclick="copyReferralLink()"><i class="fas fa-copy"></i> Copy Link</button>
           </div>
-          <button class="btn-primary" onclick="shareReferralLink()">
-            <i class="fas fa-share-nodes"></i> Share with Friends
-          </button>
+          <button class="btn-primary" onclick="shareReferralLink()"><i class="fas fa-share-nodes"></i> Share with Friends</button>
         </div>
-
         <div class="quick-grid">
-          <div class="ref-stat-card">
-            <div class="ref-stat-lbl">Total Referrals</div>
-            <div class="ref-stat-val">
-              <i class="fas fa-users" style="color:var(--sg-primary);font-size:18px;"></i>
-              <span id="refTotalCount">0</span>
-            </div>
-          </div>
-          <div class="ref-stat-card coins">
-            <div class="ref-stat-lbl">Lifetime Earned Coins</div>
-            <div class="ref-stat-val" style="color:var(--sg-accent);">
-              <i class="fas fa-coins" style="font-size:18px;"></i>
-              <span id="refLifetimeCoins">0</span>
-            </div>
-          </div>
+          <div class="ref-stat-card"><div class="ref-stat-lbl">Total Referrals</div><div class="ref-stat-val"><i class="fas fa-users" style="color:var(--sg-primary);font-size:18px;"></i> <span id="refTotalCount">0</span></div></div>
+          <div class="ref-stat-card coins"><div class="ref-stat-lbl">Lifetime Earned Coins</div><div class="ref-stat-val" style="color:var(--sg-accent);"><i class="fas fa-coins" style="font-size:18px;"></i> <span id="refLifetimeCoins">0</span></div></div>
         </div>
-
         <div class="panel-card">
-          <div class="panel-title">
-            <span>Referred Users</span>
-            <span class="tenure-badge" id="refListCountBadge">0 Joined</span>
-          </div>
+          <div class="panel-title"><span>Referred Users</span> <span class="tenure-badge" id="refListCountBadge">0 Joined</span></div>
           <div id="referredUsersList"></div>
         </div>
       </div>
 
       <!-- 6. TRANSACTIONS (FULL PAGE, NO NAV, STICKY SEARCH, NO BORDER) -->
       <div id="transactions" class="section">
-        <div class="page-bar">
-          <h2>Transaction History</h2>
-        </div>
+        <div class="page-bar"><h2>Transaction History</h2></div>
         <div class="tx-search-sticky">
           <div class="tx-search-wrap">
             <i class="fas fa-search"></i>
             <input type="search" id="txSearchInput" placeholder="Search transactions..." oninput="renderFilteredTransactions()">
-            <button type="button" class="tx-search-clear hidden" id="btnClearTxSearch" onclick="clearTxSearch()" aria-label="Clear search">
-              <i class="fas fa-times"></i>
-            </button>
+            <button type="button" class="tx-search-clear hidden" id="btnClearTxSearch" onclick="clearTxSearch()" aria-label="Clear search"><i class="fas fa-times"></i></button>
           </div>
         </div>
-        <div class="panel-card">
-          <div id="fullTxList"></div>
-        </div>
+        <div class="panel-card"><div id="fullTxList"></div></div>
       </div>
 
       <!-- 6B. TRANSACTION DETAIL PAGE -->
@@ -1246,9 +1141,7 @@
           <button class="back-btn" onclick="navigateTo('transactions', false, true)"><i class="fas fa-arrow-left"></i></button>
           <h2>Transaction Details</h2>
         </div>
-        <div class="panel-card" id="txDetailCard">
-          <div class="empty-state">Select a transaction to view details.</div>
-        </div>
+        <div class="panel-card" id="txDetailCard"><div class="empty-state">Select a transaction to view details.</div></div>
       </div>
 
       <!-- 7. PROFILE -->
@@ -1257,12 +1150,9 @@
           <button class="back-btn" onclick="goBackApp()"><i class="fas fa-arrow-left"></i></button>
           <h2>My Profile</h2>
         </div>
-
         <div class="panel-card">
           <div style="display:flex;align-items:center;gap:14px;">
-            <div style="width:52px;height:52px;border-radius:14px;background:var(--sg-blue-tint);color:var(--sg-primary);display:flex;align-items:center;justify-content:center;font-size:24px;">
-              <i class="fas fa-user"></i>
-            </div>
+            <div style="width:52px;height:52px;border-radius:14px;background:var(--sg-blue-tint);color:var(--sg-primary);display:flex;align-items:center;justify-content:center;font-size:24px;"><i class="fas fa-user"></i></div>
             <div>
               <div style="font-size:17px;font-weight:800;color:var(--sg-ink);" id="profName">-</div>
               <div style="font-size:13px;color:var(--sg-muted);font-weight:600;" id="profMobile">-</div>
@@ -1270,23 +1160,13 @@
             </div>
           </div>
         </div>
-
         <div class="panel-card">
           <div class="panel-title"><span>Bank Details</span></div>
-
           <div id="bankCardView" class="hidden">
             <div class="bank-pro-card">
-              <div class="bank-pro-top">
-                <div class="bank-pro-name" id="bcBankName">BANK NAME</div>
-                <button class="bank-edit-btn" onclick="openBankEditForm()"><i class="fas fa-pen"></i> Edit</button>
-              </div>
+              <div class="bank-pro-top"><div class="bank-pro-name" id="bcBankName">BANK NAME</div><button class="bank-edit-btn" onclick="openBankEditForm()"><i class="fas fa-pen"></i> Edit</button></div>
               <div class="bank-chip"></div>
-              <div class="bank-acc-num">
-                <span id="bcAccNum">XXXX XXXX XXXX</span>
-                <button type="button" style="background:none;border:none;color:#ffffff;font-size:14px;cursor:pointer;" onclick="toggleBankMask()">
-                  <i class="fas fa-eye" id="bcEyeIcon"></i>
-                </button>
-              </div>
+              <div class="bank-acc-num"><span id="bcAccNum">XXXX XXXX XXXX</span><button type="button" style="background:none;border:none;color:#ffffff;font-size:14px;cursor:pointer;" onclick="toggleBankMask()"><i class="fas fa-eye" id="bcEyeIcon"></i></button></div>
               <div class="bank-pro-grid">
                 <div><span class="lbl">Account Holder</span><span class="val" id="bcHolderName">-</span></div>
                 <div><span class="lbl">IFSC Code</span><span class="val" id="bcIFSC">-</span></div>
@@ -1294,25 +1174,19 @@
               </div>
             </div>
           </div>
-
           <div id="bankEmptyView">
             <p style="font-size:13px;color:var(--sg-muted);font-weight:600;margin-bottom:12px;">Add your bank account details to request withdrawals.</p>
             <button class="btn-primary" onclick="openBankEditForm()"><i class="fas fa-plus"></i> Add Bank Details</button>
           </div>
-
           <form id="bankEditForm" class="hidden" onsubmit="submitBankDetails(event)">
             <div class="form-group"><label for="bfHolder">Account Holder Name</label><input type="text" id="bfHolder" required placeholder="Name as per bank passbook"></div>
             <div class="form-group"><label for="bfBank">Bank Name</label><input type="text" id="bfBank" required placeholder="e.g., State Bank of India"></div>
             <div class="form-group"><label for="bfAcc">Account Number</label><input type="tel" id="bfAcc" inputmode="numeric" required placeholder="Enter account number"></div>
             <div class="form-group"><label for="bfIFSC">IFSC Code</label><input type="text" id="bfIFSC" maxlength="11" style="text-transform:uppercase;" required placeholder="e.g., SBIN0001234"></div>
             <div class="form-group"><label for="bfUPI">UPI ID (Optional)</label><input type="text" id="bfUPI" placeholder="e.g., name@upi"></div>
-            <div style="display:flex;gap:10px;">
-              <button type="submit" class="btn-primary" id="btnSaveBank">Save Details</button>
-              <button type="button" class="btn-outline" onclick="cancelBankEdit()">Cancel</button>
-            </div>
+            <div style="display:flex;gap:10px;"><button type="submit" class="btn-primary" id="btnSaveBank">Save Details</button><button type="button" class="btn-outline" onclick="cancelBankEdit()">Cancel</button></div>
           </form>
         </div>
-
         <div class="panel-card">
           <div class="panel-title"><span><i class="fas fa-lock"></i> Change PIN</span></div>
           <form id="changePinForm" onsubmit="submitChangePin(event)">
@@ -1334,12 +1208,8 @@
           <div class="panel-title"><span>Contact Us</span></div>
           <p style="font-size:13px;color:var(--sg-muted);font-weight:600;margin-bottom:14px;">Reach out to us for any account or withdrawal assistance.</p>
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <a id="supEmailLink" href="mailto:support@smartgrow.in" class="btn-outline" style="text-decoration:none;">
-              <i class="fas fa-envelope" style="color:var(--sg-primary);"></i> <span id="supEmailText">support@smartgrow.in</span>
-            </a>
-            <a id="supWaLink" href="#" target="_blank" class="btn-primary hidden" style="background:var(--sg-accent);text-decoration:none;">
-              <i class="fab fa-whatsapp"></i> WhatsApp Support
-            </a>
+            <a id="supEmailLink" href="mailto:support@smartgrow.in" class="btn-outline" style="text-decoration:none;"><i class="fas fa-envelope" style="color:var(--sg-primary);"></i> <span id="supEmailText">support@smartgrow.in</span></a>
+            <a id="supWaLink" href="#" target="_blank" class="btn-primary hidden" style="background:var(--sg-accent);text-decoration:none;"><i class="fab fa-whatsapp"></i> WhatsApp Support</a>
           </div>
         </div>
         <div class="panel-card">
@@ -1366,9 +1236,7 @@
             <button class="back-btn" onclick="exitAdminPanel()"><i class="fas fa-arrow-left"></i></button>
             <h2>Admin Panel</h2>
           </div>
-          <button type="button" id="btnAdminLock" class="btn-sm btn-reject hidden" onclick="handleAdminLogout()">
-            <i class="fas fa-lock"></i> Lock
-          </button>
+          <button type="button" id="btnAdminLock" class="btn-sm btn-reject hidden" onclick="handleAdminLogout()"><i class="fas fa-lock"></i> Lock</button>
         </div>
 
         <div id="adminLoginGate" class="admin-box">
@@ -1377,10 +1245,7 @@
             <p style="font-size:13px;color:var(--sg-muted);font-weight:600;">Enter your Admin User ID and Password to access the panel.</p>
           </div>
           <form id="adminLoginForm" onsubmit="submitAdminLogin(event)">
-            <div class="form-group">
-              <label for="adminLoginUserId">Admin User ID</label>
-              <input type="text" id="adminLoginUserId" placeholder="Enter Admin User ID" autocomplete="username" required>
-            </div>
+            <div class="form-group"><label for="adminLoginUserId">Admin User ID</label><input type="text" id="adminLoginUserId" placeholder="Enter Admin User ID" autocomplete="username" required></div>
             <div class="form-group">
               <label for="adminLoginPassword">Admin Password</label>
               <div class="input-wrap">
@@ -1389,9 +1254,7 @@
               </div>
             </div>
             <div id="errAdminLogin" class="inline-err" style="margin-bottom:10px;"></div>
-            <button type="submit" class="btn-send" id="btnAdminSignIn">
-              <i class="fas fa-right-to-bracket"></i> Sign In
-            </button>
+            <button type="submit" class="btn-send" id="btnAdminSignIn"><i class="fas fa-right-to-bracket"></i> Sign In</button>
           </form>
         </div>
 
@@ -1416,9 +1279,7 @@
               <div class="card clickable-stat" onclick="switchAdminTab('banks')" role="button" tabindex="0"><h3>Bank Approval</h3><p id="bankApprovalCount">0</p></div>
             </div>
             <div id="status"></div>
-            <button type="button" class="btn-send" id="btnOpenNotifModal" onclick="openNotifPopup()">
-              <i class="fas fa-paper-plane"></i> Send Notification
-            </button>
+            <button type="button" class="btn-send" id="btnOpenNotifModal" onclick="openNotifPopup()"><i class="fas fa-paper-plane"></i> Send Notification</button>
           </div>
 
           <div id="atab-users" class="admin-tab-pane">
@@ -1470,9 +1331,7 @@
               <h2 style="font-size:17px;color:var(--sg-ink);">Manage Plans</h2>
               <button type="button" class="btn-add-plan-top" onclick="openAddPlanPopup()"><i class="fas fa-plus"></i> Add Plan</button>
             </div>
-            <div class="admin-box">
-              <div id="adminPlansList"></div>
-            </div>
+            <div class="admin-box"><div id="adminPlansList"></div></div>
           </div>
 
           <div id="atab-settings" class="admin-tab-pane">
@@ -1524,20 +1383,12 @@
       <button type="button" class="modal-close-x" id="btnCloseNotifModal" onclick="closeNotifPopup()" aria-label="Close"><i class="fas fa-times"></i></button>
       <div class="modal-title" style="text-align:center;margin-bottom:14px;">Send Notification</div>
       <form id="notifForm" onsubmit="sendMessage(event)">
-        <div class="form-group">
-          <label for="title">Notification Title</label>
-          <input type="text" id="title" placeholder="e.g., New Update!" required>
-        </div>
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" rows="4" placeholder="Write the message to send to all users..." required></textarea>
-        </div>
+        <div class="form-group"><label for="title">Notification Title</label><input type="text" id="title" placeholder="e.g., New Update!" required></div>
+        <div class="form-group"><label for="message">Message</label><textarea id="message" rows="4" placeholder="Write the message to send to all users..." required></textarea></div>
         <div id="errNotifModal" class="inline-err" style="margin-bottom:10px;"></div>
         <div class="modal-actions">
           <button type="button" class="btn-outline" id="btnCancelNotif" onclick="closeNotifPopup()">Cancel</button>
-          <button type="submit" class="btn-send" id="sendBtn" style="width:auto;flex:1;">
-            <i class="fas fa-paper-plane"></i> Send
-          </button>
+          <button type="submit" class="btn-send" id="sendBtn" style="width:auto;flex:1;"><i class="fas fa-paper-plane"></i> Send</button>
         </div>
       </form>
     </div>
@@ -1546,9 +1397,7 @@
   <!-- Coins Card Info Pop-up Window -->
   <div class="modal-backdrop" id="coinsInfoModal">
     <div class="coins-info-modal-box">
-      <button type="button" class="coins-info-close" onclick="closeCoinsInfoPopup()" aria-label="Close">
-        <i class="fas fa-times"></i>
-      </button>
+      <button type="button" class="coins-info-close" onclick="closeCoinsInfoPopup()" aria-label="Close"><i class="fas fa-times"></i></button>
       <div class="scratch-modal-kicker" style="color:var(--sg-primary);">Coins Wallet</div>
       <div class="coins-info-balance" id="coinsInfoBalance">🪙 0 Coins</div>
       <div class="coins-info-summary">
@@ -1557,22 +1406,15 @@
         <div><span>Lifetime Earned</span><b id="coinsInfoLifetime">0 Coins</b></div>
         <div><span>Referral Bonus</span><b id="coinsInfoRefBonus">50 Coins</b></div>
       </div>
-      <button type="button" class="btn-convert" style="width:100%;" onclick="closeCoinsInfoPopup(); shareReferralLink();">
-        <i class="fas fa-share-nodes"></i> Share &amp; get Referral Amount
-      </button>
+      <button type="button" class="btn-convert" style="width:100%;" onclick="closeCoinsInfoPopup(); shareReferralLink();"><i class="fas fa-share-nodes"></i> Share &amp; get Referral Amount</button>
     </div>
   </div>
 
   <!-- Vertical Scratch Card Pop-up Window -->
   <div class="modal-backdrop" id="scratchPopupModal">
     <div class="scratch-modal-box">
-      <button type="button" class="scratch-modal-close" onclick="closeScratchPopup()" aria-label="Close">
-        <i class="fas fa-times"></i>
-      </button>
-      <div class="scratch-modal-header">
-        <div class="scratch-modal-kicker">SmartGrow Reward</div>
-        <div class="scratch-modal-title" id="scratchPopupTitle">Scratch Card</div>
-      </div>
+      <button type="button" class="scratch-modal-close" onclick="closeScratchPopup()" aria-label="Close"><i class="fas fa-times"></i></button>
+      <div class="scratch-modal-header"><div class="scratch-modal-kicker">SmartGrow Reward</div><div class="scratch-modal-title" id="scratchPopupTitle">Scratch Card</div></div>
       <div class="scratch-box-wrap">
         <div class="scratch-card-frame vertical" id="scratchCardFrame">
           <div class="scratch-prize">
@@ -1585,9 +1427,7 @@
         <div class="scratch-hint" id="scratchHintText">Swipe your finger across the card to scratch</div>
       </div>
       <div class="modal-actions" style="margin-top:14px;">
-        <button type="button" class="btn-primary hidden" id="btnScratchDone" style="background:var(--sg-accent);" onclick="closeScratchPopup()">
-          <i class="fas fa-check"></i> Done
-        </button>
+        <button type="button" class="btn-primary hidden" id="btnScratchDone" style="background:var(--sg-accent);" onclick="closeScratchPopup()"><i class="fas fa-check"></i> Done</button>
       </div>
     </div>
   </div>
@@ -1598,23 +1438,11 @@
       <button type="button" class="modal-close-x" onclick="closePlanModal()" aria-label="Close"><i class="fas fa-times"></i></button>
       <div class="modal-title" id="planModalTitle" style="text-align:center;margin-bottom:14px;">Add New Plan</div>
       <form id="adminPlanForm" onsubmit="saveAdminPlan(event)">
-        <div class="form-group">
-          <label for="planPkgAmount">Package Amount (₹)</label>
-          <input type="number" id="planPkgAmount" placeholder="e.g., 500" min="1" required>
-        </div>
-        <div class="form-group">
-          <label for="planTotalReward">Total Reward (₹)</label>
-          <input type="number" id="planTotalReward" placeholder="e.g., 750" min="1" required>
-        </div>
-        <div class="form-group">
-          <label for="planTenureDays">Validity / Tenure (Days)</label>
-          <input type="number" id="planTenureDays" placeholder="e.g., 15" min="1" required>
-        </div>
+        <div class="form-group"><label for="planPkgAmount">Package Amount (₹)</label><input type="number" id="planPkgAmount" placeholder="e.g., 500" min="1" required></div>
+        <div class="form-group"><label for="planTotalReward">Total Reward (₹)</label><input type="number" id="planTotalReward" placeholder="e.g., 750" min="1" required></div>
+        <div class="form-group"><label for="planTenureDays">Validity / Tenure (Days)</label><input type="number" id="planTenureDays" placeholder="e.g., 15" min="1" required></div>
         <div id="errPlanModal" class="inline-err" style="margin-bottom:12px;"></div>
-        <div class="modal-actions">
-          <button type="button" class="btn-outline" onclick="closePlanModal()">Cancel</button>
-          <button type="submit" class="btn-primary" id="btnSavePlan">+ Add Plan</button>
-        </div>
+        <div class="modal-actions"><button type="button" class="btn-outline" onclick="closePlanModal()">Cancel</button><button type="submit" class="btn-primary" id="btnSavePlan">+ Add Plan</button></div>
       </form>
     </div>
   </div>
@@ -1625,9 +1453,7 @@
       <div class="modal-icon info" id="modalIcon"><i class="fas fa-info"></i></div>
       <div class="modal-title" id="modalTitle">Alert</div>
       <div class="modal-body" id="modalBody"></div>
-      <div class="modal-actions" id="modalActions">
-        <button class="btn-primary" onclick="closeModal()">OK</button>
-      </div>
+      <div class="modal-actions" id="modalActions"><button class="btn-primary" onclick="closeModal()">OK</button></div>
     </div>
   </div>
 
@@ -1640,6 +1466,38 @@
     let toastTimer = null, toastRafId = null, adminPollTimer = null, userPollTimer = null, silentSyncInFlight = false, shimmerHideTimer = null;
     let adminActionBusy = false, notifSending = false;
     const sectionSpinnerTimers = {};
+
+    // Block general text copy/cut/contextmenu while keeping inputs & explicit Copy buttons working
+    (function setupCopyProtection() {
+      const isEditable = (el) => !!(el && el.closest && el.closest("input, textarea, [contenteditable='true']"));
+      document.addEventListener("copy", (e) => { if (!isEditable(e.target)) e.preventDefault(); });
+      document.addEventListener("cut", (e) => { if (!isEditable(e.target)) e.preventDefault(); });
+      document.addEventListener("contextmenu", (e) => { if (!isEditable(e.target)) e.preventDefault(); });
+      document.addEventListener("selectstart", (e) => { if (!isEditable(e.target)) e.preventDefault(); });
+    })();
+
+    function copyFieldValue(label, value) {
+      const clean = String(value || "").trim();
+      if (!clean || clean === "-") return;
+      const onDone = () => showToastBanner(label + " Copied", clean);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(clean).then(onDone).catch(() => fallbackCopyText(clean, onDone));
+      } else fallbackCopyText(clean, onDone);
+    }
+    function fallbackCopyText(text, cb) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (cb) cb();
+      } catch (e) {}
+    }
 
     const VALID_APP_SECTIONS = ["dashboard", "rewards", "coinHistory", "withdraw", "packages", "paymentPage", "referral", "transactions", "transactionDetail", "profile", "support", "admin"];
     const VALID_AUTH_STEPS = ["auth-step-mobile", "auth-step-google", "auth-step-profile-edit", "auth-step-set-pin", "auth-step-confirm-pin", "auth-step-login", "auth-step-reset-pin"];
@@ -1687,9 +1545,7 @@
       document.addEventListener("focusin", (e) => {
         const target = e.target;
         if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) {
-          setTimeout(() => {
-            try { target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
-          }, 220);
+          setTimeout(() => { try { target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {} }, 220);
         }
       });
     })();
@@ -1711,9 +1567,7 @@
         el.innerHTML = wrapInCard ? ('<div class="panel-card">' + inner + '</div>') : inner;
       }, typeof delayMs === "number" ? delayMs : 450);
     }
-    function clearSectionSpinner(containerId) {
-      if (sectionSpinnerTimers[containerId]) { clearTimeout(sectionSpinnerTimers[containerId]); delete sectionSpinnerTimers[containerId]; }
-    }
+    function clearSectionSpinner(containerId) { if (sectionSpinnerTimers[containerId]) { clearTimeout(sectionSpinnerTimers[containerId]); delete sectionSpinnerTimers[containerId]; } }
 
     function getCurrentHHmm() {
       try { return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()); }
@@ -1907,15 +1761,8 @@
       } catch (e) { return false; }
     }
 
-    function pushHistoryState(tag, sectionId) {
-      if (state.suppressPopState) return;
-      try { history.pushState({ sgTag: tag, sgSection: sectionId || state.currentSection }, "", window.location.href); } catch (e) {}
-    }
-
-    function getAuthPrevStep(stepId) {
-      const map = { "auth-step-google": "auth-step-mobile", "auth-step-profile-edit": "auth-step-google", "auth-step-set-pin": "auth-step-profile-edit", "auth-step-confirm-pin": "auth-step-set-pin", "auth-step-login": "auth-step-mobile", "auth-step-reset-pin": "auth-step-login" };
-      return map[stepId] || "auth-step-mobile";
-    }
+    function pushHistoryState(tag, sectionId) { if (state.suppressPopState) return; try { history.pushState({ sgTag: tag, sgSection: sectionId || state.currentSection }, "", window.location.href); } catch (e) {} }
+    function getAuthPrevStep(stepId) { const map = { "auth-step-google": "auth-step-mobile", "auth-step-profile-edit": "auth-step-google", "auth-step-set-pin": "auth-step-profile-edit", "auth-step-confirm-pin": "auth-step-set-pin", "auth-step-login": "auth-step-mobile", "auth-step-reset-pin": "auth-step-login" }; return map[stepId] || "auth-step-mobile"; }
 
     function goBackApp() {
       if (document.getElementById("notifModal").classList.contains("active")) return closeNotifPopup();
@@ -1947,22 +1794,12 @@
       state.suppressPopState = true; navigateTo(target, false, true); state.suppressPopState = false;
     });
 
-    function resetLoadedCache() {
-      Object.keys(state.loaded).forEach(k => state.loaded[k] = false);
-      Object.keys(state.snapshots).forEach(k => state.snapshots[k] = "");
-      state.currentTxFilter = "ALL"; state.dailyAlertInitialized = false; state.adminAlertInitialized = false; state.initialBootComplete = false;
-    }
-
-    function getMobileDateTime() {
-      const now = new Date(); let hrs = now.getHours(); const ampm = hrs >= 12 ? "PM" : "AM"; hrs = hrs % 12 || 12;
-      return String(now.getDate()).padStart(2, "0") + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + now.getFullYear() + " | " + String(hrs).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ":" + String(now.getSeconds()).padStart(2, "0") + " " + ampm;
-    }
-
+    function resetLoadedCache() { Object.keys(state.loaded).forEach(k => state.loaded[k] = false); Object.keys(state.snapshots).forEach(k => state.snapshots[k] = ""); state.currentTxFilter = "ALL"; state.dailyAlertInitialized = false; state.adminAlertInitialized = false; state.initialBootComplete = false; }
+    function getMobileDateTime() { const now = new Date(); let hrs = now.getHours(); const ampm = hrs >= 12 ? "PM" : "AM"; hrs = hrs % 12 || 12; return String(now.getDate()).padStart(2, "0") + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + now.getFullYear() + " | " + String(hrs).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ":" + String(now.getSeconds()).padStart(2, "0") + " " + ampm; }
     function showShimmer() { if (shimmerHideTimer) { clearTimeout(shimmerHideTimer); shimmerHideTimer = null; } document.getElementById("shimmerLoader")?.classList.remove("hidden"); }
     function hideShimmer() { document.getElementById("shimmerLoader")?.classList.add("hidden"); }
     function showActionLoader(text) { document.getElementById("actionLoaderText").textContent = text || "Please wait..."; document.getElementById("actionLoaderBackdrop").classList.add("active"); }
     function hideActionLoader() { document.getElementById("actionLoaderBackdrop").classList.remove("active"); }
-
     function getVisitorId() { let id = localStorage.getItem("smartgrow_visitor_id"); if (!id) { id = "sg_" + Date.now() + "_" + Math.random().toString(36).substring(2, 10); localStorage.setItem("smartgrow_visitor_id", id); } return id; }
 
     async function apiCall(payload) {
@@ -2010,10 +1847,7 @@
       if (ref) { document.getElementById("regRefInput").value = ref.trim().toUpperCase(); localStorage.setItem("smartgrow_pending_ref", ref.trim().toUpperCase()); }
       else { const savedRef = localStorage.getItem("smartgrow_pending_ref"); if (savedRef) document.getElementById("regRefInput").value = savedRef; }
       apiCall({ action: "arrival", visitorId: getVisitorId() }).then(updateStatsUI).catch(() => {});
-      try {
-        const parsed = JSON.parse(localStorage.getItem("smartgrow_session") || "null");
-        if (parsed?.mobile && parsed?.token) { state.session = parsed; enterAppAndLoadDashboard(); return; }
-      } catch (e) {}
+      try { const parsed = JSON.parse(localStorage.getItem("smartgrow_session") || "null"); if (parsed?.mobile && parsed?.token) { state.session = parsed; enterAppAndLoadDashboard(); return; } } catch (e) {}
       document.getElementById("authContainer").classList.remove("hidden"); document.getElementById("appContainer").classList.add("hidden"); state.appVisible = false; hideShimmer();
       const savedStep = localStorage.getItem("smartgrow_last_auth_step");
       if (savedStep && VALID_AUTH_STEPS.includes(savedStep) && savedStep !== "auth-step-login" && savedStep !== "auth-step-reset-pin") goToAuthStep(savedStep, true);
@@ -2056,8 +1890,7 @@
     function goToAuthStep(stepId, skipPush) {
       document.querySelectorAll(".auth-step").forEach(el => el.classList.remove("active"));
       document.getElementById(stepId).classList.add("active");
-      state.currentAuthStep = stepId;
-      persistAuthStep(stepId);
+      state.currentAuthStep = stepId; persistAuthStep(stepId);
       if (!skipPush) { try { history.pushState({ sgTag: "auth", sgAuthStep: stepId }, "", window.location.href); } catch (e) {} }
       updateInstallButtonsVisibility();
     }
@@ -2084,35 +1917,20 @@
         client_id: GOOGLE_CLIENT_ID, scope: "openid email profile",
         callback: async tokenResponse => {
           if (tokenResponse?.access_token) {
-            try {
-              const info = await (await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + tokenResponse.access_token } })).json();
-              if (info.name) document.getElementById("regNameInput").value = info.name;
-              if (info.email) document.getElementById("regEmailInput").value = info.email;
-              goToAuthStep("auth-step-profile-edit");
-            } catch (err) { goToAuthStep("auth-step-profile-edit"); }
+            try { const info = await (await fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { Authorization: "Bearer " + tokenResponse.access_token } })).json(); if (info.name) document.getElementById("regNameInput").value = info.name; if (info.email) document.getElementById("regEmailInput").value = info.email; goToAuthStep("auth-step-profile-edit"); }
+            catch (err) { goToAuthStep("auth-step-profile-edit"); }
           }
         }
       });
       tokenClient.requestAccessToken({ prompt: "select_account" });
     }
 
-    function proceedToSetPin() {
-      hideErr("errRegDetails"); const name = document.getElementById("regNameInput").value.trim(), email = document.getElementById("regEmailInput").value.trim();
-      if (name.length < 2) return showErr("errRegDetails", "Please enter your full name.");
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr("errRegDetails", "Please enter a valid email address.");
-      hideErr("errRegPin"); goToAuthStep("auth-step-set-pin");
-    }
-
-    function proceedToConfirmPin() {
-      hideErr("errRegPin"); const pin = document.getElementById("regPinInput").value.trim();
-      if (!/^\d{6}$/.test(pin)) return showErr("errRegPin", "PIN must be a 6-digit number.");
-      document.getElementById("regConfirmPinInput").value = ""; hideErr("errRegConfirmPin"); goToAuthStep("auth-step-confirm-pin");
-    }
+    function proceedToSetPin() { hideErr("errRegDetails"); const name = document.getElementById("regNameInput").value.trim(), email = document.getElementById("regEmailInput").value.trim(); if (name.length < 2) return showErr("errRegDetails", "Please enter your full name."); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr("errRegDetails", "Please enter a valid email address."); hideErr("errRegPin"); goToAuthStep("auth-step-set-pin"); }
+    function proceedToConfirmPin() { hideErr("errRegPin"); const pin = document.getElementById("regPinInput").value.trim(); if (!/^\d{6}$/.test(pin)) return showErr("errRegPin", "PIN must be a 6-digit number."); document.getElementById("regConfirmPinInput").value = ""; hideErr("errRegConfirmPin"); goToAuthStep("auth-step-confirm-pin"); }
 
     async function submitRegistration() {
       hideErr("errRegConfirmPin"); const pin = document.getElementById("regPinInput").value.trim(), confirmPin = document.getElementById("regConfirmPinInput").value.trim();
-      if (!/^\d{6}$/.test(pin)) return showErr("errRegConfirmPin", "PIN must be a 6-digit number.");
-      if (pin !== confirmPin) return showErr("errRegConfirmPin", "Both PINs do not match.");
+      if (!/^\d{6}$/.test(pin)) return showErr("errRegConfirmPin", "PIN must be a 6-digit number."); if (pin !== confirmPin) return showErr("errRegConfirmPin", "Both PINs do not match.");
       const btn = document.getElementById("btnRegisterSubmit"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
       try {
         const res = await apiCall({ action: "register", mobile: state.tempMobile, name: document.getElementById("regNameInput").value.trim(), email: document.getElementById("regEmailInput").value.trim(), pin, referralCode: document.getElementById("regRefInput").value.trim().toUpperCase(), oneSignalId: getCurrentOneSignalId() });
@@ -2163,8 +1981,7 @@
     function activateSectionView(sectionId) {
       document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
       document.getElementById(sectionId)?.classList.add("active");
-      state.currentSection = sectionId;
-      persistLastSection(sectionId);
+      state.currentSection = sectionId; persistLastSection(sectionId);
       const appEl = document.getElementById("appContainer");
       appEl.classList.toggle("no-header", sectionId !== "dashboard");
       appEl.classList.toggle("payment-fullscreen", sectionId === "paymentPage");
@@ -2381,7 +2198,7 @@
       try { const blob = await (await fetch(qrUrl)).blob(); const file = new File([blob], "SmartGrow-QR-" + (pkg || "UPI") + ".png", { type: "image/png" }); if (navigator.share && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: "SmartGrow QR", text: "UPI: " + activeUpi + (pkg ? (" | Amount: ₹" + pkg) : "") }); return; } } catch (e) {}
       if (navigator.share) navigator.share({ title: "SmartGrow QR", text: "UPI: " + activeUpi + (pkg ? (" | Amount: ₹" + pkg) : ""), url: qrUrl }).catch(() => {}); else copyPaymentUpi();
     }
-    function copyPaymentUpi() { const activeUpi = state.settings?.adminUpiId || "paytm.s2sqzza@pty"; navigator.clipboard?.writeText(activeUpi).catch(() => {}); showToastBanner("UPI ID Copied", activeUpi); }
+    function copyPaymentUpi() { const activeUpi = state.settings?.adminUpiId || "paytm.s2sqzza@pty"; copyFieldValue("UPI ID", activeUpi); }
     async function pasteUtrNumber() { const inp = document.getElementById("utrNumberInput"); if (!inp) return; try { const digits = String(await navigator.clipboard?.readText() || "").replace(/\D/g, "").slice(0, 12); if (digits) { inp.value = digits; inp.focus(); showToastBanner("UTR Pasted", digits); return; } } catch (e) {} inp.focus(); showToastBanner("Paste UTR", "Press and hold inside the box to paste."); }
 
     async function submitPaymentUtr(e) {
@@ -2426,7 +2243,8 @@
         const totalTenure = Math.max(1, Number(item.tenure) || 1), daysLeft = item.daysLeft !== undefined ? Math.max(0, Number(item.daysLeft)) : totalTenure;
         const completedDays = item.completedDays !== undefined ? Number(item.completedDays) : Math.max(0, Math.min(totalTenure, totalTenure - daysLeft));
         const progressPercent = Math.round((completedDays / totalTenure) * 100), dateVal = String(item.startDate || item.createdAt || "-").split(" | ")[0];
-        return '<div class="popular-plan-card"><div class="popular-plan-top" style="margin-bottom:10px;"><div class="popular-pkg-block"><span class="popular-pkg-label">Package</span><span class="popular-pkg-amount">₹' + escapeHtml(item.pkg) + '</span></div><div class="popular-badges-right"><span class="popular-return-tag">Validity: <strong>' + totalTenure + ' Days</strong></span>' + (item.utr ? '<span class="popular-return-tag">UTR: <strong>' + escapeHtml(item.utr) + '</strong></span>' : '') + '</div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed #cbd5e1;"><span class="popular-return-tag">Daily rewards: <strong>' + fmtDaily(item.total, item.tenure) + '</strong></span><span class="popular-return-tag">Start: <strong>' + escapeHtml(dateVal) + '</strong></span></div><div class="popular-bottom-row"><div class="daily-inline-pill"><span>Total Reward</span><strong>' + fmtRs(item.total) + '</strong></div><span class="my-pkg-days-pill"><i class="fas fa-sync-alt"></i> Running</span></div><div class="pkg-progress-wrap"><div class="pkg-progress-meta"><span>Progress (' + completedDays + '/' + totalTenure + ' Days)</span><strong>' + daysLeft + ' ' + (daysLeft === 1 ? "Day" : "Days") + ' Left</strong></div><div class="pkg-progress-track"><div class="pkg-progress-fill" style="width:' + progressPercent + '%;"></div></div></div><div class="pkg-maturity-note"><i class="fas fa-circle-info" style="color:var(--sg-primary);"></i> After ' + daysLeft + ' more ' + (daysLeft === 1 ? 'day' : 'days') + ', Total Reward <b>' + fmtRs(item.total) + '</b> will automatically unlock for withdrawal in your Main Wallet.</div></div>';
+        const utrHtml = item.utr ? ('<span class="popular-return-tag id-copy-row">UTR: <strong>' + escapeHtml(item.utr) + '</strong> <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'UTR\', \'' + escapeHtml(item.utr) + '\')"><i class="fas fa-copy"></i> Copy</button></span>') : '';
+        return '<div class="popular-plan-card"><div class="popular-plan-top" style="margin-bottom:10px;"><div class="popular-pkg-block"><span class="popular-pkg-label">Package</span><span class="popular-pkg-amount">₹' + escapeHtml(item.pkg) + '</span></div><div class="popular-badges-right"><span class="popular-return-tag">Validity: <strong>' + totalTenure + ' Days</strong></span>' + utrHtml + '</div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed #cbd5e1;"><span class="popular-return-tag">Daily rewards: <strong>' + fmtDaily(item.total, item.tenure) + '</strong></span><span class="popular-return-tag">Start: <strong>' + escapeHtml(dateVal) + '</strong></span></div><div class="popular-bottom-row"><div class="daily-inline-pill"><span>Total Reward</span><strong>' + fmtRs(item.total) + '</strong></div><span class="my-pkg-days-pill"><i class="fas fa-sync-alt"></i> Running</span></div><div class="pkg-progress-wrap"><div class="pkg-progress-meta"><span>Progress (' + completedDays + '/' + totalTenure + ' Days)</span><strong>' + daysLeft + ' ' + (daysLeft === 1 ? "Day" : "Days") + ' Left</strong></div><div class="pkg-progress-track"><div class="pkg-progress-fill" style="width:' + progressPercent + '%;"></div></div></div><div class="pkg-maturity-note"><i class="fas fa-circle-info" style="color:var(--sg-primary);"></i> After ' + daysLeft + ' more ' + (daysLeft === 1 ? 'day' : 'days') + ', Total Reward <b>' + fmtRs(item.total) + '</b> will automatically unlock for withdrawal in your Main Wallet.</div></div>';
       }).join("");
     }
 
@@ -2603,7 +2421,11 @@
       else if (Number(t.amount || 0) < 0) { amtText = fmtRs(t.amount); amtColor = "#dc2626"; }
       else { amtText = (Number(t.amount || 0) > 0 ? "+" : "") + fmtRs(t.amount); amtColor = "var(--sg-primary)"; }
       const pkgLabel = extractPackageLabel(t);
-      card.innerHTML = '<div class="tx-detail-hero"><div class="tx-title" style="font-size:17px;">' + escapeHtml(t.title || "Transaction") + '</div><div class="tx-detail-amt" style="color:' + amtColor + ';">' + escapeHtml(amtText) + '</div><span class="status-badge ' + stClass + '">' + escapeHtml(t.status || "-") + '</span></div><div class="tx-detail-rows">' + (pkgLabel ? ('<div class="detail-row"><span>Package</span><b>' + escapeHtml(pkgLabel) + '</b></div>') : '') + '<div class="detail-row"><span>Transaction ID</span><b>' + escapeHtml(t.transactionId || "-") + '</b></div><div class="detail-row"><span>Type</span><b>' + escapeHtml(t.type || "-") + '</b></div><div class="detail-row"><span>Wallet</span><b>' + escapeHtml(t.wallet || "-") + '</b></div><div class="detail-row"><span>Date &amp; Time</span><b>' + escapeHtml(t.dateTime || "-") + '</b></div>' + (t.details ? ('<div class="detail-row"><span>Details</span><b>' + escapeHtml(t.details) + '</b></div>') : '') + '</div>';
+      const txIdVal = String(t.transactionId || "-");
+      const txIdRow = txIdVal && txIdVal !== "-"
+        ? ('<div class="detail-row"><span>Transaction ID</span><span class="id-copy-row"><b>' + escapeHtml(txIdVal) + '</b> <button type="button" class="copy-id-btn" onclick="copyFieldValue(\'Transaction ID\', \'' + escapeHtml(txIdVal) + '\')"><i class="fas fa-copy"></i> Copy</button></span></div>')
+        : '<div class="detail-row"><span>Transaction ID</span><b>-</b></div>';
+      card.innerHTML = '<div class="tx-detail-hero"><div class="tx-title" style="font-size:17px;">' + escapeHtml(t.title || "Transaction") + '</div><div class="tx-detail-amt" style="color:' + amtColor + ';">' + escapeHtml(amtText) + '</div><span class="status-badge ' + stClass + '">' + escapeHtml(t.status || "-") + '</span></div><div class="tx-detail-rows">' + (pkgLabel ? ('<div class="detail-row"><span>Package</span><b>' + escapeHtml(pkgLabel) + '</b></div>') : '') + txIdRow + '<div class="detail-row"><span>Type</span><b>' + escapeHtml(t.type || "-") + '</b></div><div class="detail-row"><span>Wallet</span><b>' + escapeHtml(t.wallet || "-") + '</b></div><div class="detail-row"><span>Date &amp; Time</span><b>' + escapeHtml(t.dateTime || "-") + '</b></div>' + (t.details ? ('<div class="detail-row"><span>Details</span><b>' + escapeHtml(t.details) + '</b></div>') : '') + '</div>';
     }
 
     function renderTxList(containerId, list) {
@@ -2650,7 +2472,7 @@
     function getReferralCodeForShare() { return state.user?.referralCode?.trim().toUpperCase() || "RANJ7340"; }
     function getRefShareUrl() { return SITE_URL + "?ref=" + encodeURIComponent(getReferralCodeForShare()); }
     function getReferralShareMessage() { return "SmartGrow से कमाई की शुरुआत करें — पैकेज से रोज़ाना कमाई, डेली स्क्रैच कार्ड व रेफरल कॉइन्स और गारंटीड रियल कैश पाएं।\n\nरेफरल कोड: " + getReferralCodeForShare() + "\n\nApp Link 👇 \n" + getRefShareUrl(); }
-    function copyReferralLink() { const text = getReferralShareMessage(); navigator.clipboard ? navigator.clipboard.writeText(text).then(() => showModal({ type: "ok", title: "Copied!", note: "Referral message &amp; link copied to clipboard." })) : showModal({ type: "info", title: "Referral Link", note: escapeHtml(text).replace(/\n/g, "<br>") }); }
+    function copyReferralLink() { const text = getReferralShareMessage(); copyFieldValue("Referral Link", text); }
     function shareReferralLink() { const text = getReferralShareMessage(); navigator.share ? navigator.share({ title: "SmartGrow", text }).catch(() => {}) : window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank"); }
 
     async function loadProfilePage() { renderProfileUI(); if (!state.session) return; try { const res = await apiCall({ action: "getDashboard", mobile: state.session.mobile, token: state.session.token, oneSignalId: getCurrentOneSignalId() }); if (res.success && res.user && applyUserAndSettingsIfChanged(res.user, res.settings, undefined, res.rewardsSummary, res.conversionInfo) && document.getElementById("bankEditForm").classList.contains("hidden")) renderProfileUI(); } catch (e) {} }
@@ -2761,7 +2583,12 @@
       const q = (document.getElementById("pkgRequestSearchInput")?.value || "").trim().toLowerCase(), qDigits = q.replace(/\D/g, "");
       const list = (Array.isArray(listOverride) ? listOverride : (state.adminPackages || [])).filter(p => !q || String(p.utr || "").toLowerCase().includes(q) || String(p.mobile || "").toLowerCase().includes(q) || (qDigits && String(p.mobile || "").includes(qDigits)));
       if (!list.length) { box.innerHTML = '<div class="empty-state">No package requests.</div>'; return; }
-      box.innerHTML = list.map(p => { const stLow = String(p.status || "Pending").toLowerCase(), stClass = stLow === "pending" ? "st-pending" : (["failed", "rejected"].includes(stLow) ? "st-rejected" : "st-approved"); return '<div class="wdr-admin-card"><div style="display:flex;justify-content:space-between;"><b>₹' + escapeHtml(p.pkg) + ' — ' + escapeHtml(p.userName || p.mobile) + '</b><span class="status-badge ' + stClass + '">' + escapeHtml(p.status) + '</span></div><div class="tx-meta">UTR: <b>' + escapeHtml(p.utr || "-") + '</b></div>' + (stLow === "pending" ? '<div class="wdr-admin-actions"><button class="btn-sm btn-approve" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmPackageRequest(\'' + escapeHtml(p.id) + '\', \'APPROVED\', \'' + escapeHtml(p.pkg) + '\', \'' + escapeHtml(p.userName || p.mobile) + '\')">Approve</button><button class="btn-sm btn-reject" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmPackageRequest(\'' + escapeHtml(p.id) + '\', \'REJECTED\', \'' + escapeHtml(p.pkg) + '\', \'' + escapeHtml(p.userName || p.mobile) + '\')">Reject</button></div>' : '') + '</div>'; }).join("");
+      box.innerHTML = list.map(p => {
+        const stLow = String(p.status || "Pending").toLowerCase(), stClass = stLow === "pending" ? "st-pending" : (["failed", "rejected"].includes(stLow) ? "st-rejected" : "st-approved");
+        const utrVal = String(p.utr || "-");
+        const utrCopyBtn = (utrVal && utrVal !== "-") ? (' <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'UTR\', \'' + escapeHtml(utrVal) + '\')"><i class="fas fa-copy"></i> Copy</button>') : '';
+        return '<div class="wdr-admin-card"><div style="display:flex;justify-content:space-between;"><b>₹' + escapeHtml(p.pkg) + ' — ' + escapeHtml(p.userName || p.mobile) + '</b><span class="status-badge ' + stClass + '">' + escapeHtml(p.status) + '</span></div><div class="tx-meta id-copy-row" style="justify-content:flex-start;">UTR: <b>' + escapeHtml(utrVal) + '</b>' + utrCopyBtn + '</div>' + (stLow === "pending" ? '<div class="wdr-admin-actions"><button class="btn-sm btn-approve" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmPackageRequest(\'' + escapeHtml(p.id) + '\', \'APPROVED\', \'' + escapeHtml(p.pkg) + '\', \'' + escapeHtml(p.userName || p.mobile) + '\')">Approve</button><button class="btn-sm btn-reject" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmPackageRequest(\'' + escapeHtml(p.id) + '\', \'REJECTED\', \'' + escapeHtml(p.pkg) + '\', \'' + escapeHtml(p.userName || p.mobile) + '\')">Reject</button></div>' : '') + '</div>';
+      }).join("");
     }
     function confirmPackageRequest(entryId, decision, pkg, userLabel) {
       if (adminActionBusy) return; const isApprove = decision === "APPROVED";
@@ -2820,7 +2647,11 @@
       const q = (document.getElementById("wdrRequestSearchInput")?.value || "").trim().toLowerCase(), qDigits = q.replace(/\D/g, "");
       const list = (Array.isArray(listOverride) ? listOverride : (state.adminWithdrawals || [])).filter(w => !q || String(w.transactionId || "").toLowerCase().includes(q) || String(w.mobile || "").toLowerCase().includes(q) || (qDigits && String(w.mobile || "").includes(qDigits)));
       if (!list.length) { box.innerHTML = '<div class="empty-state">No withdrawal requests.</div>'; return; }
-      box.innerHTML = list.map(w => '<div class="wdr-admin-card"><b>' + escapeHtml(w.userName) + ' (' + escapeHtml(w.mobile) + ')</b><div class="tx-meta">Req: <b>' + fmtRs(w.amount) + '</b> | Net: <b>' + fmtRs(w.netAmount) + '</b></div>' + (w.status === "Pending" ? '<div class="wdr-admin-actions"><button class="btn-sm btn-approve" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmWithdrawal(\'' + escapeHtml(w.transactionId) + '\', \'APPROVED\', \'' + escapeHtml(w.userName) + '\', \'' + escapeHtml(fmtRs(w.netAmount)) + '\')">Approve</button><button class="btn-sm btn-reject" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmWithdrawal(\'' + escapeHtml(w.transactionId) + '\', \'REJECTED\', \'' + escapeHtml(w.userName) + '\', \'' + escapeHtml(fmtRs(w.netAmount)) + '\')">Reject</button></div>' : '') + '</div>').join("");
+      box.innerHTML = list.map(w => {
+        const txIdVal = String(w.transactionId || "-");
+        const txCopyBtn = (txIdVal && txIdVal !== "-") ? (' <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'Transaction ID\', \'' + escapeHtml(txIdVal) + '\')"><i class="fas fa-copy"></i> Copy</button>') : '';
+        return '<div class="wdr-admin-card"><b>' + escapeHtml(w.userName) + ' (' + escapeHtml(w.mobile) + ')</b><div class="tx-meta id-copy-row" style="justify-content:flex-start;">Txn ID: <b>' + escapeHtml(txIdVal) + '</b>' + txCopyBtn + '</div><div class="tx-meta">Req: <b>' + fmtRs(w.amount) + '</b> | Net: <b>' + fmtRs(w.netAmount) + '</b></div>' + (w.status === "Pending" ? '<div class="wdr-admin-actions"><button class="btn-sm btn-approve" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmWithdrawal(\'' + escapeHtml(w.transactionId) + '\', \'APPROVED\', \'' + escapeHtml(w.userName) + '\', \'' + escapeHtml(fmtRs(w.netAmount)) + '\')">Approve</button><button class="btn-sm btn-reject" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmWithdrawal(\'' + escapeHtml(w.transactionId) + '\', \'REJECTED\', \'' + escapeHtml(w.userName) + '\', \'' + escapeHtml(fmtRs(w.netAmount)) + '\')">Reject</button></div>' : '') + '</div>';
+      }).join("");
     }
     function confirmWithdrawal(txId, decision, userName, netLabel) {
       if (adminActionBusy) return; const isApprove = decision === "APPROVED";
