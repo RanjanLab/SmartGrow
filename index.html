@@ -1663,7 +1663,7 @@
       </div>
     </div>
 
-    <!-- Login Step 2: ONLY Password / PIN Page -->
+    <!-- Login Step 2: ONLY Password / PIN Page (No Back Button) -->
     <div id="auth-step-login" class="auth-step">
       <div class="auth-top">
         <div class="auth-brand">
@@ -2659,7 +2659,7 @@
       pendingActivationPlan: null, editingPlanId: null, allTransactions: [], selectedTransaction: null, referrals: [], lifetimeEarnedCoins: 0,
       scratchHistory: [], todayCard: null, activeScratchCard: null, scratchRevealed: false, scratchClaiming: false, bankMasked: true,
       dailyAlertInitialized: false, adminAlertInitialized: false, initialBootComplete: false,
-      prevSection: "dashboard", currentSection: "dashboard", suppressPopState: false, currentTxFilter: "ALL",
+      prevSection: "dashboard", currentSection: "dashboard", currentAuthStep: "auth-step-mobile", suppressPopState: false, currentTxFilter: "ALL",
       loaded: { dashboard: false, packages: false, transactions: false, referrals: false, rewards: false, admin: false },
       snapshots: { userSettings: "", plans: "", myPackages: "", transactions: "", referrals: "", rewards: "", adminUsers: "", adminPackages: "", adminWithdrawals: "" }
     };
@@ -2689,7 +2689,29 @@
       } catch (e) { return false; }
     }
 
-    function pushSectionHistory(sectionId) { if (!state.suppressPopState) { try { history.pushState({ sgSection: sectionId }, "", window.location.href); } catch (e) {} } }
+    /* ================= MOBILE BACK BUTTON SUPPORT ================= */
+    function pushSectionHistory(sectionId) {
+      if (!state.suppressPopState) {
+        try { history.pushState({ sgMode: "app", sgSection: sectionId }, "", window.location.href); } catch (e) {}
+      }
+    }
+    function pushAuthHistory(stepId) {
+      if (!state.suppressPopState) {
+        try { history.pushState({ sgMode: "auth", sgStep: stepId }, "", window.location.href); } catch (e) {}
+      }
+    }
+    function handleAuthHardwareBack() {
+      if (document.getElementById("customModal").classList.contains("active")) { closeModal(); pushAuthHistory(state.currentAuthStep); return true; }
+      const step = state.currentAuthStep;
+      if (step === "auth-step-google") { goToAuthStep("auth-step-mobile", true); return true; }
+      if (step === "auth-step-profile-edit") { goToAuthStep("auth-step-google", true); return true; }
+      if (step === "auth-step-set-pin") { goToAuthStep("auth-step-profile-edit", true); return true; }
+      if (step === "auth-step-confirm-pin") { goToAuthStep("auth-step-set-pin", true); return true; }
+      if (step === "auth-step-reset-pin") { goToAuthStep("auth-step-login", true); return true; }
+      if (step === "auth-step-login") { goToAuthStep("auth-step-mobile", true); return true; }
+      return false;
+    }
+
     function goBackApp() {
       if (document.getElementById("coinsInfoModal").classList.contains("active")) return closeCoinsInfoPopup();
       if (document.getElementById("scratchPopupModal").classList.contains("active")) return closeScratchPopup();
@@ -2709,12 +2731,20 @@
       if (document.getElementById("planFormModal").classList.contains("active")) { closePlanModal(); pushSectionHistory(state.currentSection); return; }
       if (document.getElementById("customModal").classList.contains("active")) { closeModal(); pushSectionHistory(state.currentSection); return; }
       if (document.getElementById("sidebar").classList.contains("active")) { toggleMenu(); pushSectionHistory(state.currentSection); return; }
-      if (state.currentSection === "admin" && state.adminToken) { pushSectionHistory("admin"); exitAdminPanel(); return; }
-      if (state.currentSection === "paymentPage") { pushSectionHistory("paymentPage"); promptLeavePaymentPage(); return; }
       if (state.appVisible) {
+        if (state.currentSection === "admin" && state.adminToken) { pushSectionHistory("admin"); exitAdminPanel(); return; }
+        if (state.currentSection === "paymentPage") { pushSectionHistory("paymentPage"); promptLeavePaymentPage(); return; }
         const fallback = state.currentSection === "transactionDetail" ? "transactions" : (state.currentSection === "coinHistory" ? "rewards" : (state.prevSection || "dashboard"));
         const target = event.state?.sgSection || (state.currentSection !== "dashboard" ? fallback : "dashboard");
         state.suppressPopState = true; navigateTo(target, false, true); state.suppressPopState = false;
+        return;
+      }
+      if (!document.getElementById("authContainer").classList.contains("hidden")) {
+        if (event.state?.sgMode === "auth" && event.state?.sgStep) {
+          goToAuthStep(event.state.sgStep, true);
+          return;
+        }
+        handleAuthHardwareBack();
       }
     });
 
@@ -2785,14 +2815,14 @@
 
     window.addEventListener("DOMContentLoaded", function() {
       updateInstallButtonsVisibility();
-      try { history.replaceState({ sgSection: "dashboard" }, "", window.location.href); } catch (e) {}
+      try { history.replaceState({ sgMode: "auth", sgStep: "auth-step-mobile", sgSection: "dashboard" }, "", window.location.href); } catch (e) {}
       document.getElementById("utrNumberInput")?.addEventListener("input", function() { this.value = this.value.replace(/\D/g, "").slice(0, 12); });
       const ref = new URLSearchParams(window.location.search).get("ref");
       if (ref) { document.getElementById("regRefInput").value = ref.trim().toUpperCase(); localStorage.setItem("smartgrow_pending_ref", ref.trim().toUpperCase()); }
       else { const savedRef = localStorage.getItem("smartgrow_pending_ref"); if (savedRef) document.getElementById("regRefInput").value = savedRef; }
       apiCall({ action: "arrival", visitorId: getVisitorId() }).then(updateStatsUI).catch(() => {});
       try { const parsed = JSON.parse(localStorage.getItem("smartgrow_session") || "null"); if (parsed?.mobile && parsed?.token) { state.session = parsed; enterAppAndLoadDashboard(); return; } } catch (e) {}
-      document.getElementById("authContainer").classList.remove("hidden"); document.getElementById("appContainer").classList.add("hidden"); state.appVisible = false; hideShimmer(); updateInstallButtonsVisibility();
+      document.getElementById("authContainer").classList.remove("hidden"); document.getElementById("appContainer").classList.add("hidden"); state.appVisible = false; state.currentAuthStep = "auth-step-mobile"; hideShimmer(); updateInstallButtonsVisibility();
     });
 
     function saveSession(mobile, token, isTempPin) { state.session = { mobile, token, isTempPin: !!isTempPin }; localStorage.setItem("smartgrow_session", JSON.stringify(state.session)); }
@@ -2805,7 +2835,7 @@
       resetLoadedCache(); localStorage.removeItem("smartgrow_session"); hideShimmer();
       document.getElementById("appContainer").classList.add("hidden"); document.getElementById("authContainer").classList.remove("hidden");
       document.getElementById("forgotPinWrap").classList.remove("show"); document.getElementById("loginPinInput").value = "";
-      goToAuthStep("auth-step-mobile"); updateInstallButtonsVisibility();
+      goToAuthStep("auth-step-mobile", true); updateInstallButtonsVisibility();
     }
 
     function updateStatsUI(data) {
@@ -2826,7 +2856,14 @@
       document.getElementById("bankApprovalCount").innerText = (state.adminUsers || []).filter(u => { const b = u.bank || {}; return !!(b.accountNumber && b.ifsc) || !!b.upi; }).length;
     }
 
-    function goToAuthStep(stepId) { document.querySelectorAll(".auth-step").forEach(el => el.classList.remove("active")); document.getElementById(stepId).classList.add("active"); updateInstallButtonsVisibility(); }
+    function goToAuthStep(stepId, fromPopState) {
+      document.querySelectorAll(".auth-step").forEach(el => el.classList.remove("active"));
+      document.getElementById(stepId).classList.add("active");
+      const changed = stepId !== state.currentAuthStep;
+      state.currentAuthStep = stepId;
+      if (changed && !fromPopState) pushAuthHistory(stepId);
+      updateInstallButtonsVisibility();
+    }
 
     async function submitCheckMobile() {
       hideErr("errMobile"); const mobile = document.getElementById("authMobileInput").value.replace(/\D/g, "").slice(0, 10);
@@ -2958,7 +2995,7 @@
       const hadCache = hydrateFromCache();
       document.getElementById("authContainer").classList.add("hidden");
       activateSectionView("dashboard");
-      if (state.session) { state.appVisible = true; document.getElementById("appContainer").classList.remove("hidden"); updateInstallButtonsVisibility(); try { history.replaceState({ sgSection: "dashboard" }, "", window.location.href); } catch (e) {} window.scrollTo({ top: 0, behavior: "auto" }); }
+      if (state.session) { state.appVisible = true; document.getElementById("appContainer").classList.remove("hidden"); updateInstallButtonsVisibility(); try { history.replaceState({ sgMode: "app", sgSection: "dashboard" }, "", window.location.href); } catch (e) {} window.scrollTo({ top: 0, behavior: "auto" }); }
       if (!hadCache || !state.plans.length) renderPlansLoadingCard();
       if (!state.initialBootComplete) {
         showShimmer();
