@@ -13,12 +13,12 @@
   <meta name="apple-mobile-web-app-title" content="SmartGrow">
   <title>SmartGrow - Smart Earning</title>
 
-  <!-- Web App Manifest for GitHub Pages + Dynamic PNG Icon Fallback -->
+  <!-- Web App Manifest from GitHub Pages Repo Root -->
   <link id="sgManifestLink" rel="manifest" href="./manifest.json">
 
-  <!-- Inline Professional Rupee SVG Favicon & Apple Touch Icon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='rg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231e3a8a'/%3E%3Cstop offset='55%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' fill='url(%23rg)'/%3E%3Ccircle cx='96' cy='96' r='60' fill='rgba(255,255,255,0.12)' stroke='%23fde047' stroke-width='6'/%3E%3Cpath d='M64 62h64M64 85h64M94 62c22 0 22 41-28 41l35 29' fill='none' stroke='%23ffffff' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link id="sgAppleIcon" rel="apple-touch-icon" href="./logo.png">
+  <!-- Uploaded PNG Logo Favicon & Apple Touch Icon -->
+  <link id="sgFavicon" rel="icon" type="image/png" sizes="192x192" href="./logo.png">
+  <link id="sgAppleIcon" rel="apple-touch-icon" sizes="192x192" href="./logo.png">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -339,14 +339,14 @@
       width: 42px;
       height: 42px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #16a34a 100%);
-      color: #fff;
+      background: #1d4ed8 url("./logo.png") center/cover no-repeat;
+      color: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 0;
       flex-shrink: 0;
+      overflow: hidden;
       box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
     }
     .auth-brand-name { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.1; }
@@ -2082,7 +2082,7 @@
     <div id="auth-step-mobile" class="auth-step active">
       <div class="auth-top">
         <div class="auth-brand">
-          <div class="auth-logo">₹</div>
+          <div class="auth-logo" aria-hidden="true">₹</div>
           <div class="auth-brand-info">
             <div class="auth-brand-name">SmartGrow</div>
             <div class="auth-brand-tag">Smart Earning</div>
@@ -2113,7 +2113,7 @@
     <div id="auth-step-google" class="auth-step">
       <div class="auth-top">
         <div class="auth-brand">
-          <div class="auth-logo">₹</div>
+          <div class="auth-logo" aria-hidden="true">₹</div>
           <div class="auth-brand-info">
             <div class="auth-brand-name">SmartGrow</div>
             <div class="auth-brand-tag">New Account Registration</div>
@@ -2216,7 +2216,7 @@
     <div id="auth-step-login" class="auth-step">
       <div class="auth-top">
         <div class="auth-brand">
-          <div class="auth-logo">₹</div>
+          <div class="auth-logo" aria-hidden="true">₹</div>
           <div class="auth-brand-info">
             <div class="auth-brand-name">SmartGrow</div>
             <div class="auth-brand-tag">Smart Earning</div>
@@ -3345,7 +3345,7 @@
         showModal({
           type: "info",
           title: "Install SmartGrow App",
-          note: "Browser menu (⋮) se Install app ya Add to Home screen tap karein — SmartGrow phone ke app list me install ho jayega."
+          note: "Purana shortcut delete karke browser menu (⋮) se Install app tap karein — SmartGrow aapke uploaded logo ke saath app list me install ho jayega."
         });
       }
     }
@@ -3366,52 +3366,15 @@
       updateInstallButtonsVisibility();
     });
 
-    (function setupRupeePngAppIconsAndManifest() {
+    (function setupUploadedLogoAndServiceWorker() {
       try {
         const logoUrl = new URL(LOGO_FILE_URL, window.location.href).href;
-
+        const fav = document.getElementById("sgFavicon");
         const appleIcon = document.getElementById("sgAppleIcon");
+        if (fav) fav.href = logoUrl;
         if (appleIcon) appleIcon.href = logoUrl;
 
-        const manifestLink = document.getElementById("sgManifestLink");
-        const fallbackManifest = {
-          id: "/SmartGrow/",
-          name: "SmartGrow",
-          short_name: "SmartGrow",
-          start_url: "/SmartGrow/",
-          scope: "/SmartGrow/",
-          display: "standalone",
-          display_override: ["standalone", "minimal-ui"],
-          orientation: "portrait",
-          background_color: "#1d4ed8",
-          theme_color: "#ffffff",
-          icons: [
-            { src: logoUrl, sizes: "192x192", type: "image/png", purpose: "any" },
-            { src: logoUrl, sizes: "512x512", type: "image/png", purpose: "maskable" }
-          ]
-        };
-
-        fetch("./manifest.json", { cache: "no-store" })
-          .then(res => {
-            if (!res.ok) throw new Error("No manifest.json");
-            return res.json();
-          })
-          .then(existing => {
-            const merged = Object.assign({}, fallbackManifest, existing, {
-              id: existing.id || "/SmartGrow/",
-              start_url: existing.start_url || "/SmartGrow/",
-              scope: existing.scope || "/SmartGrow/",
-              display: "standalone",
-              icons: Array.isArray(existing.icons) && existing.icons.length ? existing.icons : fallbackManifest.icons
-            });
-            const blob = new Blob([JSON.stringify(merged)], { type: "application/manifest+json" });
-            if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
-          })
-          .catch(() => {
-            const blob = new Blob([JSON.stringify(fallbackManifest)], { type: "application/manifest+json" });
-            if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
-          });
-
+        // Keep native ./manifest.json intact so Android installs a real PWA with ./logo.png
         if ("serviceWorker" in navigator) {
           navigator.serviceWorker.register("/SmartGrow/OneSignalSDKWorker.js", { scope: "/SmartGrow/" }).catch(() => {});
         }
