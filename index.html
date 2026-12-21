@@ -224,7 +224,7 @@
     .plans-loading-card { background: var(--sg-surface); border: 1px solid #cbd5e1; border-radius: 16px; padding: 28px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
     .plans-loading-title { font-size: 15px; font-weight: 800; color: var(--sg-ink); letter-spacing: 0.2px; }
     .nav-spinner { width: 28px; height: 28px; border: 3px solid var(--sg-blue-tint); border-top-color: var(--sg-primary); border-radius: 50%; animation: rotate 0.75s linear infinite; }
-    .action-loader-backdrop { position: fixed; inset: 0; width: 100vw; height: var(--sg-vh); background: rgba(15, 23, 42, 0.35); display: none; align-items: center; justify-content: center; z-index: 2500; padding: 20px; }
+    .action-loader-backdrop { position: fixed; inset: 0; width: 100vw; height: var(--sg-vh); background: rgba(15, 23, 42, 0.38); display: none; align-items: center; justify-content: center; z-index: 2600; padding: 20px; }
     .action-loader-backdrop.active { display: flex; }
     .action-loader-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 18px 24px; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; color: var(--sg-ink); }
 
@@ -351,109 +351,24 @@
       padding-top: 0;
       padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
     }
-    #paymentPage .page-bar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--sg-bg);
-      padding: 14px 0 10px;
-      margin-bottom: 10px;
-    }
-    #paymentPage .qr-card,
-    #paymentPage .utr-form-card {
-      flex-shrink: 0;
-    }
+    #paymentPage .page-bar { position: sticky; top: 0; z-index: 20; background: var(--sg-bg); padding: 14px 0 10px; margin-bottom: 10px; }
+    #paymentPage .qr-card, #paymentPage .utr-form-card { flex-shrink: 0; }
 
     /* Dashboard stationary top (Header + Balance Card + Popular Plans heading locked) */
-    #dashboard.section.active {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      padding-top: 14px;
-    }
-    #popularPlansSection {
-      flex: 1 1 auto;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    #dashPlansList {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 14px;
-    }
+    #dashboard.section.active { display: flex; flex-direction: column; overflow: hidden; padding-top: 14px; }
+    #popularPlansSection { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    #dashPlansList { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 14px; }
 
     /* Full-Page Transactions with sticky heading & sticky search bar (NO BORDER) */
-    #transactions.section.active {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      padding-top: 0;
-    }
-    #transactions .page-bar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--sg-bg);
-      padding: 14px 0 8px;
-      margin-bottom: 0;
-    }
-    .tx-search-sticky {
-      position: sticky;
-      top: 54px;
-      z-index: 19;
-      background: var(--sg-bg);
-      padding: 4px 0 12px;
-      flex-shrink: 0;
-    }
-    .tx-search-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 0 12px;
-    }
-    .tx-search-wrap i {
-      color: var(--sg-muted);
-      font-size: 14px;
-      margin-right: 8px;
-    }
-    .tx-search-wrap input {
-      width: 100%;
-      border: none;
-      outline: none;
-      background: transparent;
-      padding: 12px 26px 12px 0;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--sg-ink);
-    }
-    .tx-search-clear {
-      position: absolute;
-      right: 10px;
-      background: none;
-      border: none;
-      color: var(--sg-muted);
-      font-size: 14px;
-      cursor: pointer;
-      padding: 4px;
-    }
-    #transactions .panel-card {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      margin-bottom: 0;
-      border: none !important;
-      background: var(--sg-surface);
-    }
-    #transactions .tx-item {
-      border-bottom: none !important;
-    }
+    #transactions.section.active { display: flex; flex-direction: column; overflow: hidden; padding-top: 0; }
+    #transactions .page-bar { position: sticky; top: 0; z-index: 20; background: var(--sg-bg); padding: 14px 0 8px; margin-bottom: 0; }
+    .tx-search-sticky { position: sticky; top: 54px; z-index: 19; background: var(--sg-bg); padding: 4px 0 12px; flex-shrink: 0; }
+    .tx-search-wrap { position: relative; display: flex; align-items: center; background: #ffffff; border-radius: 12px; padding: 0 12px; }
+    .tx-search-wrap i { color: var(--sg-muted); font-size: 14px; margin-right: 8px; }
+    .tx-search-wrap input { width: 100%; border: none; outline: none; background: transparent; padding: 12px 26px 12px 0; font-size: 14px; font-weight: 600; color: var(--sg-ink); }
+    .tx-search-clear { position: absolute; right: 10px; background: none; border: none; color: var(--sg-muted); font-size: 14px; cursor: pointer; padding: 4px; }
+    #transactions .panel-card { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-bottom: 0; border: none !important; background: var(--sg-surface); }
+    #transactions .tx-item { border-bottom: none !important; }
 
     .temp-pin-banner { background: var(--sg-red-bg); border: 1px solid #fecaca; color: var(--sg-red); padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-top: 10px; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
 
@@ -708,7 +623,8 @@
     .error { background-color: var(--sg-red-bg); color: var(--sg-red); }
     .wdr-admin-card { border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; margin-bottom: 10px; background: var(--sg-surface); }
     .wdr-admin-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .btn-sm { padding: 7px 14px; border-radius: 8px; border: none; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-sm { padding: 7px 14px; border-radius: 8px; border: none; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn-sm:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-approve { background: var(--sg-accent); color: #fff; }
     .btn-reject { background: var(--sg-red); color: #fff; }
     .btn-edit { background: var(--sg-primary); color: #fff; }
@@ -1534,7 +1450,6 @@
             <button type="button" class="admin-nav-btn" id="anav-withdrawals" onclick="switchAdminTab('withdrawals')"><i class="fas fa-money-bill-transfer"></i> Withdrawals</button>
             <button type="button" class="admin-nav-btn" id="anav-banks" onclick="switchAdminTab('banks')"><i class="fas fa-university"></i> Bank Requests</button>
             <button type="button" class="admin-nav-btn" id="anav-plans" onclick="switchAdminTab('plans')"><i class="fas fa-layer-group"></i> Plans</button>
-            <button type="button" class="admin-nav-btn" id="anav-notify" onclick="switchAdminTab('notify')"><i class="fas fa-bell"></i> Notification</button>
             <button type="button" class="admin-nav-btn" id="anav-settings" onclick="switchAdminTab('settings')"><i class="fas fa-sliders"></i> Settings</button>
           </div>
 
@@ -1542,11 +1457,15 @@
             <div class="cards">
               <div class="card clickable-stat" onclick="switchAdminTab('users')" role="button" tabindex="0"><h3>Registered Users</h3><p id="registeredUsersCount">-</p></div>
               <div class="card clickable-stat" onclick="switchAdminTab('users')" role="button" tabindex="0"><h3>Active Subscribers</h3><p id="activeSubscribersCount">-</p></div>
-              <div class="card clickable-stat" onclick="switchAdminTab('notify')" role="button" tabindex="0"><h3>Notifications Sent</h3><p id="sentCount">-</p></div>
+              <div class="card clickable-stat" onclick="openNotifPopup()" role="button" tabindex="0"><h3>Notifications Sent</h3><p id="sentCount">-</p></div>
               <div class="card clickable-stat" onclick="switchAdminTab('packages')" role="button" tabindex="0"><h3>Package Approval</h3><p id="pkgApprovalCount">0</p></div>
               <div class="card clickable-stat" onclick="switchAdminTab('withdrawals')" role="button" tabindex="0"><h3>Withdrawal Approval</h3><p id="wdrApprovalCount">0</p></div>
               <div class="card clickable-stat" onclick="switchAdminTab('banks')" role="button" tabindex="0"><h3>Bank Approval</h3><p id="bankApprovalCount">0</p></div>
             </div>
+            <div id="status"></div>
+            <button type="button" class="btn-send" id="btnOpenNotifModal" onclick="openNotifPopup()">
+              <i class="fas fa-paper-plane"></i> Send Notification
+            </button>
           </div>
 
           <div id="atab-users" class="admin-tab-pane">
@@ -1603,18 +1522,6 @@
             </div>
           </div>
 
-          <div id="atab-notify" class="admin-tab-pane">
-            <h2 style="font-size:17px;margin-bottom:10px;">Send Notification</h2>
-            <div class="admin-box">
-              <form id="notifForm" onsubmit="sendMessage(event)">
-                <div class="form-group"><label for="title">Notification Title</label><input type="text" id="title" placeholder="e.g., New Update!" required></div>
-                <div class="form-group"><label for="message">Message</label><textarea id="message" rows="4" placeholder="Write the message to send to all users..." required></textarea></div>
-                <button type="submit" class="btn-send" id="sendBtn"><i class="fas fa-paper-plane"></i> Send to All Users</button>
-              </form>
-              <div id="status"></div>
-            </div>
-          </div>
-
           <div id="atab-settings" class="admin-tab-pane">
             <h2 style="font-size:17px;margin-bottom:10px;">App &amp; Admin Settings</h2>
             <div class="admin-box">
@@ -1655,6 +1562,31 @@
     <div class="action-loader-box">
       <div class="nav-spinner" style="width:24px;height:24px;border-width:3px;"></div>
       <span id="actionLoaderText">Please wait...</span>
+    </div>
+  </div>
+
+  <!-- Admin Send Notification Pop-up Window -->
+  <div class="modal-backdrop" id="notifModal">
+    <div class="modal-box" style="text-align:center;">
+      <button type="button" class="modal-close-x" id="btnCloseNotifModal" onclick="closeNotifPopup()" aria-label="Close"><i class="fas fa-times"></i></button>
+      <div class="modal-title" style="text-align:center;margin-bottom:14px;">Send Notification</div>
+      <form id="notifForm" onsubmit="sendMessage(event)">
+        <div class="form-group">
+          <label for="title">Notification Title</label>
+          <input type="text" id="title" placeholder="e.g., New Update!" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="Write the message to send to all users..." required></textarea>
+        </div>
+        <div id="errNotifModal" class="inline-err" style="margin-bottom:10px;"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="btnCancelNotif" onclick="closeNotifPopup()">Cancel</button>
+          <button type="submit" class="btn-send" id="sendBtn" style="width:auto;flex:1;">
+            <i class="fas fa-paper-plane"></i> Send
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1753,6 +1685,7 @@
     const GOOGLE_CLIENT_ID = "897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com";
 
     let toastTimer = null, adminPollTimer = null, userPollTimer = null, silentSyncInFlight = false, shimmerHideTimer = null;
+    let adminActionBusy = false, notifSending = false;
     const sectionSpinnerTimers = {};
 
     (function setupViewportKeyboardHandler() {
@@ -2046,6 +1979,7 @@
     }
 
     function goBackApp() {
+      if (document.getElementById("notifModal").classList.contains("active")) return closeNotifPopup();
       if (document.getElementById("coinsInfoModal").classList.contains("active")) return closeCoinsInfoPopup();
       if (document.getElementById("scratchPopupModal").classList.contains("active")) return closeScratchPopup();
       if (document.getElementById("planFormModal").classList.contains("active")) return closePlanModal();
@@ -2063,6 +1997,7 @@
     }
 
     window.addEventListener("popstate", event => {
+      if (document.getElementById("notifModal").classList.contains("active")) { closeNotifPopup(); return; }
       if (document.getElementById("coinsInfoModal").classList.contains("active")) { closeCoinsInfoPopup(); return; }
       if (document.getElementById("scratchPopupModal").classList.contains("active")) { closeScratchPopup(); return; }
       if (document.getElementById("planFormModal").classList.contains("active")) { closePlanModal(); return; }
@@ -2890,9 +2825,38 @@
       const q = (document.getElementById("pkgRequestSearchInput")?.value || "").trim().toLowerCase(), qDigits = q.replace(/\D/g, "");
       const list = (Array.isArray(listOverride) ? listOverride : (state.adminPackages || [])).filter(p => !q || String(p.utr || "").toLowerCase().includes(q) || String(p.mobile || "").toLowerCase().includes(q) || (qDigits && String(p.mobile || "").includes(qDigits)));
       if (!list.length) { box.innerHTML = '<div class="empty-state">No package requests.</div>'; return; }
-      box.innerHTML = list.map(p => { const stLow = String(p.status || "Pending").toLowerCase(), stClass = stLow === "pending" ? "st-pending" : (["failed", "rejected"].includes(stLow) ? "st-rejected" : "st-approved"); return '<div class="wdr-admin-card"><div style="display:flex;justify-content:space-between;"><b>₹' + escapeHtml(p.pkg) + ' — ' + escapeHtml(p.userName || p.mobile) + '</b><span class="status-badge ' + stClass + '">' + escapeHtml(p.status) + '</span></div><div class="tx-meta">UTR: <b>' + escapeHtml(p.utr || "-") + '</b></div>' + (stLow === "pending" ? '<div class="wdr-admin-actions"><button class="btn-sm btn-approve" onclick="processPackageRequest(\'' + escapeHtml(p.id) + '\', \'APPROVED\')">Approve</button><button class="btn-sm btn-reject" onclick="processPackageRequest(\'' + escapeHtml(p.id) + '\', \'REJECTED\')">Reject</button></div>' : '') + '</div>'; }).join("");
+      box.innerHTML = list.map(p => { const stLow = String(p.status || "Pending").toLowerCase(), stClass = stLow === "pending" ? "st-pending" : (["failed", "rejected"].includes(stLow) ? "st-rejected" : "st-approved"); return '<div class="wdr-admin-card"><div style="display:flex;justify-content:space-between;"><b>₹' + escapeHtml(p.pkg) + ' — ' + escapeHtml(p.userName || p.mobile) + '</b><span class="status-badge ' + stClass + '">' + escapeHtml(p.status) + '</span></div><div class="tx-meta">UTR: <b>' + escapeHtml(p.utr || "-") + '</b></div>' + (stLow === "pending" ? '<div class="wdr-admin-actions"><button class="btn-sm btn-approve" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmPackageRequest(\'' + escapeHtml(p.id) + '\', \'APPROVED\', \'' + escapeHtml(p.pkg) + '\', \'' + escapeHtml(p.userName || p.mobile) + '\')">Approve</button><button class="btn-sm btn-reject" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmPackageRequest(\'' + escapeHtml(p.id) + '\', \'REJECTED\', \'' + escapeHtml(p.pkg) + '\', \'' + escapeHtml(p.userName || p.mobile) + '\')">Reject</button></div>' : '') + '</div>'; }).join("");
     }
-    async function processPackageRequest(entryId, decision) { showActionLoader("Processing..."); try { const res = await apiCall({ action: "processPackageRequest", adminToken: state.adminToken, entryId, decision }); if (!res.success) return showModal({ type: "err", title: "Error", note: escapeHtml(res.message) }); const pkgs = res.pendingPackages || []; state.adminPackages = pkgs; state.snapshots.adminPackages = snapshotOf(pkgs); updateAdminApprovalCounts(); renderAdminPackageRequests(pkgs); showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) }); } finally { hideActionLoader(); } }
+    function confirmPackageRequest(entryId, decision, pkg, userLabel) {
+      if (adminActionBusy) return;
+      const isApprove = decision === "APPROVED";
+      showModal({
+        type: "info",
+        title: isApprove ? "Approve Package Request?" : "Reject Package Request?",
+        rows: [{ label: "User", value: userLabel || "-" }, { label: "Package", value: "₹" + (pkg || "-") }, { label: "Action", value: decision }],
+        note: isApprove ? "Accidental click se bachne ke liye confirm karein." : "Kya aap is request ko reject karna chahte hain?",
+        buttons: [
+          { label: "Cancel", className: "btn-outline" },
+          { label: isApprove ? "Confirm Approve" : "Confirm Reject", className: "btn-primary", onClick: () => processPackageRequest(entryId, decision) }
+        ]
+      });
+    }
+    async function processPackageRequest(entryId, decision) {
+      if (adminActionBusy) return;
+      adminActionBusy = true;
+      renderAdminPackageRequests();
+      showActionLoader(decision === "APPROVED" ? "Approving request..." : "Rejecting request...");
+      try {
+        const res = await apiCall({ action: "processPackageRequest", adminToken: state.adminToken, entryId, decision });
+        if (!res.success) return showModal({ type: "err", title: "Error", note: escapeHtml(res.message) });
+        const pkgs = res.pendingPackages || []; state.adminPackages = pkgs; state.snapshots.adminPackages = snapshotOf(pkgs); updateAdminApprovalCounts(); renderAdminPackageRequests(pkgs);
+        showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) });
+      } finally {
+        hideActionLoader();
+        adminActionBusy = false;
+        renderAdminPackageRequests();
+      }
+    }
 
     function renderAdminBankRequests() {
       const box = document.getElementById("adminBankRequestsList"); if (!box) return;
@@ -2921,16 +2885,106 @@
     function confirmDeletePlan(id) { showModal({ type: "info", title: "Delete Plan?", note: "Are you sure?", buttons: [{ label: "Cancel", className: "btn-outline" }, { label: "Delete", className: "btn-primary", onClick: async () => { showActionLoader("Deleting..."); try { const res = await apiCall({ action: "deletePlan", adminToken: state.adminToken, id }); if (res.success && Array.isArray(res.plans)) { state.plans = res.plans; state.snapshots.plans = snapshotOf(res.plans); renderAdminPlansList(); renderDashboardPlans(); persistCache(); } } finally { hideActionLoader(); } } }] }); }
     async function movePlanPosition(id, dir) { const idx = state.plans.findIndex(p => String(p.id) === String(id)); if (idx === -1) return; const t = dir === "top" ? 0 : (dir === "up" ? Math.max(0, idx - 1) : (dir === "down" ? Math.min(state.plans.length - 1, idx + 1) : state.plans.length - 1)); if (t === idx) return; const [m] = state.plans.splice(idx, 1); state.plans.splice(t, 0, m); state.snapshots.plans = snapshotOf(state.plans); renderAdminPlansList(); renderDashboardPlans(); persistCache(); try { await apiCall({ action: "reorderPlans", adminToken: state.adminToken, orderedIds: state.plans.map(p => p.id) }); } catch (e) {} }
 
-    function sendMessage(e) { e.preventDefault(); const btn = document.getElementById("sendBtn"), st = document.getElementById("status"); btn.disabled = true; st.style.display = "none"; apiCall({ action: "sendNotification", adminToken: state.adminToken, title: document.getElementById("title").value.trim(), message: document.getElementById("message").value.trim() }).then(r => { st.style.display = "block"; st.className = r.success ? "success" : "error"; st.innerText = r.message; if (r.success) { document.getElementById("notifForm").reset(); updateStatsUI(r); } }).finally(() => btn.disabled = false); }
+    function openNotifPopup() {
+      if (notifSending) return;
+      hideErr("errNotifModal");
+      document.getElementById("notifModal").classList.add("active");
+      setTimeout(() => document.getElementById("title")?.focus(), 120);
+    }
+    function closeNotifPopup() {
+      if (notifSending) return;
+      document.getElementById("notifModal").classList.remove("active");
+    }
+    function sendMessage(e) {
+      e.preventDefault();
+      if (notifSending) return;
+      hideErr("errNotifModal");
+      const titleVal = document.getElementById("title").value.trim();
+      const msgVal = document.getElementById("message").value.trim();
+      if (!titleVal || !msgVal) return showErr("errNotifModal", "Title aur Message dono zaroori hain.");
+
+      const btn = document.getElementById("sendBtn");
+      const cancelBtn = document.getElementById("btnCancelNotif");
+      const closeBtn = document.getElementById("btnCloseNotifModal");
+      const st = document.getElementById("status");
+
+      notifSending = true;
+      btn.disabled = true;
+      if (cancelBtn) cancelBtn.disabled = true;
+      if (closeBtn) closeBtn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      st.style.display = "none";
+      showActionLoader("Sending notification...");
+
+      apiCall({ action: "sendNotification", adminToken: state.adminToken, title: titleVal, message: msgVal })
+        .then(r => {
+          st.style.display = "block";
+          st.className = r.success ? "success" : "error";
+          st.innerText = r.message || (r.success ? "Notification sent!" : "Failed to send.");
+          if (r.success) {
+            document.getElementById("notifForm").reset();
+            updateStatsUI(r);
+            notifSending = false;
+            closeNotifPopup();
+            showModal({ type: "ok", title: "Notification Sent!", note: escapeHtml(r.message || "Broadcast delivered.") });
+          } else {
+            showErr("errNotifModal", r.message || "Failed to send.");
+          }
+        })
+        .catch(err => {
+          st.style.display = "block";
+          st.className = "error";
+          st.innerText = err.message || "Network error.";
+          showErr("errNotifModal", err.message || "Network error.");
+        })
+        .finally(() => {
+          hideActionLoader();
+          notifSending = false;
+          btn.disabled = false;
+          if (cancelBtn) cancelBtn.disabled = false;
+          if (closeBtn) closeBtn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send';
+        });
+    }
     async function loadAdminData() { if (!state.adminToken) return; try { const res = await apiCall({ action: "getAdminData", adminToken: state.adminToken, oneSignalId: getCurrentOneSignalId() }); if (res.success) { applyAdminResponse(res, !state.loaded.admin); state.loaded.admin = true; } } catch (e) {} }
     function renderAdminWithdrawals(listOverride) {
       const box = document.getElementById("adminWithdrawalsList"); if (!box) return;
       const q = (document.getElementById("wdrRequestSearchInput")?.value || "").trim().toLowerCase(), qDigits = q.replace(/\D/g, "");
       const list = (Array.isArray(listOverride) ? listOverride : (state.adminWithdrawals || [])).filter(w => !q || String(w.transactionId || "").toLowerCase().includes(q) || String(w.mobile || "").toLowerCase().includes(q) || (qDigits && String(w.mobile || "").includes(qDigits)));
       if (!list.length) { box.innerHTML = '<div class="empty-state">No withdrawal requests.</div>'; return; }
-      box.innerHTML = list.map(w => '<div class="wdr-admin-card"><b>' + escapeHtml(w.userName) + ' (' + escapeHtml(w.mobile) + ')</b><div class="tx-meta">Req: <b>' + fmtRs(w.amount) + '</b> | Net: <b>' + fmtRs(w.netAmount) + '</b></div>' + (w.status === "Pending" ? '<div class="wdr-admin-actions"><button class="btn-sm btn-approve" onclick="processWithdrawal(\'' + escapeHtml(w.transactionId) + '\', \'APPROVED\')">Approve</button><button class="btn-sm btn-reject" onclick="processWithdrawal(\'' + escapeHtml(w.transactionId) + '\', \'REJECTED\')">Reject</button></div>' : '') + '</div>').join("");
+      box.innerHTML = list.map(w => '<div class="wdr-admin-card"><b>' + escapeHtml(w.userName) + ' (' + escapeHtml(w.mobile) + ')</b><div class="tx-meta">Req: <b>' + fmtRs(w.amount) + '</b> | Net: <b>' + fmtRs(w.netAmount) + '</b></div>' + (w.status === "Pending" ? '<div class="wdr-admin-actions"><button class="btn-sm btn-approve" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmWithdrawal(\'' + escapeHtml(w.transactionId) + '\', \'APPROVED\', \'' + escapeHtml(w.userName) + '\', \'' + escapeHtml(fmtRs(w.netAmount)) + '\')">Approve</button><button class="btn-sm btn-reject" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmWithdrawal(\'' + escapeHtml(w.transactionId) + '\', \'REJECTED\', \'' + escapeHtml(w.userName) + '\', \'' + escapeHtml(fmtRs(w.netAmount)) + '\')">Reject</button></div>' : '') + '</div>').join("");
     }
-    async function processWithdrawal(txId, decision) { showActionLoader("Processing..."); try { const res = await apiCall({ action: "processWithdrawal", adminToken: state.adminToken, transactionId: txId, decision }); if (res.success) { const wdrs = res.withdrawals || []; state.adminWithdrawals = wdrs; state.snapshots.adminWithdrawals = snapshotOf(wdrs); updateAdminApprovalCounts(); renderAdminWithdrawals(wdrs); showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) }); } } finally { hideActionLoader(); } }
+    function confirmWithdrawal(txId, decision, userName, netLabel) {
+      if (adminActionBusy) return;
+      const isApprove = decision === "APPROVED";
+      showModal({
+        type: "info",
+        title: isApprove ? "Approve Withdrawal?" : "Reject Withdrawal?",
+        rows: [{ label: "User", value: userName || "-" }, { label: "Net Amount", value: netLabel || "-" }, { label: "Txn ID", value: txId }],
+        note: isApprove ? "Accidental click se bachne ke liye confirm karein." : "Kya aap is withdrawal ko reject karna chahte hain?",
+        buttons: [
+          { label: "Cancel", className: "btn-outline" },
+          { label: isApprove ? "Confirm Approve" : "Confirm Reject", className: "btn-primary", onClick: () => processWithdrawal(txId, decision) }
+        ]
+      });
+    }
+    async function processWithdrawal(txId, decision) {
+      if (adminActionBusy) return;
+      adminActionBusy = true;
+      renderAdminWithdrawals();
+      showActionLoader(decision === "APPROVED" ? "Approving withdrawal..." : "Rejecting withdrawal...");
+      try {
+        const res = await apiCall({ action: "processWithdrawal", adminToken: state.adminToken, transactionId: txId, decision });
+        if (res.success) {
+          const wdrs = res.withdrawals || []; state.adminWithdrawals = wdrs; state.snapshots.adminWithdrawals = snapshotOf(wdrs); updateAdminApprovalCounts(); renderAdminWithdrawals(wdrs);
+          showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) });
+        }
+      } finally {
+        hideActionLoader();
+        adminActionBusy = false;
+        renderAdminWithdrawals();
+      }
+    }
   </script>
 </body>
 </html>
