@@ -115,6 +115,7 @@
       --sg-accent: #16a34a;
       --sg-border: #cbd5e1;
       --sg-card-grad: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      --sg-kb-offset: 0px;
     }
     * {
       margin: 0;
@@ -334,7 +335,7 @@
       color: #0f172a;
     }
 
-    /* ================= AUTH SCREENS ================= */
+    /* ================= AUTH SCREENS (KEYBOARD-SAFE) ================= */
     #authContainer {
       min-height: calc(100dvh - env(safe-area-inset-bottom, 0px));
       background: #ffffff;
@@ -348,15 +349,16 @@
       display: none;
       flex-direction: column;
       min-height: calc(100dvh - env(safe-area-inset-bottom, 0px));
-      padding: calc(28px + env(safe-area-inset-top, 0px)) 22px 24px;
+      padding: calc(24px + env(safe-area-inset-top, 0px)) 22px calc(20px + var(--sg-kb-offset, 0px));
+      transition: padding-bottom 0.16s ease-out;
     }
     .auth-step.active { display: flex; }
-    .auth-top { flex: 1; }
+    .auth-top { flex: 1; overflow-y: auto; }
     .auth-brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .auth-brand-info { flex: 1; min-width: 0; }
     .auth-logo {
@@ -394,7 +396,7 @@
     .auth-download-btn:active { transform: scale(0.94); background: #dbeafe; }
 
     .auth-heading { font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
-    .auth-sub { font-size: 14px; color: #475569; margin-bottom: 24px; line-height: 1.45; }
+    .auth-sub { font-size: 14px; color: #475569; margin-bottom: 20px; line-height: 1.45; }
     .locked-mobile-chip {
       display: flex;
       align-items: center;
@@ -403,7 +405,7 @@
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       padding: 12px 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .locked-mobile-chip .num { font-size: 16px; font-weight: 800; color: #0f172a; }
     .link-btn {
@@ -450,7 +452,17 @@
     .inline-hint.err { color: #dc2626; }
     .forgot-pin-wrap { margin-top: 10px; text-align: right; display: none; }
     .forgot-pin-wrap.show { display: block; }
-    .auth-bottom { padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .auth-bottom {
+      position: sticky;
+      bottom: 0;
+      background: #ffffff;
+      padding-top: 14px;
+      padding-bottom: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 10;
+    }
     .btn-primary {
       width: 100%;
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
@@ -1500,6 +1512,7 @@
 
   <!-- ================= AUTH FLOW ================= -->
   <div id="authContainer" class="hidden">
+    <!-- Step 1: Mobile Number -->
     <div id="auth-step-mobile" class="auth-step active">
       <div class="auth-top">
         <div class="auth-brand">
@@ -1530,6 +1543,7 @@
       </div>
     </div>
 
+    <!-- Registration Step A: Continue with Google -->
     <div id="auth-step-google" class="auth-step">
       <div class="auth-top">
         <div class="auth-brand">
@@ -1565,6 +1579,7 @@
       </div>
     </div>
 
+    <!-- Registration Step B: Profile Details -->
     <div id="auth-step-profile-edit" class="auth-step">
       <div class="auth-top">
         <h1 class="auth-heading">Confirm Your Details</h1>
@@ -1600,29 +1615,23 @@
       </div>
     </div>
 
+    <!-- Registration Step C: Set Password / 6-Digit PIN (Separate Page) -->
     <div id="auth-step-set-pin" class="auth-step">
       <div class="auth-top">
-        <h1 class="auth-heading">Set 6-Digit PIN</h1>
-        <p class="auth-sub">Create a 6-digit numeric PIN to secure your SmartGrow account.</p>
+        <h1 class="auth-heading">Set Password</h1>
+        <p class="auth-sub">Create a 6-digit numeric PIN / Password to secure your SmartGrow account.</p>
         <div class="auth-field">
-          <label for="regPinInput">Create 6-Digit PIN</label>
+          <label for="regPinInput">Set 6-Digit PIN / Password</label>
           <div class="input-wrap">
             <input type="password" id="regPinInput" class="auth-input with-eye" inputmode="numeric" maxlength="6" placeholder="••••••">
             <button type="button" class="eye-toggle" onclick="toggleEye('regPinInput', this)"><i class="fas fa-eye"></i></button>
           </div>
         </div>
-        <div class="auth-field">
-          <label for="regConfirmPinInput">Confirm 6-Digit PIN</label>
-          <div class="input-wrap">
-            <input type="password" id="regConfirmPinInput" class="auth-input with-eye" inputmode="numeric" maxlength="6" placeholder="••••••">
-            <button type="button" class="eye-toggle" onclick="toggleEye('regConfirmPinInput', this)"><i class="fas fa-eye"></i></button>
-          </div>
-        </div>
         <div id="errRegPin" class="inline-err"></div>
       </div>
       <div class="auth-bottom">
-        <button class="btn-primary" id="btnRegisterSubmit" onclick="submitRegistration()">
-          <i class="fas fa-check-circle"></i> Register
+        <button class="btn-primary" onclick="proceedToConfirmPin()">
+          Next <i class="fas fa-arrow-right"></i>
         </button>
         <button class="btn-outline" onclick="goToAuthStep('auth-step-profile-edit')">
           <i class="fas fa-arrow-left"></i> Back
@@ -1630,6 +1639,31 @@
       </div>
     </div>
 
+    <!-- Registration Step D: Confirm Password / 6-Digit PIN (Separate Page) -->
+    <div id="auth-step-confirm-pin" class="auth-step">
+      <div class="auth-top">
+        <h1 class="auth-heading">Confirm Password</h1>
+        <p class="auth-sub">Re-enter your 6-digit PIN / Password to complete registration.</p>
+        <div class="auth-field">
+          <label for="regConfirmPinInput">Confirm 6-Digit PIN / Password</label>
+          <div class="input-wrap">
+            <input type="password" id="regConfirmPinInput" class="auth-input with-eye" inputmode="numeric" maxlength="6" placeholder="••••••">
+            <button type="button" class="eye-toggle" onclick="toggleEye('regConfirmPinInput', this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div id="errRegConfirmPin" class="inline-err"></div>
+      </div>
+      <div class="auth-bottom">
+        <button class="btn-primary" id="btnRegisterSubmit" onclick="submitRegistration()">
+          <i class="fas fa-check-circle"></i> Register
+        </button>
+        <button class="btn-outline" onclick="goToAuthStep('auth-step-set-pin')">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+    </div>
+
+    <!-- Login Step 2: ONLY Password / PIN Page -->
     <div id="auth-step-login" class="auth-step">
       <div class="auth-top">
         <div class="auth-brand">
@@ -1642,25 +1676,17 @@
             <i class="fas fa-download"></i>
           </button>
         </div>
-        <h1 class="auth-heading">Welcome Back!</h1>
-        <p class="auth-sub" id="loginWelcomeName">Enter your PIN to log in.</p>
-        <div class="locked-mobile-chip">
-          <div>
-            <div style="font-size:11px;color:#64748b;">Registered Mobile</div>
-            <div class="num" id="loginMobDisplay">+91 ----------</div>
-          </div>
-          <button class="link-btn" onclick="goToAuthStep('auth-step-mobile')">Change</button>
-        </div>
+        <h1 class="auth-heading">Enter Password</h1>
         <div class="auth-field">
-          <label for="loginPinInput">Enter PIN / Password</label>
+          <label for="loginPinInput">Password / PIN</label>
           <div class="input-wrap">
-            <input type="password" id="loginPinInput" class="auth-input with-eye" inputmode="numeric" maxlength="6" placeholder="Enter your 6-digit PIN">
+            <input type="password" id="loginPinInput" class="auth-input with-eye" inputmode="numeric" maxlength="6" placeholder="Enter your 6-digit password">
             <button type="button" class="eye-toggle" onclick="toggleEye('loginPinInput', this)"><i class="fas fa-eye"></i></button>
           </div>
           <div id="errLogin" class="inline-err"></div>
           <div id="forgotPinWrap" class="forgot-pin-wrap">
             <button type="button" class="link-btn" id="btnForgotPin" onclick="triggerForgotPin()">
-              <i class="fas fa-key"></i> Forgot PIN?
+              <i class="fas fa-key"></i> Forgot Password?
             </button>
           </div>
         </div>
@@ -1672,6 +1698,7 @@
       </div>
     </div>
 
+    <!-- Reset PIN Step -->
     <div id="auth-step-reset-pin" class="auth-step">
       <div class="auth-top">
         <h1 class="auth-heading">Set New PIN</h1>
@@ -2435,6 +2462,39 @@
     const PAYMENT_MERCHANT_NAME = "SmartGrow";
     const GOOGLE_CLIENT_ID = "897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com";
 
+    /* ================= KEYBOARD-SAFE VIEWPORT LIFT ================= */
+    (function setupKeyboardViewportLift() {
+      function updateKeyboardOffset() {
+        try {
+          const vv = window.visualViewport;
+          if (!vv) {
+            document.documentElement.style.setProperty("--sg-kb-offset", "0px");
+            return;
+          }
+          const kbHeight = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+          document.documentElement.style.setProperty("--sg-kb-offset", kbHeight > 60 ? (kbHeight + "px") : "0px");
+          const active = document.activeElement;
+          if (active && active.closest && active.closest(".auth-step.active")) {
+            setTimeout(() => {
+              try { active.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+            }, 80);
+          }
+        } catch (e) {}
+      }
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", updateKeyboardOffset);
+        window.visualViewport.addEventListener("scroll", updateKeyboardOffset);
+      }
+      window.addEventListener("focusin", e => {
+        if (e.target && e.target.closest && e.target.closest(".auth-step.active")) {
+          updateKeyboardOffset();
+        }
+      });
+      window.addEventListener("focusout", () => {
+        setTimeout(updateKeyboardOffset, 120);
+      });
+    })();
+
     let toastTimer = null, adminPollTimer = null, userPollTimer = null, silentSyncInFlight = false, shimmerHideTimer = null;
     const sectionSpinnerTimers = {};
 
@@ -2776,10 +2836,14 @@
         const res = await apiCall({ action: "checkMobile", mobile }); if (!res.success) return showErr("errMobile", res.message || "Error occurred.");
         state.tempMobile = mobile;
         if (res.registered) {
-          document.getElementById("loginMobDisplay").textContent = "+91 " + mobile;
-          document.getElementById("loginWelcomeName").textContent = (res.name ? "Hello " + res.name + "! " : "") + "Enter your PIN to log in.";
-          document.getElementById("loginPinInput").value = ""; document.getElementById("forgotPinWrap").classList.remove("show"); hideErr("errLogin"); goToAuthStep("auth-step-login");
-        } else { document.getElementById("regMobDisplay1").textContent = "+91 " + mobile; document.getElementById("regMobDisplay2").textContent = "+91 " + mobile; goToAuthStep("auth-step-google"); }
+          document.getElementById("loginPinInput").value = ""; document.getElementById("forgotPinWrap").classList.remove("show"); hideErr("errLogin");
+          goToAuthStep("auth-step-login");
+          setTimeout(() => document.getElementById("loginPinInput")?.focus(), 140);
+        } else {
+          document.getElementById("regMobDisplay1").textContent = "+91 " + mobile;
+          document.getElementById("regMobDisplay2").textContent = "+91 " + mobile;
+          goToAuthStep("auth-step-google");
+        }
       } catch (e) { showErr("errMobile", "Network error: " + e.message); }
       finally { btn.disabled = false; btn.innerHTML = 'Next <i class="fas fa-arrow-right"></i>'; }
     }
@@ -2808,28 +2872,41 @@
       const name = document.getElementById("regNameInput").value.trim(), email = document.getElementById("regEmailInput").value.trim();
       if (name.length < 2) return showErr("errRegDetails", "Please enter your full name.");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr("errRegDetails", "Please enter a valid email address.");
+      document.getElementById("regPinInput").value = "";
+      hideErr("errRegPin");
       goToAuthStep("auth-step-set-pin");
+      setTimeout(() => document.getElementById("regPinInput")?.focus(), 140);
+    }
+
+    function proceedToConfirmPin() {
+      hideErr("errRegPin");
+      const pin = document.getElementById("regPinInput").value.trim();
+      if (!/^\d{6}$/.test(pin)) return showErr("errRegPin", "PIN / Password must be a 6-digit number.");
+      document.getElementById("regConfirmPinInput").value = "";
+      hideErr("errRegConfirmPin");
+      goToAuthStep("auth-step-confirm-pin");
+      setTimeout(() => document.getElementById("regConfirmPinInput")?.focus(), 140);
     }
 
     async function submitRegistration() {
-      hideErr("errRegPin");
+      hideErr("errRegConfirmPin");
       const pin = document.getElementById("regPinInput").value.trim(), confirmPin = document.getElementById("regConfirmPinInput").value.trim();
-      if (!/^\d{6}$/.test(pin)) return showErr("errRegPin", "PIN must be a 6-digit number.");
-      if (pin !== confirmPin) return showErr("errRegPin", "Both PINs do not match.");
+      if (!/^\d{6}$/.test(pin)) return showErr("errRegConfirmPin", "PIN must be a 6-digit number.");
+      if (pin !== confirmPin) return showErr("errRegConfirmPin", "Both passwords / PINs do not match.");
       const btn = document.getElementById("btnRegisterSubmit"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Registering...';
       try {
         const res = await apiCall({ action: "register", mobile: state.tempMobile, name: document.getElementById("regNameInput").value.trim(), email: document.getElementById("regEmailInput").value.trim(), pin, referralCode: document.getElementById("regRefInput").value.trim().toUpperCase(), oneSignalId: getCurrentOneSignalId() });
-        if (!res.success) return showErr("errRegPin", res.message || "Registration failed.");
+        if (!res.success) return showErr("errRegConfirmPin", res.message || "Registration failed.");
         localStorage.removeItem("smartgrow_pending_ref"); resetLoadedCache(); saveSession(res.user.mobile, res.token, false); state.user = res.user;
         if (res.settings) state.settings = Object.assign({}, state.settings, res.settings);
         if (res.stats) updateStatsUI(res.stats); persistCache();
         showModal({ type: "ok", title: "Registration Successful!", rows: [{ label: "Name", value: res.user.name }, { label: "Mobile", value: "+91 " + res.user.mobile }], note: "Welcome to SmartGrow!", buttons: [{ label: "Open Dashboard", className: "btn-primary", onClick: enterAppAndLoadDashboard }] });
-      } catch (e) { showErr("errRegPin", "Error: " + e.message); }
+      } catch (e) { showErr("errRegConfirmPin", "Error: " + e.message); }
       finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-check-circle"></i> Register'; }
     }
 
     async function submitLogin() {
-      hideErr("errLogin"); const pin = document.getElementById("loginPinInput").value.trim(); if (!pin) return showErr("errLogin", "Please enter your PIN.");
+      hideErr("errLogin"); const pin = document.getElementById("loginPinInput").value.trim(); if (!pin) return showErr("errLogin", "Please enter your password / PIN.");
       const btn = document.getElementById("btnLoginSubmit"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
       try {
         const res = await apiCall({ action: "login", mobile: state.tempMobile, pin, oneSignalId: getCurrentOneSignalId() });
@@ -2848,7 +2925,7 @@
         document.getElementById("resetEmailInfo").innerHTML = "A 6-digit Reset Code / Temporary PIN has been sent to <b>" + escapeHtml(res.maskedEmail) + "</b>.";
         document.getElementById("resetOtpInput").value = ""; document.getElementById("resetNewPinInput").value = ""; document.getElementById("resetConfirmPinInput").value = ""; hideErr("errResetPin"); goToAuthStep("auth-step-reset-pin");
       } catch (e) { showModal({ type: "err", title: "Error", note: escapeHtml(e.message) }); }
-      finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-key"></i> Forgot PIN?'; }
+      finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-key"></i> Forgot Password?'; }
     }
 
     async function submitResetPin() {
