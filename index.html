@@ -1464,7 +1464,7 @@
     const GOOGLE_CLIENT_ID = "897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com";
 
     let toastTimer = null, toastRafId = null, adminPollTimer = null, userPollTimer = null, silentSyncInFlight = false, shimmerHideTimer = null;
-    let adminActionBusy = false, notifSending = false, hiddenResetTimer = null;
+    let adminActionBusy = false, notifSending = false;
     const sectionSpinnerTimers = {};
 
     // Block general text copy/cut/contextmenu while keeping inputs & explicit Copy buttons working
@@ -1499,7 +1499,6 @@
 
     function getLastSectionKey(mobile) { return mobile ? ("smartgrow_last_section_" + mobile) : "smartgrow_last_section_guest"; }
     function getPendingPlanKey(mobile) { return mobile ? ("smartgrow_pending_plan_" + mobile) : ""; }
-    const SESSION_LIVE_KEY = "sg_active_tab_session";
 
     function hasValidPendingPlan(mobile) {
       if (!mobile) return false;
@@ -1507,23 +1506,6 @@
         const plan = JSON.parse(localStorage.getItem(getPendingPlanKey(mobile)) || "null");
         return !!(plan && Number(plan.pkg) > 0);
       } catch (e) { return false; }
-    }
-
-    function markSessionLive() {
-      try { sessionStorage.setItem(SESSION_LIVE_KEY, "1"); } catch (e) {}
-    }
-    function wasAppDismissedFromBackground() {
-      try { return sessionStorage.getItem(SESSION_LIVE_KEY) !== "1"; } catch (e) { return false; }
-    }
-    function resetSavedSectionToDashboard(mobile) {
-      const m = mobile || state?.session?.mobile || "";
-      try {
-        if (m) {
-          localStorage.setItem(getLastSectionKey(m), "dashboard");
-          localStorage.removeItem(getPendingPlanKey(m));
-        }
-        localStorage.setItem(getLastSectionKey(""), "dashboard");
-      } catch (e) {}
     }
 
     function persistLastSection(sectionId) {
@@ -1544,7 +1526,6 @@
     }
 
     function readSavedSection(mobile) {
-      if (wasAppDismissedFromBackground()) return "dashboard";
       try {
         const raw = String(localStorage.getItem(getLastSectionKey(mobile)) || "").trim();
         if (!VALID_APP_SECTIONS.includes(raw)) return "dashboard";
@@ -1559,31 +1540,6 @@
       if (!VALID_AUTH_STEPS.includes(stepId)) return;
       try { localStorage.setItem("smartgrow_last_auth_step", stepId); } catch (e) {}
     }
-
-    // Track background removal / app close so re-opening after removal opens Dashboard
-    function armBackgroundRemovalReset() {
-      const m = state?.session?.mobile || "";
-      if (!m) return;
-      if (hiddenResetTimer) { clearTimeout(hiddenResetTimer); hiddenResetTimer = null; }
-      hiddenResetTimer = setTimeout(() => {
-        resetSavedSectionToDashboard(m);
-        try { sessionStorage.removeItem(SESSION_LIVE_KEY); } catch (e) {}
-      }, 2500);
-    }
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        armBackgroundRemovalReset();
-      } else {
-        if (hiddenResetTimer) { clearTimeout(hiddenResetTimer); hiddenResetTimer = null; }
-        markSessionLive();
-        if (state?.session?.mobile && state.currentSection) persistLastSection(state.currentSection);
-        (state.adminToken && state.currentSection === "admin" ? loadAdminData() : runSilentBackgroundSync());
-      }
-    });
-    window.addEventListener("pagehide", () => {
-      resetSavedSectionToDashboard(state?.session?.mobile || "");
-      try { sessionStorage.removeItem(SESSION_LIVE_KEY); } catch (e) {}
-    });
 
     (function setupViewportKeyboardHandler() {
       const syncViewportHeight = () => {
@@ -1719,6 +1675,7 @@
     function startAdminPolling() { stopAdminPolling(); adminPollTimer = setInterval(() => { if (!document.hidden && state.adminToken && state.currentSection === "admin") loadAdminData().catch(() => {}); }, 12000); }
     function stopAdminPolling() { if (adminPollTimer) { clearInterval(adminPollTimer); adminPollTimer = null; } }
 
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) (state.adminToken && state.currentSection === "admin" ? loadAdminData() : runSilentBackgroundSync()); });
     window.addEventListener("focus", () => { if (!document.hidden) (state.adminToken && state.currentSection === "admin" ? loadAdminData() : runSilentBackgroundSync()); });
 
     function getCurrentOneSignalId() { const id = String(window.sgOneSignalId || "").trim(); return (!id || id === "null" || id === "undefined" || id.length < 8) ? "" : id; }
@@ -1853,6 +1810,7 @@
       if (state.currentSection === "coinHistory") { state.suppressPopState = true; navigateTo("rewards", false, true); state.suppressPopState = false; return; }
       if (state.currentSection === "transactionDetail") { state.suppressPopState = true; navigateTo("transactions", false, true); state.suppressPopState = false; return; }
       if (state.currentSection !== "dashboard") { state.suppressPopState = true; navigateTo("dashboard", false, true); state.suppressPopState = false; return; }
+      // Already on dashboard: allow natural browser/PWA back exit
     });
 
     function resetLoadedCache() { Object.keys(state.loaded).forEach(k => state.loaded[k] = false); Object.keys(state.snapshots).forEach(k => state.snapshots[k] = ""); state.currentTxFilter = "ALL"; state.dailyAlertInitialized = false; state.adminAlertInitialized = false; state.initialBootComplete = false; }
@@ -1920,7 +1878,7 @@
       stopAdminPolling(); stopUserBackgroundSync();
       const m = state?.session?.mobile || "";
       const cacheKey = getCacheKey(); if (cacheKey) { try { localStorage.removeItem(cacheKey); } catch (e) {} }
-      try { localStorage.removeItem(getLastSectionKey(m)); localStorage.removeItem(getPendingPlanKey(m)); localStorage.removeItem("smartgrow_last_auth_step"); sessionStorage.removeItem(SESSION_LIVE_KEY); } catch (e) {}
+      try { localStorage.removeItem(getLastSectionKey(m)); localStorage.removeItem(getPendingPlanKey(m)); localStorage.removeItem("smartgrow_last_auth_step"); } catch (e) {}
       state.session = null; state.user = null; state.adminToken = ""; state.appVisible = false; state.rewardsSummary = null; state.conversionInfo = null;
       state.plans = []; state.myPackages = []; state.adminPackages = []; state.adminWithdrawals = []; state.adminUsers = []; state.allTransactions = [];
       state.selectedTransaction = null; state.referrals = []; state.lifetimeEarnedCoins = 0; state.scratchHistory = []; state.todayCard = null; state.activeScratchCard = null; state.pendingActivationPlan = null;
@@ -2075,7 +2033,6 @@
       const hadCache = hydrateFromCache();
       let targetSection = readSavedSection(state.session?.mobile || "");
       if (targetSection === "paymentPage" && !restorePaymentPageIfSaved()) targetSection = "dashboard";
-      markSessionLive();
       document.getElementById("authContainer").classList.add("hidden");
       activateSectionView(targetSection);
       if (state.session) { state.appVisible = true; document.getElementById("appContainer").classList.remove("hidden"); updateInstallButtonsVisibility(); try { history.replaceState({ sgTag: "app", sgSection: targetSection }, "", window.location.href); } catch (e) {} window.scrollTo({ top: 0, behavior: "auto" }); }
