@@ -187,7 +187,7 @@
     .copy-id-btn:active { background: #dbeafe; transform: scale(0.95); }
     .id-copy-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 
-    /* Professional On-Screen Notification Banner (Left Logo, Top Brand + HH:mm, Heading, Message, Top-Right ×, 4s Auto-Close) */
+    /* Professional On-Screen Notification Banner */
     .sg-toast {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top, 0px));
@@ -1487,14 +1487,9 @@
     function fallbackCopyText(text, cb) {
       try {
         const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
         if (cb) cb();
       } catch (e) {}
     }
@@ -1505,14 +1500,28 @@
     function getLastSectionKey(mobile) { return mobile ? ("smartgrow_last_section_" + mobile) : "smartgrow_last_section_guest"; }
     function getPendingPlanKey(mobile) { return mobile ? ("smartgrow_pending_plan_" + mobile) : ""; }
 
+    function hasValidPendingPlan(mobile) {
+      if (!mobile) return false;
+      try {
+        const plan = JSON.parse(localStorage.getItem(getPendingPlanKey(mobile)) || "null");
+        return !!(plan && Number(plan.pkg) > 0);
+      } catch (e) { return false; }
+    }
+
     function persistLastSection(sectionId) {
       if (!VALID_APP_SECTIONS.includes(sectionId)) return;
       const m = state?.session?.mobile || "";
       try {
-        localStorage.setItem(getLastSectionKey(m), sectionId);
-        if (sectionId === "paymentPage" && state.pendingActivationPlan && m) {
-          localStorage.setItem(getPendingPlanKey(m), JSON.stringify(state.pendingActivationPlan));
+        if (sectionId === "paymentPage") {
+          if (state.pendingActivationPlan && Number(state.pendingActivationPlan.pkg) > 0 && m) {
+            localStorage.setItem(getPendingPlanKey(m), JSON.stringify(state.pendingActivationPlan));
+            localStorage.setItem(getLastSectionKey(m), "paymentPage");
+          } else {
+            localStorage.setItem(getLastSectionKey(m), "dashboard");
+          }
+          return;
         }
+        localStorage.setItem(getLastSectionKey(m), sectionId);
       } catch (e) {}
     }
 
@@ -1521,6 +1530,7 @@
         const raw = String(localStorage.getItem(getLastSectionKey(mobile)) || "").trim();
         if (!VALID_APP_SECTIONS.includes(raw)) return "dashboard";
         if (raw === "admin") return "dashboard";
+        if (raw === "paymentPage" && !hasValidPendingPlan(mobile)) return "dashboard";
         if (raw === "transactionDetail" && !state.selectedTransaction) return "transactions";
         return raw;
       } catch (e) { return "dashboard"; }
@@ -1530,6 +1540,17 @@
       if (!VALID_AUTH_STEPS.includes(stepId)) return;
       try { localStorage.setItem("smartgrow_last_auth_step", stepId); } catch (e) {}
     }
+
+    // On full app exit/close, reset saved section to dashboard so next open always starts at Home
+    window.addEventListener("pagehide", () => {
+      try {
+        const m = state?.session?.mobile || "";
+        if (m) {
+          localStorage.setItem(getLastSectionKey(m), "dashboard");
+          localStorage.removeItem(getPendingPlanKey(m));
+        }
+      } catch (e) {}
+    });
 
     (function setupViewportKeyboardHandler() {
       const syncViewportHeight = () => {
@@ -1776,7 +1797,7 @@
       if (state.currentSection === "paymentPage") return promptLeavePaymentPage();
       if (state.currentSection === "coinHistory") return navigateTo("rewards", false, true);
       if (state.currentSection === "transactionDetail") return navigateTo("transactions", false, true);
-      if (state.currentSection !== "dashboard") navigateTo(state.prevSection === state.currentSection ? "dashboard" : (state.prevSection || "dashboard"), false, true);
+      if (state.currentSection !== "dashboard") navigateTo("dashboard", false, true);
     }
 
     window.addEventListener("popstate", event => {
@@ -1786,12 +1807,21 @@
       if (document.getElementById("planFormModal").classList.contains("active")) { closePlanModal(); return; }
       if (document.getElementById("customModal").classList.contains("active")) { closeModal(); return; }
       if (document.getElementById("sidebar").classList.contains("active")) { toggleMenu(); return; }
-      if (!state.appVisible) { const step = event.state?.sgAuthStep || getAuthPrevStep(state.currentAuthStep); if (state.currentAuthStep !== "auth-step-mobile") goToAuthStep(step, true); return; }
-      if (state.currentSection === "admin" && state.adminToken) { pushHistoryState("admin", "admin"); exitAdminPanel(); return; }
-      if (state.currentSection === "paymentPage") { pushHistoryState("paymentPage", "paymentPage"); promptLeavePaymentPage(); return; }
-      const fallback = state.currentSection === "transactionDetail" ? "transactions" : (state.currentSection === "coinHistory" ? "rewards" : (state.prevSection || "dashboard"));
-      const target = event.state?.sgSection || (state.currentSection !== "dashboard" ? fallback : "dashboard");
-      state.suppressPopState = true; navigateTo(target, false, true); state.suppressPopState = false;
+
+      if (!state.appVisible) {
+        if (state.currentAuthStep !== "auth-step-mobile") {
+          const step = event.state?.sgAuthStep || getAuthPrevStep(state.currentAuthStep);
+          goToAuthStep(step, true);
+        }
+        return;
+      }
+
+      if (state.currentSection === "admin" && state.adminToken) { handleAdminLogout(); state.suppressPopState = true; navigateTo("dashboard", false, true); state.suppressPopState = false; return; }
+      if (state.currentSection === "paymentPage") { state.pendingActivationPlan = null; try { const m = state?.session?.mobile || ""; if (m) localStorage.removeItem(getPendingPlanKey(m)); } catch (e) {} state.suppressPopState = true; navigateTo("dashboard", false, true); state.suppressPopState = false; return; }
+      if (state.currentSection === "coinHistory") { state.suppressPopState = true; navigateTo("rewards", false, true); state.suppressPopState = false; return; }
+      if (state.currentSection === "transactionDetail") { state.suppressPopState = true; navigateTo("transactions", false, true); state.suppressPopState = false; return; }
+      if (state.currentSection !== "dashboard") { state.suppressPopState = true; navigateTo("dashboard", false, true); state.suppressPopState = false; return; }
+      // Already on dashboard: allow natural browser/PWA back exit
     });
 
     function resetLoadedCache() { Object.keys(state.loaded).forEach(k => state.loaded[k] = false); Object.keys(state.snapshots).forEach(k => state.snapshots[k] = ""); state.currentTxFilter = "ALL"; state.dailyAlertInitialized = false; state.adminAlertInitialized = false; state.initialBootComplete = false; }
@@ -1997,7 +2027,7 @@
       const m = state?.session?.mobile || ""; if (!m) return false;
       try {
         const plan = JSON.parse(localStorage.getItem(getPendingPlanKey(m)) || "null");
-        if (!plan || !plan.pkg) return false;
+        if (!plan || !(Number(plan.pkg) > 0)) return false;
         state.pendingActivationPlan = plan;
         const activeUpi = state.settings?.adminUpiId || "paytm.s2sqzza@pty";
         document.getElementById("payQrAmount").textContent = "₹" + plan.pkg; document.getElementById("payUpiIdText").textContent = activeUpi;
@@ -2012,8 +2042,8 @@
 
     async function enterAppAndLoadDashboard() {
       const hadCache = hydrateFromCache();
-      const targetSection = readSavedSection(state.session?.mobile || "");
-      if (targetSection === "paymentPage") restorePaymentPageIfSaved();
+      let targetSection = readSavedSection(state.session?.mobile || "");
+      if (targetSection === "paymentPage" && !restorePaymentPageIfSaved()) targetSection = "dashboard";
       document.getElementById("authContainer").classList.add("hidden");
       activateSectionView(targetSection);
       if (state.session) { state.appVisible = true; document.getElementById("appContainer").classList.remove("hidden"); updateInstallButtonsVisibility(); try { history.replaceState({ sgTag: "app", sgSection: targetSection }, "", window.location.href); } catch (e) {} window.scrollTo({ top: 0, behavior: "auto" }); }
@@ -2040,7 +2070,7 @@
       if (!["paymentPage", "withdraw", "admin", "coinHistory", "transactionDetail", state.currentSection].includes(sectionId)) state.prevSection = state.currentSection;
       const changed = sectionId !== state.currentSection;
       activateSectionView(sectionId);
-      if (changed && !fromPopState) pushHistoryState("section", sectionId);
+      if (changed && !fromPopState && sectionId !== "dashboard") pushHistoryState("section", sectionId);
       if (fromSidebar) toggleMenu();
       window.scrollTo({ top: 0, behavior: "auto" });
       if (sectionId === "dashboard") refreshDashboard(true);
@@ -2171,13 +2201,15 @@
     }
 
     function activatePlan(pkg, total, tenure) {
-      state.pendingActivationPlan = { pkg, total, tenure };
+      const pkgNum = Number(pkg) || 0;
+      if (pkgNum <= 0) return;
+      state.pendingActivationPlan = { pkg: pkgNum, total: Number(total) || 0, tenure: Number(tenure) || 1 };
       try { const m = state?.session?.mobile || ""; if (m) localStorage.setItem(getPendingPlanKey(m), JSON.stringify(state.pendingActivationPlan)); } catch (e) {}
       const activeUpi = state.settings?.adminUpiId || "paytm.s2sqzza@pty";
-      document.getElementById("payQrAmount").textContent = "₹" + pkg; document.getElementById("payUpiIdText").textContent = activeUpi; document.getElementById("utrNumberInput").value = "";
+      document.getElementById("payQrAmount").textContent = "₹" + pkgNum; document.getElementById("payUpiIdText").textContent = activeUpi; document.getElementById("utrNumberInput").value = "";
       const qrImg = document.getElementById("payQrImage"), qrLoader = document.getElementById("payQrLoader");
       qrImg.style.display = "none"; qrLoader.innerHTML = '<div class="qr-spinner"></div><span>Generating QR...</span>'; qrLoader.style.display = "flex"; qrImg.removeAttribute("src");
-      const upiUri = "upi://pay?pa=" + activeUpi + "&pn=" + encodeURIComponent(PAYMENT_MERCHANT_NAME) + "&am=" + pkg + "&cu=INR&tn=" + encodeURIComponent("Package " + pkg);
+      const upiUri = "upi://pay?pa=" + activeUpi + "&pn=" + encodeURIComponent(PAYMENT_MERCHANT_NAME) + "&am=" + pkgNum + "&cu=INR&tn=" + encodeURIComponent("Package " + pkgNum);
       const qrImageUrl = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=" + encodeURIComponent(upiUri);
       qrImg.onload = () => { qrLoader.style.display = "none"; qrImg.style.display = "block"; };
       qrImg.onerror = () => { qrImg.style.display = "none"; qrLoader.innerHTML = '<span style="color:#dc2626;">QR unavailable. Copy the UPI ID below to pay.</span>'; qrLoader.style.display = "flex"; };
