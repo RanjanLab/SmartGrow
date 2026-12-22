@@ -1541,17 +1541,6 @@
       try { localStorage.setItem("smartgrow_last_auth_step", stepId); } catch (e) {}
     }
 
-    // On full app exit/close, reset saved section to dashboard so next open always starts at Home
-    window.addEventListener("pagehide", () => {
-      try {
-        const m = state?.session?.mobile || "";
-        if (m) {
-          localStorage.setItem(getLastSectionKey(m), "dashboard");
-          localStorage.removeItem(getPendingPlanKey(m));
-        }
-      } catch (e) {}
-    });
-
     (function setupViewportKeyboardHandler() {
       const syncViewportHeight = () => {
         const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
