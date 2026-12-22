@@ -236,7 +236,7 @@
     @keyframes rotate { 100% { transform: rotate(360deg); } }
     @keyframes buyBtnShine { 0% { left: -80%; } 45%, 100% { left: 145%; } }
 
-    .shimmer-hero-card { background: var(--sg-surface); border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .shimmer-hero-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
     .shimmer-plan-card { background: var(--sg-surface); border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
     .shimmer-bnav { height: 64px; background: #ffffff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding: 0 12px; gap: 16px; }
 
@@ -357,14 +357,16 @@
     .back-btn { width: 34px; height: 34px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; color: var(--sg-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .page-bar h2 { font-size: 19px; color: var(--sg-ink); font-weight: 900; }
 
-    .balance-card { flex-shrink: 0; background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 65%, #16a34a 180%); color: #ffffff; border: 1px solid #1d4ed8; border-radius: 16px; padding: 20px; margin-bottom: 16px; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.15s ease; }
+    /* Balance Card: Pure White with Black Amount & High-Contrast Slate/Blue Accents */
+    .balance-card { flex-shrink: 0; background: #ffffff; color: var(--sg-ink); border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px; margin-bottom: 16px; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.15s ease; }
     .balance-card:active { transform: scale(0.985); }
     .balance-card-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
-    .bal-label { font-size: 11.5px; color: #dbeafe; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 800; }
-    .bal-total { font-size: 32px; font-weight: 900; margin-top: 4px; line-height: 1.1; color: #ffffff; }
-    .bal-divider { height: 1px; width: calc(100% + 40px); margin: 14px -20px 10px; background: rgba(255, 255, 255, 0.24); }
-    .bal-sub-hint { font-size: 12.5px; color: #eff6ff; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
-    .bal-cta-chip { background: var(--sg-accent); color: #ffffff; padding: 10px 16px; border-radius: 11px; font-size: 13.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; border: 1px solid rgba(255, 255, 255, 0.22); }
+    .bal-label { font-size: 11.5px; color: var(--sg-muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 800; }
+    .bal-total { font-size: 32px; font-weight: 900; margin-top: 4px; line-height: 1.1; color: #000000; }
+    .bal-divider { height: 1px; width: calc(100% + 40px); margin: 14px -20px 10px; background: #e2e8f0; }
+    .bal-sub-hint { font-size: 12.5px; color: var(--sg-muted); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .bal-sub-hint i { color: var(--sg-primary); }
+    .bal-cta-chip { background: var(--sg-accent); color: #ffffff; padding: 10px 16px; border-radius: 11px; font-size: 13.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; border: 1px solid #15803d; }
 
     .panel-card { background: var(--sg-surface); border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
     .panel-title { font-size: 15.5px; font-weight: 800; color: var(--sg-ink); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
@@ -377,7 +379,7 @@
     .popular-plan-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed #cbd5e1; }
     .popular-pkg-block { display: flex; flex-direction: column; gap: 2px; }
     .popular-pkg-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--sg-muted); }
-    .popular-pkg-amount { font-size: 26px; font-weight: 900; color: var(--sg-primary-dark); letter-spacing: -0.4px; line-height: 1.1; }
+    .popular-pkg-amount { font-size: 26px; font-weight: 900; color: #000000; letter-spacing: -0.4px; line-height: 1.1; }
     .popular-badges-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
     .popular-return-tag { font-size: 12.5px; font-weight: 700; color: #334155; white-space: nowrap; }
     .popular-return-tag strong { color: var(--sg-ink); font-weight: 800; }
@@ -386,7 +388,7 @@
     .daily-inline-pill::after { content: ""; position: absolute; top: -20%; left: -80%; width: 55%; height: 140%; background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%); transform: skewX(-24deg); animation: buyBtnShine 2.5s ease-in-out infinite; pointer-events: none; }
     .daily-inline-pill span { font-size: 13px; font-weight: 700; color: #166534; }
     .daily-inline-pill strong { font-size: 14px; font-weight: 900; color: var(--sg-accent); }
-    .buy-btn { position: relative; overflow: hidden; background: var(--sg-accent); color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.2px; cursor: pointer; flex-shrink: 0; transition: transform 0.15s ease; }
+    .buy-btn { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--sg-primary) 0%, var(--sg-primary-dark) 100%); color: #ffffff; border: 1px solid var(--sg-primary-dark); padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.2px; cursor: pointer; flex-shrink: 0; transition: transform 0.15s ease; }
     .buy-btn::after { content: ""; position: absolute; top: -20%; left: -80%; width: 55%; height: 140%; background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); transform: skewX(-24deg); animation: buyBtnShine 2.3s ease-in-out infinite; pointer-events: none; }
     .buy-btn:active { transform: scale(0.96); }
 
@@ -505,7 +507,7 @@
 
     .admin-plan-item { border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; margin-bottom: 10px; background: var(--sg-surface); }
     .admin-plan-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .admin-plan-price { font-size: 17px; font-weight: 900; color: var(--sg-primary-dark); }
+    .admin-plan-price { font-size: 17px; font-weight: 900; color: #000000; }
     .tenure-badge { background: #ffffff; color: var(--sg-primary-dark); border: 1px solid #cbd5e1; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 14px; }
     .admin-order-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed #cbd5e1; }
     .admin-order-badge { font-size: 11px; font-weight: 800; color: var(--sg-primary-dark); background: var(--sg-blue-tint); padding: 3px 8px; border-radius: 6px; }
@@ -523,9 +525,9 @@
     .tx-amt-neg { font-size: 14.5px; font-weight: 800; color: var(--sg-red); }
     .tx-amt-black { font-size: 14.5px; font-weight: 800; color: var(--sg-ink); }
     .tx-amt-coin { font-size: 14.5px; font-weight: 800; color: var(--sg-ink); }
-    .status-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 10px; }
+    .status-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 10px; }
     .st-completed, .st-approved, .st-scratched, .st-active, .st-running, .st-matured { background: var(--sg-green-tint); color: #166534; }
-    .st-pending, .st-process { background: var(--sg-blue-tint); color: var(--sg-primary-dark); }
+    .st-pending, .st-process { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
     .st-rejected, .st-failed { background: var(--sg-red-tint); color: var(--sg-red); }
     .st-unscratched { background: var(--sg-blue-tint); color: var(--sg-primary); }
 
@@ -1810,7 +1812,6 @@
       if (state.currentSection === "coinHistory") { state.suppressPopState = true; navigateTo("rewards", false, true); state.suppressPopState = false; return; }
       if (state.currentSection === "transactionDetail") { state.suppressPopState = true; navigateTo("transactions", false, true); state.suppressPopState = false; return; }
       if (state.currentSection !== "dashboard") { state.suppressPopState = true; navigateTo("dashboard", false, true); state.suppressPopState = false; return; }
-      // Already on dashboard: allow natural browser/PWA back exit
     });
 
     function resetLoadedCache() { Object.keys(state.loaded).forEach(k => state.loaded[k] = false); Object.keys(state.snapshots).forEach(k => state.snapshots[k] = ""); state.currentTxFilter = "ALL"; state.dailyAlertInitialized = false; state.adminAlertInitialized = false; state.initialBootComplete = false; }
@@ -2096,7 +2097,7 @@
     }
 
     function renderCoinHistoryPage() {
-      const u = state.user || {}, lifetime = state.rewardsSummary ? Number(state.rewardsSummary.lifetimeTotalCoins || 0) : Math.max(Number(u.lifetimeTotalCoins || 0), Number(u.coins || 0));
+      const u = state.user || {}, lifetime = state.rewardsSummary ? Number(state.rewardsSummary.lifetimeTotalCoins || 0) : Math.max(Number(u.lifetimeTotalCoins || 0), Number(u.lifetimeEarnedCoins || 0) + Number(u.lifetimeScratchCoins || 0), Number(u.coins || 0));
       document.getElementById("coinHistoryLifetimeVal").textContent = lifetime;
       const entries = [], seenKeys = new Set();
       (state.allTransactions || []).forEach(t => {
@@ -2239,7 +2240,7 @@
         document.getElementById("utrNumberInput").value = ""; state.pendingActivationPlan = null;
         try { localStorage.removeItem(getPendingPlanKey(state.session.mobile)); } catch (e) {}
         navigateTo("packages");
-        showModal({ type: "ok", title: "Request Submitted!", rows: [{ label: "Package", value: "₹" + pkg }, { label: "UTR Number", value: utrValue }, { label: "Date & Time", value: submittedAt }, { label: "Status", value: "Pending Approval" }], note: "Your ₹" + pkg + " package will activate once verified by admin." });
+        showModal({ type: "ok", title: "Request Submitted!", rows: [{ label: "Package", value: "₹" + pkg }, { label: "UTR Number", value: utrValue }, { label: "Date & Time", value: submittedAt }, { label: "Status", value: "Prosess" }], note: "Your ₹" + pkg + " package will activate once verified by admin." });
       } catch (err) { showModal({ type: "err", title: "Error", note: escapeHtml(err.message) }); }
       finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-check-circle"></i> Submit UTR &amp; Activate'; }
     }
@@ -2404,9 +2405,23 @@
         if (Array.isArray(res.myPackages)) { state.myPackages = res.myPackages; state.snapshots.myPackages = snapshotOf(res.myPackages); }
         state.snapshots.transactions = ""; persistCache(); document.getElementById("wdrAmountInput").value = ""; updateWithdrawPreview();
         const w = res.withdrawal, roundNet = Math.max(0, Math.round(Number(w.netAmount ?? (Number(w.amount || 0) - Number(w.chargeAmount || 0)))));
-        showModal({ type: "ok", title: "Withdrawal Request Submitted!", rows: [{ label: "Source", value: w.walletLabel }, { label: "Amount", value: fmtRs(w.amount) }, { label: "Charge (" + w.chargePercent + "%)", value: "- " + fmtRs(w.chargeAmount), style: "color:#dc2626;" }, { label: "Net Receivable", value: fmtRoundRs(roundNet), style: "color:#15803d;" }, { label: "Transaction ID", value: w.transactionId }, { label: "Date & Time", value: w.dateTime }, { label: "Status", value: w.status }], note: "Your withdrawal request will be credited after admin verification.", buttons: [{ label: "Done", className: "btn-primary", onClick: () => navigateTo("transactions") }] });
+        showModal({ type: "ok", title: "Withdrawal Request Submitted!", rows: [{ label: "Source", value: w.walletLabel }, { label: "Amount", value: fmtRs(w.amount) }, { label: "Charge (" + w.chargePercent + "%)", value: "- " + fmtRs(w.chargeAmount), style: "color:#dc2626;" }, { label: "Net Receivable", value: fmtRoundRs(roundNet), style: "color:#15803d;" }, { label: "Transaction ID", value: w.transactionId }, { label: "Date & Time", value: w.dateTime }, { label: "Status", value: "Prosess" }], note: "Your withdrawal request will be credited after admin verification.", buttons: [{ label: "Done", className: "btn-primary", onClick: () => navigateTo("transactions") }] });
       } catch (e) { showModal({ type: "err", title: "Error", note: escapeHtml(e.message) }); }
       finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Withdraw Now'; }
+    }
+
+    function isPendingStatus(status) {
+      const s = String(status || "").trim().toLowerCase();
+      return s === "pending" || s === "process" || s === "prosess";
+    }
+    function isCompleteStatus(status) {
+      const s = String(status || "").trim().toLowerCase();
+      return s === "complete" || s === "completed" || s === "approved" || s === "scratched" || s === "active" || s === "running" || s === "matured";
+    }
+    function getDisplayStatusLabel(status) {
+      if (isPendingStatus(status)) return "Prosess";
+      if (isCompleteStatus(status)) return "Complete";
+      return status || "-";
     }
 
     function clearTxSearch() { const inp = document.getElementById("txSearchInput"); if (inp) inp.value = ""; renderFilteredTransactions(); }
@@ -2414,7 +2429,7 @@
       const inp = document.getElementById("txSearchInput"), clearBtn = document.getElementById("btnClearTxSearch");
       const q = String(inp?.value || "").trim().toLowerCase(); if (clearBtn) clearBtn.classList.toggle("hidden", !q);
       const baseList = Array.isArray(state.allTransactions) ? state.allTransactions : [];
-      const list = !q ? baseList : baseList.filter(t => [t.title, t.type, t.status, t.wallet, t.transactionId, t.dateTime, t.details, t.amount, t.coinsChange].map(v => String(v || "").toLowerCase()).join(" ").includes(q));
+      const list = !q ? baseList : baseList.filter(t => [t.title, t.type, t.status, getDisplayStatusLabel(t.status), t.wallet, t.transactionId, t.dateTime, t.details, t.amount, t.coinsChange].map(v => String(v || "").toLowerCase()).join(" ").includes(q));
       renderTxList("fullTxList", list);
     }
     async function loadAllTransactions(isSilent) {
@@ -2432,7 +2447,10 @@
     function renderTransactionDetailPage() {
       const card = document.getElementById("txDetailCard"), t = state.selectedTransaction; if (!card) return;
       if (!t) { card.innerHTML = '<div class="empty-state">No transaction details available.</div>'; return; }
-      const tp = String(t.type || "").toUpperCase(), stLower = String(t.status || "").toLowerCase(), stClass = stLower === "pending" || stLower === "process" ? "st-pending" : (["rejected", "failed"].includes(stLower) ? "st-rejected" : "st-completed");
+      const tp = String(t.type || "").toUpperCase(), stLower = String(t.status || "").toLowerCase(), isPending = isPendingStatus(t.status);
+      const stClass = isPending ? "st-pending" : (["rejected", "failed"].includes(stLower) ? "st-rejected" : "st-completed");
+      const detailStatusText = getDisplayStatusLabel(t.status);
+      const detailStatusHtml = (isPending ? '<i class="fas fa-clock"></i> ' : '') + escapeHtml(detailStatusText);
       let amtText = "", amtColor = "var(--sg-primary)";
       if (tp === "SCRATCH_COIN" || (tp === "REFERRAL_BONUS" && Number(t.coinsChange || 0) > 0)) { amtText = "🪙 +" + Number(t.coinsChange || 0) + " Coins"; amtColor = "var(--sg-primary)"; }
       else if (tp === "DAILY_EARNING" || tp === "COIN_CONVERT") { amtText = "+" + fmtRs(Math.abs(Number(t.amount || 0))); amtColor = "#15803d"; }
@@ -2446,7 +2464,7 @@
       const txIdRow = txIdVal && txIdVal !== "-"
         ? ('<div class="detail-row"><span>Transaction ID</span><span class="id-copy-row"><b>' + escapeHtml(txIdVal) + '</b> <button type="button" class="copy-id-btn" onclick="copyFieldValue(\'Transaction ID\', \'' + escapeHtml(txIdVal) + '\')"><i class="fas fa-copy"></i> Copy</button></span></div>')
         : '<div class="detail-row"><span>Transaction ID</span><b>-</b></div>';
-      card.innerHTML = '<div class="tx-detail-hero"><div class="tx-title" style="font-size:17px;">' + escapeHtml(t.title || "Transaction") + '</div><div class="tx-detail-amt" style="color:' + amtColor + ';">' + escapeHtml(amtText) + '</div><span class="status-badge ' + stClass + '">' + escapeHtml(t.status || "-") + '</span></div><div class="tx-detail-rows">' + (pkgLabel ? ('<div class="detail-row"><span>Package</span><b>' + escapeHtml(pkgLabel) + '</b></div>') : '') + txIdRow + '<div class="detail-row"><span>Type</span><b>' + escapeHtml(t.type || "-") + '</b></div><div class="detail-row"><span>Wallet</span><b>' + escapeHtml(t.wallet || "-") + '</b></div><div class="detail-row"><span>Date &amp; Time</span><b>' + escapeHtml(t.dateTime || "-") + '</b></div>' + (t.details ? ('<div class="detail-row"><span>Details</span><b>' + escapeHtml(t.details) + '</b></div>') : '') + '</div>';
+      card.innerHTML = '<div class="tx-detail-hero"><div class="tx-title" style="font-size:17px;">' + escapeHtml(t.title || "Transaction") + '</div><div class="tx-detail-amt" style="color:' + amtColor + ';">' + escapeHtml(amtText) + '</div><span class="status-badge ' + stClass + '">' + detailStatusHtml + '</span></div><div class="tx-detail-rows">' + (pkgLabel ? ('<div class="detail-row"><span>Package</span><b>' + escapeHtml(pkgLabel) + '</b></div>') : '') + txIdRow + '<div class="detail-row"><span>Type</span><b>' + escapeHtml(t.type || "-") + '</b></div><div class="detail-row"><span>Wallet</span><b>' + escapeHtml(t.wallet || "-") + '</b></div><div class="detail-row"><span>Date &amp; Time</span><b>' + escapeHtml(t.dateTime || "-") + '</b></div>' + (t.details ? ('<div class="detail-row"><span>Details</span><b>' + escapeHtml(t.details) + '</b></div>') : '') + '</div>';
     }
 
     function renderTxList(containerId, list) {
@@ -2462,8 +2480,11 @@
         else if (tp === "PACKAGE_MATURITY") amtHtml = '<div class="tx-amt-black">' + fmtRs(Number(t.amount || 0)) + ' Unlocked</div>';
         else if (Number(t.amount || 0) < 0) amtHtml = '<div class="tx-amt-neg">' + fmtRs(t.amount) + '</div>';
         else amtHtml = '<div class="tx-amt-black">' + (Number(t.amount || 0) > 0 ? "+" : "") + fmtRs(t.amount) + '</div>';
-        const stLower = String(t.status || "").toLowerCase(), stClass = stLower === "pending" || stLower === "process" ? "st-pending" : (["rejected", "failed"].includes(stLower) ? "st-rejected" : "st-completed");
-        return '<div class="tx-item" onclick="openTransactionDetailById(\'' + escapeHtml(t.transactionId) + '\')"><div><div class="tx-title">' + escapeHtml(tp === "DAILY_EARNING" ? "Daily Earning Received" : t.title) + '</div><div class="tx-meta">' + escapeHtml(t.dateTime) + '</div></div><div class="tx-right">' + amtHtml + '<span class="status-badge ' + stClass + '">' + escapeHtml(t.status) + '</span></div></div>';
+        const isComplete = isCompleteStatus(t.status), isPending = isPendingStatus(t.status);
+        const stLower = String(t.status || "").toLowerCase(), stClass = isPending ? "st-pending" : (["rejected", "failed"].includes(stLower) ? "st-rejected" : "st-completed");
+        const badgeLabel = isPending ? ('<i class="fas fa-clock"></i> Prosess') : escapeHtml(t.status);
+        const badgeHtml = isComplete ? "" : ('<span class="status-badge ' + stClass + '">' + badgeLabel + '</span>');
+        return '<div class="tx-item" onclick="openTransactionDetailById(\'' + escapeHtml(t.transactionId) + '\')"><div><div class="tx-title">' + escapeHtml(tp === "DAILY_EARNING" ? "Daily Earning Received" : t.title) + '</div><div class="tx-meta">' + escapeHtml(t.dateTime) + '</div></div><div class="tx-right">' + amtHtml + badgeHtml + '</div></div>';
       }).join("");
     }
 
