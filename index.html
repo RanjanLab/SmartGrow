@@ -187,6 +187,108 @@
     .copy-id-btn:active { background: #dbeafe; transform: scale(0.95); }
     .id-copy-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 
+    /* Admin User Package Breakdown & Clickable Drawer */
+    .udc-pkg-summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .udc-pkg-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .udc-pkg-pill:active { transform: scale(0.96); }
+    .udc-pkg-pill span { display: block; font-size: 9.5px; font-weight: 800; text-transform: uppercase; color: var(--sg-muted); }
+    .udc-pkg-pill strong { display: block; font-size: 14px; font-weight: 900; margin-top: 2px; color: var(--sg-ink); }
+    .udc-pkg-pill.bought { border-color: #93c5fd; background: #eff6ff; }
+    .udc-pkg-pill.bought strong { color: var(--sg-primary-dark); }
+    .udc-pkg-pill.active-pkg { border-color: #86efac; background: #f0fdf4; }
+    .udc-pkg-pill.active-pkg strong { color: #15803d; }
+    .udc-pkg-pill.matured { border-color: #c4b5fd; background: #f5f3ff; }
+    .udc-pkg-pill.matured strong { color: #6d28d9; }
+    .udc-pkg-pill.rejected { border-color: #fca5a5; background: #fef2f2; }
+    .udc-pkg-pill.rejected strong { color: #dc2626; }
+
+    .udc-pkg-toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      color: var(--sg-primary-dark);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .udc-pkg-toggle-btn:active { background: var(--sg-blue-tint); }
+    .udc-pkg-drawer {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .udc-pkg-drawer.open { display: block; }
+    .udc-pkg-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .udc-pkg-filter-btn {
+      border: 1px solid #cbd5e1;
+      background: var(--sg-surface);
+      color: var(--sg-ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .udc-pkg-filter-btn.active {
+      background: var(--sg-primary);
+      color: #ffffff;
+      border-color: var(--sg-primary-dark);
+    }
+    .udc-pkg-row {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      background: var(--sg-surface);
+      font-size: 12px;
+    }
+    .udc-pkg-row:last-child { margin-bottom: 0; }
+    .udc-pkg-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .udc-pkg-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: #334155;
+      font-size: 11.5px;
+      margin-top: 4px;
+    }
+
     /* Professional On-Screen Notification Banner */
     .sg-toast {
       position: fixed;
@@ -1470,6 +1572,7 @@
     let toastTimer = null, toastRafId = null, adminPollTimer = null, userPollTimer = null, silentSyncInFlight = false, shimmerHideTimer = null;
     let adminActionBusy = false, notifSending = false;
     const sectionSpinnerTimers = {};
+    const adminUserDrawerState = {};
 
     // Block general text copy/cut/contextmenu while keeping inputs & explicit Copy buttons working
     (function setupCopyProtection() {
@@ -2621,14 +2724,105 @@
       if (Array.isArray(res.plans)) { const s = snapshotOf(res.plans); if (forceRender || s !== state.snapshots.plans) { state.plans = res.plans; state.snapshots.plans = s; renderAdminPlansList(); renderDashboardPlans(); } }
       if (res.stats) updateStatsUI(res.stats);
       const searchVal = (document.getElementById("adminUserSearchInput").value || "").trim();
-      if (Array.isArray(res.users)) { state.adminUsers = res.users; const s = snapshotOf(res.users); if (!searchVal && (forceRender || s !== state.snapshots.adminUsers)) { state.snapshots.adminUsers = s; renderAdminUsersList(res.users); } renderAdminBankRequests(); }
+      const pkgsChanged = Array.isArray(res.pendingPackages) && snapshotOf(res.pendingPackages) !== state.snapshots.adminPackages;
       if (Array.isArray(res.pendingPackages)) { state.adminPackages = res.pendingPackages; const s = snapshotOf(res.pendingPackages); if (forceRender || s !== state.snapshots.adminPackages) { state.snapshots.adminPackages = s; renderAdminPackageRequests(); } }
+      if (Array.isArray(res.users)) { state.adminUsers = res.users; const s = snapshotOf(res.users); if (!searchVal && (forceRender || s !== state.snapshots.adminUsers || pkgsChanged)) { state.snapshots.adminUsers = s; renderAdminUsersList(res.users); } renderAdminBankRequests(); }
       if (Array.isArray(res.withdrawals)) { state.adminWithdrawals = res.withdrawals; const s = snapshotOf(res.withdrawals); if (forceRender || s !== state.snapshots.adminWithdrawals) { state.snapshots.adminWithdrawals = s; renderAdminWithdrawals(); } }
       notifyNewAdminRequestsIfAny(res.pendingPackages, res.withdrawals, res.users); updateAdminApprovalCounts();
     }
 
     function handleAdminLogout() { stopAdminPolling(); if (state.adminToken) apiCall({ action: "adminLogout", adminToken: state.adminToken }).catch(() => {}); lockAdminPanelUI(""); document.getElementById("adminLoginUserId").value = ""; document.getElementById("adminLoginPassword").value = ""; }
     function switchAdminTab(k) { document.querySelectorAll(".admin-nav-btn").forEach(b => b.classList.remove("active")); document.querySelectorAll(".admin-tab-pane").forEach(p => p.classList.remove("active")); document.getElementById("anav-" + k)?.classList.add("active"); document.getElementById("atab-" + k)?.classList.add("active"); }
+
+    function normalizeUserKey(mobile) { return String(mobile || "").replace(/\D/g, "").slice(-10); }
+    function classifyAdminPkgStatus(rawStatus) {
+      const s = String(rawStatus || "").trim().toLowerCase();
+      if (s.includes("reject") || s.includes("fail") || s.includes("cancel")) return "rejected";
+      if (s.includes("matur") || s.includes("complete") || s.includes("expired") || s.includes("done")) return "matured";
+      if (s.includes("active") || s.includes("running") || s.includes("approv")) return "active";
+      return "pending";
+    }
+    function buildUserPackageRecords(user) {
+      const mobKey = normalizeUserKey(user?.mobile);
+      const records = [];
+      const seen = new Set();
+
+      const pushRecord = (item, fallbackStatus) => {
+        if (!item || typeof item !== "object") return;
+        const pkgId = String(item.packageId || item.pkgId || item.id || item.entryId || item.transactionId || "").trim();
+        const utr = String(item.utr || item.utrNumber || "").replace(/\D/g, "") || String(item.utr || "").trim();
+        const pkgAmt = item.pkg ?? item.amount ?? "";
+        const statusRaw = item.status || fallbackStatus || "Pending";
+        const cat = classifyAdminPkgStatus(statusRaw);
+        const key = (pkgId || ("pkg_" + pkgAmt)) + "|" + (utr || "no_utr") + "|" + String(item.startDate || item.createdAt || item.dateTime || "");
+        if (seen.has(key)) return;
+        seen.add(key);
+        records.push({
+          packageId: pkgId || "-",
+          utr: utr || "-",
+          pkg: pkgAmt,
+          tenure: item.tenure || "",
+          total: item.total || "",
+          statusRaw,
+          category: cat,
+          dateTime: String(item.startDate || item.createdAt || item.dateTime || "-")
+        });
+      };
+
+      const userArrays = [user?.packages, user?.userPackages, user?.myPackages, user?.packageHistory];
+      userArrays.forEach(arr => { if (Array.isArray(arr)) arr.forEach(p => pushRecord(p)); });
+
+      (state.adminPackages || []).forEach(p => {
+        if (normalizeUserKey(p?.mobile) === mobKey) pushRecord(p, p.status || "Pending");
+      });
+
+      const boughtCount = Math.max(
+        Number(user?.totalPackages || user?.boughtPackages || 0),
+        records.length
+      );
+      const activeCount = Math.max(
+        Number(user?.activePackages || 0),
+        records.filter(r => r.category === "active").length
+      );
+      const maturedCount = Math.max(
+        Number(user?.maturedPackages || user?.completedPackages || 0),
+        records.filter(r => r.category === "matured").length
+      );
+      const rejectedCount = Math.max(
+        Number(user?.rejectedPackages || 0),
+        records.filter(r => r.category === "rejected").length
+      );
+
+      return {
+        records,
+        boughtCount: Math.max(boughtCount, activeCount + maturedCount + rejectedCount),
+        activeCount,
+        maturedCount,
+        rejectedCount
+      };
+    }
+
+    function getAdminDrawerKey(mobile) { return normalizeUserKey(mobile) || String(mobile || ""); }
+
+    function toggleUserPkgDrawer(mobile, filterCat) {
+      const key = getAdminDrawerKey(mobile);
+      const cur = adminUserDrawerState[key] || { open: false, filter: "all" };
+      if (filterCat) {
+        if (cur.open && cur.filter === filterCat) cur.open = false;
+        else { cur.open = true; cur.filter = filterCat; }
+      } else {
+        cur.open = !cur.open;
+      }
+      adminUserDrawerState[key] = cur;
+      const list = (state.adminUsers && state.adminUsers.length) ? state.adminUsers : [];
+      renderAdminUsersList(list);
+    }
+
+    function setUserPkgFilter(mobile, filterCat) {
+      const key = getAdminDrawerKey(mobile);
+      adminUserDrawerState[key] = { open: true, filter: filterCat || "all" };
+      renderAdminUsersList(state.adminUsers || []);
+    }
 
     async function searchAdminUsers(e) {
       if (e) e.preventDefault(); if (!state.adminToken) return;
@@ -2642,7 +2836,54 @@
     function renderAdminUsersList(list) {
       const box = document.getElementById("adminUsersResultList"); if (!box) return;
       if (!list?.length) { box.innerHTML = '<div class="empty-state">No registered user found matching your search.</div>'; return; }
-      box.innerHTML = list.map(u => { const b = u.bank || {}, bankText = (b.accountNumber && b.ifsc) ? (escapeHtml(b.bankName || "-") + " | A/C: " + escapeHtml(b.accountNumber) + " | IFSC: " + escapeHtml(b.ifsc) + (b.upi ? (" | UPI: " + escapeHtml(b.upi)) : "")) : (b.upi ? ("UPI: " + escapeHtml(b.upi)) : "Not Added"); return '<div class="user-detail-card"><div class="udc-head"><div><div class="udc-name">' + escapeHtml(u.name || "User") + '</div><div class="udc-sub">+91 ' + escapeHtml(u.mobile) + ' &bull; ' + escapeHtml(u.email || "-") + '</div></div><span class="tenure-badge">Code: ' + escapeHtml(u.referralCode || "-") + '</span></div><div class="udc-grid"><div class="udc-metric"><span>Main Wallet</span><strong style="color:var(--sg-primary);">' + fmtRs(getUserMainWallet(u)) + '</strong></div><div class="udc-metric"><span>Withdrawable</span><strong style="color:var(--sg-accent);">' + fmtRs(getUserWithdrawable(u)) + '</strong></div><div class="udc-metric"><span>Coins Wallet</span><strong style="color:var(--sg-primary-dark);">' + (u.coins || 0) + ' Coins</strong></div><div class="udc-metric"><span>Packages</span><strong>' + (u.activePackages || 0) + ' / ' + (u.maturedPackages || 0) + '</strong></div></div><div class="udc-meta"><b>Bank:</b> ' + bankText + '</div></div>'; }).join("");
+      box.innerHTML = list.map(u => {
+        const b = u.bank || {}, bankText = (b.accountNumber && b.ifsc) ? (escapeHtml(b.bankName || "-") + " | A/C: " + escapeHtml(b.accountNumber) + " | IFSC: " + escapeHtml(b.ifsc) + (b.upi ? (" | UPI: " + escapeHtml(b.upi)) : "")) : (b.upi ? ("UPI: " + escapeHtml(b.upi)) : "Not Added");
+        const pkgInfo = buildUserPackageRecords(u);
+        const dKey = getAdminDrawerKey(u.mobile);
+        const drawer = adminUserDrawerState[dKey] || { open: false, filter: "all" };
+        const filteredRecords = drawer.filter === "all" ? pkgInfo.records : pkgInfo.records.filter(r => r.category === drawer.filter);
+
+        const pkgRowsHtml = filteredRecords.length
+          ? filteredRecords.map(r => {
+              const badgeCls = r.category === "rejected" ? "st-rejected" : (r.category === "pending" ? "st-pending" : "st-approved");
+              const utrCopy = (r.utr && r.utr !== "-") ? (' <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'UTR\', \'' + escapeHtml(r.utr) + '\')"><i class="fas fa-copy"></i> Copy</button>') : '';
+              const idCopy = (r.packageId && r.packageId !== "-") ? (' <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'Package ID\', \'' + escapeHtml(r.packageId) + '\')"><i class="fas fa-copy"></i> Copy</button>') : '';
+              return '<div class="udc-pkg-row">' +
+                '<div class="udc-pkg-row-top"><b>Pkg: ' + (r.pkg ? ("₹" + escapeHtml(r.pkg)) : "-") + (r.tenure ? (" (" + escapeHtml(r.tenure) + "d)") : "") + '</b><span class="status-badge ' + badgeCls + '">' + escapeHtml(r.statusRaw) + '</span></div>' +
+                '<div class="udc-pkg-row-meta"><span class="id-copy-row" style="justify-content:flex-start;">Pkg ID: <b>' + escapeHtml(r.packageId) + '</b>' + idCopy + '</span><span class="id-copy-row" style="justify-content:flex-start;">UTR: <b>' + escapeHtml(r.utr) + '</b>' + utrCopy + '</span></div>' +
+                '<div class="udc-pkg-row-meta"><span>Date: ' + escapeHtml(r.dateTime) + '</span>' + (r.total ? ('<span>Reward: <b>' + fmtRs(r.total) + '</b></span>') : '') + '</div>' +
+              '</div>';
+            }).join("")
+          : '<div class="empty-state" style="padding:14px 8px;">No package ID / UTR records for this filter.</div>';
+
+        const drawerHtml =
+          '<button type="button" class="udc-pkg-toggle-btn" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\')">' +
+            '<span><i class="fas fa-box-open"></i> Package IDs &amp; UTR Details (' + pkgInfo.records.length + ')</span>' +
+            '<i class="fas fa-chevron-' + (drawer.open ? 'up' : 'down') + '"></i>' +
+          '</button>' +
+          '<div class="udc-pkg-drawer ' + (drawer.open ? 'open' : '') + '">' +
+            '<div class="udc-pkg-filters">' +
+              '<button type="button" class="udc-pkg-filter-btn ' + (drawer.filter === 'all' ? 'active' : '') + '" onclick="setUserPkgFilter(\'' + escapeHtml(u.mobile) + '\', \'all\')">All (' + pkgInfo.records.length + ')</button>' +
+              '<button type="button" class="udc-pkg-filter-btn ' + (drawer.filter === 'active' ? 'active' : '') + '" onclick="setUserPkgFilter(\'' + escapeHtml(u.mobile) + '\', \'active\')">Active (' + pkgInfo.records.filter(r => r.category === 'active').length + ')</button>' +
+              '<button type="button" class="udc-pkg-filter-btn ' + (drawer.filter === 'matured' ? 'active' : '') + '" onclick="setUserPkgFilter(\'' + escapeHtml(u.mobile) + '\', \'matured\')">Matured (' + pkgInfo.records.filter(r => r.category === 'matured').length + ')</button>' +
+              '<button type="button" class="udc-pkg-filter-btn ' + (drawer.filter === 'rejected' ? 'active' : '') + '" onclick="setUserPkgFilter(\'' + escapeHtml(u.mobile) + '\', \'rejected\')">Rejected (' + pkgInfo.records.filter(r => r.category === 'rejected').length + ')</button>' +
+            '</div>' +
+            pkgRowsHtml +
+          '</div>';
+
+        return '<div class="user-detail-card">' +
+          '<div class="udc-head"><div><div class="udc-name">' + escapeHtml(u.name || "User") + '</div><div class="udc-sub">+91 ' + escapeHtml(u.mobile) + ' &bull; ' + escapeHtml(u.email || "-") + '</div></div><span class="tenure-badge">Code: ' + escapeHtml(u.referralCode || "-") + '</span></div>' +
+          '<div class="udc-grid"><div class="udc-metric"><span>Main Wallet</span><strong style="color:var(--sg-primary);">' + fmtRs(getUserMainWallet(u)) + '</strong></div><div class="udc-metric"><span>Withdrawable</span><strong style="color:var(--sg-accent);">' + fmtRs(getUserWithdrawable(u)) + '</strong></div><div class="udc-metric"><span>Coins Wallet</span><strong style="color:var(--sg-primary-dark);">' + (u.coins || 0) + ' Coins</strong></div><div class="udc-metric"><span>Packages</span><strong>' + pkgInfo.activeCount + ' / ' + pkgInfo.maturedCount + '</strong></div></div>' +
+          '<div class="udc-pkg-summary">' +
+            '<div class="udc-pkg-pill bought" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\', \'all\')"><span>Bought</span><strong>' + pkgInfo.boughtCount + '</strong></div>' +
+            '<div class="udc-pkg-pill active-pkg" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\', \'active\')"><span>Active</span><strong>' + pkgInfo.activeCount + '</strong></div>' +
+            '<div class="udc-pkg-pill matured" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\', \'matured\')"><span>Matured</span><strong>' + pkgInfo.maturedCount + '</strong></div>' +
+            '<div class="udc-pkg-pill rejected" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\', \'rejected\')"><span>Rejected</span><strong>' + pkgInfo.rejectedCount + '</strong></div>' +
+          '</div>' +
+          drawerHtml +
+          '<div class="udc-meta"><b>Bank:</b> ' + bankText + '</div>' +
+        '</div>';
+      }).join("");
     }
 
     function fillAdminSettingsForm(s) { if (!s) return; document.getElementById("setAdminUpiId").value = s.adminUpiId || ""; document.getElementById("setMinWithdrawMain").value = s.minWithdrawMain || 10; document.getElementById("setWithdrawCharge").value = s.withdrawChargePercent ?? 5; document.getElementById("setReferralCoins").value = s.referralCoins; document.getElementById("setMinCoinsConvert").value = s.minCoinsConvert; document.getElementById("setCoinsPerRupee").value = s.coinsPerRupee; if (s.adminUserId) document.getElementById("setAdminUserId").value = s.adminUserId; if (s.adminPassword) document.getElementById("setAdminPassword").value = s.adminPassword; }
@@ -2673,7 +2914,7 @@
     }
     async function processPackageRequest(entryId, decision) {
       if (adminActionBusy) return; adminActionBusy = true; renderAdminPackageRequests(); showActionLoader(decision === "APPROVED" ? "Approving request..." : "Rejecting request...");
-      try { const res = await apiCall({ action: "processPackageRequest", adminToken: state.adminToken, entryId, decision }); if (!res.success) return showModal({ type: "err", title: "Error", note: escapeHtml(res.message) }); const pkgs = res.pendingPackages || []; state.adminPackages = pkgs; state.snapshots.adminPackages = snapshotOf(pkgs); updateAdminApprovalCounts(); renderAdminPackageRequests(pkgs); showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) }); }
+      try { const res = await apiCall({ action: "processPackageRequest", adminToken: state.adminToken, entryId, decision }); if (!res.success) return showModal({ type: "err", title: "Error", note: escapeHtml(res.message) }); const pkgs = res.pendingPackages || []; state.adminPackages = pkgs; state.snapshots.adminPackages = snapshotOf(pkgs); updateAdminApprovalCounts(); renderAdminPackageRequests(pkgs); if (Array.isArray(res.users)) { state.adminUsers = res.users; state.snapshots.adminUsers = snapshotOf(res.users); renderAdminUsersList(res.users); } showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) }); }
       finally { hideActionLoader(); adminActionBusy = false; renderAdminPackageRequests(); }
     }
 
