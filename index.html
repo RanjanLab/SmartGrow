@@ -1574,6 +1574,46 @@
     const sectionSpinnerTimers = {};
     const adminUserDrawerState = {};
 
+    function getISTDateKey() {
+      try {
+        const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+        const y = parts.find(p => p.type === "year")?.value || "";
+        const m = parts.find(p => p.type === "month")?.value || "";
+        const d = parts.find(p => p.type === "day")?.value || "";
+        if (y && m && d) return y + "-" + m + "-" + d;
+      } catch (e) {}
+      const now = new Date();
+      return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    }
+
+    function getDailyScratchPromptKey(mobile) {
+      return "sg_daily_scratch_prompt_" + (mobile || "guest") + "_" + getISTDateKey();
+    }
+
+    function findUnscratchedTodayCard() {
+      const todayKey = getISTDateKey();
+      if (state.todayCard && String(state.todayCard.status || "").toUpperCase() === "UNSCRATCHED") {
+        const dk = String(state.todayCard.dateKey || "").trim();
+        if (!dk || dk === todayKey) return state.todayCard;
+      }
+      const hist = Array.isArray(state.scratchHistory) ? state.scratchHistory : [];
+      return hist.find(c => String(c.status || "").toUpperCase() === "UNSCRATCHED" && (!c.dateKey || String(c.dateKey).trim() === todayKey)) || null;
+    }
+
+    function maybeAutoOpenDailyScratchPopup() {
+      if (!state.session?.mobile || !state.appVisible) return false;
+      if (document.getElementById("scratchPopupModal")?.classList.contains("active")) return false;
+      if (document.getElementById("customModal")?.classList.contains("active")) return false;
+      if (state.currentSection === "paymentPage" || state.currentSection === "admin") return false;
+      const promptKey = getDailyScratchPromptKey(state.session.mobile);
+      try { if (localStorage.getItem(promptKey) === "1") return false; } catch (e) {}
+      const card = findUnscratchedTodayCard();
+      if (!card) return false;
+      try { localStorage.setItem(promptKey, "1"); } catch (e) {}
+      openScratchPopup(card.cardId);
+      return true;
+    }
+
     // Block general text copy/cut/contextmenu while keeping inputs & explicit Copy buttons working
     (function setupCopyProtection() {
       const isEditable = (el) => !!(el && el.closest && el.closest("input, textarea, [contenteditable='true']"));
@@ -2148,11 +2188,12 @@
       if (targetSection === "transactions") renderFilteredTransactions();
       if (targetSection === "rewards") renderScratchGridUI();
       if (targetSection === "coinHistory") renderCoinHistoryPage();
+      if (hadCache) maybeAutoOpenDailyScratchPopup();
       if (!state.initialBootComplete) {
         showShimmer();
         const safetyTimer = setTimeout(() => { state.initialBootComplete = true; hideShimmer(); }, 4500);
         try { await Promise.all([refreshDashboard(true).catch(() => {}), loadPackagesPage(true).catch(() => {}), loadReferralsPage(true).catch(() => {}), loadAllTransactions(true).catch(() => {})]); }
-        finally { clearTimeout(safetyTimer); state.initialBootComplete = true; hideShimmer(); }
+        finally { clearTimeout(safetyTimer); state.initialBootComplete = true; hideShimmer(); maybeAutoOpenDailyScratchPopup(); }
       } else { hideShimmer(); runSilentBackgroundSync(); }
       startUserBackgroundSync();
     }
@@ -2280,12 +2321,26 @@
         if (!res.success) return;
         const badgeCount = res.unscratchedCount !== undefined ? Number(res.unscratchedCount || 0) : (res.hasUnscratchedCard ? 1 : 0);
         applyUserAndSettingsIfChanged(res.user, res.settings, badgeCount, res.rewardsSummary, res.conversionInfo);
+        if (res.todayCard !== undefined) state.todayCard = res.todayCard;
+        if (Array.isArray(res.scratchHistory)) state.scratchHistory = res.scratchHistory;
         if (res.stats) updateStatsUI(res.stats);
         const nextPlans = Array.isArray(res.plans) ? res.plans : [], plansSnap = snapshotOf(nextPlans);
         if (!state.loaded.dashboard || plansSnap !== state.snapshots.plans) { state.plans = nextPlans; state.snapshots.plans = plansSnap; renderDashboardPlans(); persistCache(); }
         else if (document.querySelector("#dashPlansList .plans-loading-card")) renderDashboardPlans();
         if (Array.isArray(res.myPackages)) { const pkgSnap = snapshotOf(res.myPackages); if (!state.loaded.packages || pkgSnap !== state.snapshots.myPackages) { state.myPackages = res.myPackages; state.snapshots.myPackages = pkgSnap; renderMyPackages(); persistCache(); } state.loaded.packages = true; }
         state.loaded.dashboard = true;
+        if (badgeCount > 0 && !findUnscratchedTodayCard()) {
+          try {
+            const rewRes = await apiCall({ action: "getRewardsData", mobile: state.session.mobile, token: state.session.token });
+            if (rewRes?.success) {
+              state.todayCard = rewRes.todayCard || null;
+              state.scratchHistory = rewRes.history || [];
+              state.snapshots.rewards = snapshotOf({ todayCard: state.todayCard, history: state.scratchHistory });
+              persistCache();
+            }
+          } catch (e) {}
+        }
+        maybeAutoOpenDailyScratchPopup();
       } catch (e) { if (!state.loaded.dashboard && !isSilent) renderDashboardPlans(); }
     }
 
