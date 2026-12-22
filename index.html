@@ -345,8 +345,9 @@
     .tx-search-wrap i { color: var(--sg-muted); font-size: 14px; margin-right: 8px; }
     .tx-search-wrap input { width: 100%; border: none; outline: none; background: transparent; padding: 12px 26px 12px 0; font-size: 14px; font-weight: 600; color: var(--sg-ink); }
     .tx-search-clear { position: absolute; right: 10px; background: none; border: none; color: var(--sg-muted); font-size: 14px; cursor: pointer; padding: 4px; }
-    #transactions .panel-card { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-bottom: 0; border: none !important; background: var(--sg-surface); }
-    #transactions .tx-item { border-bottom: none !important; }
+    #transactions .panel-card { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-bottom: 0; border: none !important; border-top: 1px solid #cbd5e1 !important; border-bottom: 1px solid #cbd5e1 !important; border-radius: 0 !important; background: var(--sg-surface); }
+    #transactions .tx-item { border-bottom: 1px solid #e2e8f0 !important; }
+    #transactions .tx-item:last-child { border-bottom: none !important; }
 
     .temp-pin-banner { background: var(--sg-red-bg); border: 1px solid #fecaca; color: var(--sg-red); padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; margin-top: 10px; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
 
@@ -537,6 +538,7 @@
     .tx-detail-rows .detail-row:last-child { border-bottom: none; }
     .tx-detail-rows .detail-row span { color: var(--sg-muted); font-weight: 600; }
     .tx-detail-rows .detail-row b { color: var(--sg-ink); font-weight: 800; text-align: right; overflow-wrap: anywhere; }
+    .tx-detail-rows .detail-row-copy-next { justify-content: flex-end; padding-top: 2px; padding-bottom: 11px; }
 
     .coin-withdraw-banner { background: var(--sg-green-bg); border: 1px solid #86efac; border-radius: 12px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .coin-withdraw-banner .cwb-lbl { font-size: 12px; font-weight: 800; color: var(--sg-accent); text-transform: uppercase; letter-spacing: 0.4px; }
@@ -1124,7 +1126,7 @@
         </div>
       </div>
 
-      <!-- 6. TRANSACTIONS (FULL PAGE, NO NAV, STICKY SEARCH, NO BORDER) -->
+      <!-- 6. TRANSACTIONS (FULL PAGE, NO NAV, STICKY SEARCH, NO LEFT/RIGHT BORDER, WITH DIVIDERS) -->
       <div id="transactions" class="section">
         <div class="page-bar"><h2>Transaction History</h2></div>
         <div class="tx-search-sticky">
@@ -2429,7 +2431,7 @@
       const inp = document.getElementById("txSearchInput"), clearBtn = document.getElementById("btnClearTxSearch");
       const q = String(inp?.value || "").trim().toLowerCase(); if (clearBtn) clearBtn.classList.toggle("hidden", !q);
       const baseList = Array.isArray(state.allTransactions) ? state.allTransactions : [];
-      const list = !q ? baseList : baseList.filter(t => [t.title, t.type, t.status, getDisplayStatusLabel(t.status), t.wallet, t.transactionId, t.dateTime, t.details, t.amount, t.coinsChange].map(v => String(v || "").toLowerCase()).join(" ").includes(q));
+      const list = !q ? baseList : baseList.filter(t => [t.title, t.type, t.status, getDisplayStatusLabel(t.status), t.wallet, t.transactionId, t.utr, t.dateTime, t.details, t.amount, t.coinsChange].map(v => String(v || "").toLowerCase()).join(" ").includes(q));
       renderTxList("fullTxList", list);
     }
     async function loadAllTransactions(isSilent) {
@@ -2443,6 +2445,29 @@
     }
     function openTransactionDetailById(txId) { const found = (state.allTransactions || []).find(t => String(t.transactionId) === String(txId)); if (found) { state.selectedTransaction = found; navigateTo("transactionDetail"); } }
     function extractPackageLabel(t) { return t?.packageName || (t?.pkg ? "₹" + t.pkg + " Package" : t?.packageId || String(t?.details || "").match(/(?:package|plan|pkg)\s*[:#-]?\s*₹?\s*\d+/i)?.[0] || ""); }
+    function extractUtrValue(t) {
+      const direct = String(t?.utr || t?.utrNumber || "").replace(/\D/g, "");
+      if (direct.length >= 6) return direct;
+      const detailsStr = String(t?.details || "");
+      const m = detailsStr.match(/\bUTR\s*[:#-]?\s*(\d{6,18})\b/i);
+      return m ? m[1] : "";
+    }
+    function stripUtrFromDetails(details, utrVal) {
+      let d = String(details || "").trim();
+      if (!d) return "";
+      if (utrVal) {
+        d = d.replace(new RegExp("(?:[,;|\\-–—•/\\s]*)?\\bUTR\\s*[:#=-]?\\s*" + utrVal + "\\b", "gi"), " ");
+      } else {
+        d = d.replace(/(?:[,;|\-–—•/\s]*)?\bUTR\s*[:#=-]?\s*\d{6,18}\b/gi, " ");
+      }
+      return d.replace(/\s*[|•]\s*(?=\s*[|•]|$)/g, " ").replace(/^\s*[,;|•\-–—]+\s*|\s*[,;|•\-–—]+\s*$/g, "").replace(/\s{2,}/g, " ").trim();
+    }
+    function stripPackageIdFromDetails(details) {
+      let d = String(details || "").trim();
+      if (!d) return "";
+      d = d.replace(/(?:[,;|\-–—•/\s]*)?\b(?:package\s*id|pkg\s*id|packageId|pkgId)\s*[:#=-]?\s*[A-Za-z0-9_-]+\b/gi, " ");
+      return d.replace(/\s*[|•]\s*(?=\s*[|•]|$)/g, " ").replace(/^\s*[,;|•\-–—]+\s*|\s*[,;|•\-–—]+\s*$/g, "").replace(/\s{2,}/g, " ").trim();
+    }
 
     function renderTransactionDetailPage() {
       const card = document.getElementById("txDetailCard"), t = state.selectedTransaction; if (!card) return;
@@ -2462,9 +2487,19 @@
       const pkgLabel = extractPackageLabel(t);
       const txIdVal = String(t.transactionId || "-");
       const txIdRow = txIdVal && txIdVal !== "-"
-        ? ('<div class="detail-row"><span>Transaction ID</span><span class="id-copy-row"><b>' + escapeHtml(txIdVal) + '</b> <button type="button" class="copy-id-btn" onclick="copyFieldValue(\'Transaction ID\', \'' + escapeHtml(txIdVal) + '\')"><i class="fas fa-copy"></i> Copy</button></span></div>')
+        ? ('<div class="detail-row" style="border-bottom:none;padding-bottom:4px;"><span>Transaction ID</span><b>' + escapeHtml(txIdVal) + '</b></div><div class="detail-row detail-row-copy-next"><button type="button" class="copy-id-btn" onclick="copyFieldValue(\'Transaction ID\', \'' + escapeHtml(txIdVal) + '\')"><i class="fas fa-copy"></i> Copy</button></div>')
         : '<div class="detail-row"><span>Transaction ID</span><b>-</b></div>';
-      card.innerHTML = '<div class="tx-detail-hero"><div class="tx-title" style="font-size:17px;">' + escapeHtml(t.title || "Transaction") + '</div><div class="tx-detail-amt" style="color:' + amtColor + ';">' + escapeHtml(amtText) + '</div><span class="status-badge ' + stClass + '">' + detailStatusHtml + '</span></div><div class="tx-detail-rows">' + (pkgLabel ? ('<div class="detail-row"><span>Package</span><b>' + escapeHtml(pkgLabel) + '</b></div>') : '') + txIdRow + '<div class="detail-row"><span>Type</span><b>' + escapeHtml(t.type || "-") + '</b></div><div class="detail-row"><span>Wallet</span><b>' + escapeHtml(t.wallet || "-") + '</b></div><div class="detail-row"><span>Date &amp; Time</span><b>' + escapeHtml(t.dateTime || "-") + '</b></div>' + (t.details ? ('<div class="detail-row"><span>Details</span><b>' + escapeHtml(t.details) + '</b></div>') : '') + '</div>';
+      const utrVal = extractUtrValue(t);
+      const utrRow = (tp === "PACKAGE_BUY" || utrVal)
+        ? (utrVal
+          ? ('<div class="detail-row"><span>UTR Number</span><span class="id-copy-row"><b>' + escapeHtml(utrVal) + '</b> <button type="button" class="copy-id-btn" onclick="copyFieldValue(\'UTR Number\', \'' + escapeHtml(utrVal) + '\')"><i class="fas fa-copy"></i> Copy</button></span></div>')
+          : '<div class="detail-row"><span>UTR Number</span><b>-</b></div>')
+        : "";
+      let cleanDetails = String(t.details || "").trim();
+      if (tp === "PACKAGE_BUY") cleanDetails = stripUtrFromDetails(cleanDetails, utrVal);
+      if (tp === "DAILY_EARNING") cleanDetails = stripPackageIdFromDetails(cleanDetails);
+      const titleText = tp === "DAILY_EARNING" ? (stripPackageIdFromDetails(t.title) || "Daily Earning Received") : (t.title || "Transaction");
+      card.innerHTML = '<div class="tx-detail-hero"><div class="tx-title" style="font-size:17px;">' + escapeHtml(titleText) + '</div><div class="tx-detail-amt" style="color:' + amtColor + ';">' + escapeHtml(amtText) + '</div><span class="status-badge ' + stClass + '">' + detailStatusHtml + '</span></div><div class="tx-detail-rows">' + (pkgLabel ? ('<div class="detail-row"><span>Package</span><b>' + escapeHtml(pkgLabel) + '</b></div>') : '') + utrRow + txIdRow + '<div class="detail-row"><span>Type</span><b>' + escapeHtml(t.type || "-") + '</b></div><div class="detail-row"><span>Wallet</span><b>' + escapeHtml(t.wallet || "-") + '</b></div><div class="detail-row"><span>Date &amp; Time</span><b>' + escapeHtml(t.dateTime || "-") + '</b></div>' + (cleanDetails ? ('<div class="detail-row"><span>Details</span><b>' + escapeHtml(cleanDetails) + '</b></div>') : '') + '</div>';
     }
 
     function renderTxList(containerId, list) {
