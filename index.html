@@ -338,12 +338,12 @@
     @keyframes rotate { 100% { transform: rotate(360deg); } }
     @keyframes buyBtnShine { 0% { left: -80%; } 45%, 100% { left: 145%; } }
 
-    .shimmer-hero-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
-    .shimmer-plan-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+    .shimmer-hero-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .shimmer-plan-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
     .shimmer-bnav { height: 64px; background: #ffffff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding: 0 12px; gap: 16px; }
 
     .nav-loading-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 26px 16px; color: var(--sg-muted); font-size: 13.5px; font-weight: 700; }
-    .plans-loading-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 28px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+    .plans-loading-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
     .plans-loading-title { font-size: 15px; font-weight: 800; color: var(--sg-ink); letter-spacing: 0.2px; }
     .nav-spinner { width: 28px; height: 28px; border: 3px solid var(--sg-blue-tint); border-top-color: var(--sg-primary); border-radius: 50%; animation: rotate 0.75s linear infinite; }
     .action-loader-backdrop { position: fixed; inset: 0; width: 100vw; height: var(--sg-vh); background: rgba(15, 23, 42, 0.38); display: none; align-items: center; justify-content: center; z-index: 2600; padding: 20px; }
@@ -428,17 +428,17 @@
     .overlay { display: none; position: fixed; top: var(--sg-header-h); left: 0; width: 100%; height: calc(var(--sg-vh) - var(--sg-header-h) - env(safe-area-inset-bottom, 0px)); background: rgba(15, 23, 42, 0.35); z-index: 998; }
     .overlay.active { display: block; }
 
-    .main-content { margin-top: var(--sg-header-h); height: calc(var(--sg-vh) - var(--sg-header-h) - var(--sg-bnav-h)); padding: 0 16px 16px; width: 100%; overflow: hidden; display: flex; flex-direction: column; }
-    .section { display: none; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 14px; }
+    .main-content { margin-top: var(--sg-header-h); height: calc(var(--sg-vh) - var(--sg-header-h) - var(--sg-bnav-h)); padding: 0 16px 8px; width: 100%; overflow: hidden; display: flex; flex-direction: column; background: var(--sg-bg); }
+    .section { display: none; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 12px; }
     .section.active { display: block; }
 
     #paymentPage.section.active { display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-top: 0; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
     #paymentPage .page-bar { position: sticky; top: 0; z-index: 20; background: var(--sg-bg); padding: 14px 0 10px; margin-bottom: 10px; }
     #paymentPage .qr-card, #paymentPage .utr-form-card { flex-shrink: 0; }
 
-    #dashboard.section.active { display: flex; flex-direction: column; overflow: hidden; padding-top: 14px; }
+    #dashboard.section.active { display: flex; flex-direction: column; overflow: hidden; padding-top: 12px; padding-bottom: 0; }
     #popularPlansSection { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
-    #dashPlansList { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 14px; }
+    #dashPlansList { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 10px; }
 
     #transactions.section.active { display: flex; flex-direction: column; overflow: hidden; padding-top: 0; }
     #transactions .page-bar { position: sticky; top: 0; z-index: 20; background: var(--sg-bg); padding: 14px 0 8px; margin-bottom: 0; }
@@ -461,73 +461,65 @@
     .page-bar h2 { font-size: 19px; color: var(--sg-ink); font-weight: 900; }
 
     /* Balance Card: Pure White with Black Amount & High-Contrast Slate/Blue Accents */
-    .balance-card { flex-shrink: 0; background: #ffffff; color: var(--sg-ink); border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px; margin-bottom: 16px; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.15s ease; }
+    .balance-card { flex-shrink: 0; background: #ffffff; color: var(--sg-ink); border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px 18px; margin-bottom: 12px; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.15s ease; }
     .balance-card:active { transform: scale(0.985); }
     .balance-card-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
-    .bal-label { font-size: 11.5px; color: var(--sg-muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 800; }
-    .bal-total { font-size: 32px; font-weight: 900; margin-top: 4px; line-height: 1.1; color: #000000; }
-    .bal-divider { height: 1px; width: calc(100% + 40px); margin: 14px -20px 10px; background: #e2e8f0; }
-    .bal-sub-hint { font-size: 12.5px; color: var(--sg-muted); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .bal-label { font-size: 11px; color: var(--sg-muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 800; }
+    .bal-total { font-size: 29px; font-weight: 900; margin-top: 2px; line-height: 1.1; color: #000000; }
+    .bal-divider { height: 1px; width: calc(100% + 36px); margin: 11px -18px 8px; background: #e2e8f0; }
+    .bal-sub-hint { font-size: 12px; color: var(--sg-muted); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
     .bal-sub-hint i { color: var(--sg-primary); }
-    .bal-cta-chip { background: var(--sg-accent); color: #ffffff; padding: 10px 16px; border-radius: 11px; font-size: 13.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; border: 1px solid #15803d; }
+    .bal-cta-chip { background: var(--sg-accent); color: #ffffff; padding: 9px 14px; border-radius: 11px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; border: 1px solid #15803d; }
 
     .panel-card { background: var(--sg-surface); border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
     .panel-title { font-size: 15.5px; font-weight: 800; color: var(--sg-ink); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
-    .section-heading-accent { flex-shrink: 0; font-size: 16.5px; font-weight: 900; color: var(--sg-ink); display: flex; align-items: center; gap: 8px; margin: 2px 0 12px; }
-    .section-heading-accent::before { content: ""; display: inline-block; width: 4px; height: 18px; border-radius: 4px; background: var(--sg-primary); }
+    .section-heading-accent { flex-shrink: 0; font-size: 15.5px; font-weight: 900; color: var(--sg-ink); display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+    .section-heading-accent::before { content: ""; display: inline-block; width: 4px; height: 16px; border-radius: 4px; background: var(--sg-primary); }
     .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
 
-    /* ================= FINTECH POPULAR PLAN CARD (DISTINCT APP-STORE STYLE) ================= */
+    /* ================= COMPACT FINTECH POPULAR PLAN CARD (NO TOP BAR, 3+ CARDS FIT) ================= */
     .popular-plan-card {
       position: relative;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 16px 16px 14px;
-      margin-bottom: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 15px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
       overflow: hidden;
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .popular-plan-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--sg-primary) 0%, var(--sg-accent) 100%);
-    }
+    .popular-plan-card:last-child { margin-bottom: 0; }
     .popular-plan-card:active { transform: scale(0.99); border-color: #93c5fd; }
     .fintech-plan-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 6px;
     }
     .fintech-plan-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
+      gap: 5px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--sg-blue-tint);
       color: var(--sg-primary-dark);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
       text-transform: uppercase;
     }
     .fintech-gain-chip {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 5px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--sg-green-bg);
       color: #15803d;
       border: 1px solid #bbf7d0;
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 900;
       white-space: nowrap;
     }
@@ -538,43 +530,43 @@
       gap: 8px;
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      border-radius: 15px;
-      padding: 13px 14px;
-      margin-bottom: 12px;
+      border-radius: 11px;
+      padding: 7px 11px;
+      margin-bottom: 8px;
     }
     .fintech-amt-col {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
       min-width: 0;
     }
     .fintech-amt-col.right { align-items: flex-end; text-align: right; }
     .fintech-amt-lbl {
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       color: var(--sg-muted);
     }
     .fintech-amt-in {
-      font-size: 25px;
+      font-size: 19px;
       font-weight: 900;
       color: #0f172a;
-      letter-spacing: -0.5px;
-      line-height: 1.08;
+      letter-spacing: -0.3px;
+      line-height: 1.1;
       white-space: nowrap;
     }
     .fintech-amt-out {
-      font-size: 25px;
+      font-size: 19px;
       font-weight: 900;
       color: #15803d;
-      letter-spacing: -0.5px;
-      line-height: 1.08;
+      letter-spacing: -0.3px;
+      line-height: 1.1;
       white-space: nowrap;
     }
     .fintech-flow-arrow {
-      width: 34px;
-      height: 34px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -582,22 +574,28 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 11.5px;
       flex-shrink: 0;
     }
-    .popular-return-tag { font-size: 12.5px; font-weight: 700; color: #334155; white-space: nowrap; }
+    .popular-return-tag { font-size: 12px; font-weight: 700; color: #334155; white-space: nowrap; }
     .popular-return-tag strong { color: var(--sg-ink); font-weight: 800; }
-    .popular-bottom-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .popular-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .daily-inline-pill {
       position: relative;
       overflow: hidden;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
       background: var(--sg-green-bg);
       border: 1px solid #86efac;
-      padding: 11px 13px;
-      border-radius: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
       white-space: nowrap;
       min-width: 0;
       flex: 1 1 auto;
@@ -614,23 +612,29 @@
       animation: buyBtnShine 2.5s ease-in-out infinite;
       pointer-events: none;
     }
-    .daily-inline-pill span { font-size: 12.5px; font-weight: 700; color: #166534; }
-    .daily-inline-pill strong { font-size: 13.5px; font-weight: 900; color: var(--sg-accent); }
-    .daily-inline-sep { color: #15803d; font-weight: 800; font-size: 12px; }
+    .daily-inline-pill span { font-size: 11px; font-weight: 700; color: #166534; }
+    .daily-inline-pill strong { font-size: 12px; font-weight: 900; color: var(--sg-accent); }
+    .daily-inline-sep { color: #15803d; font-weight: 800; font-size: 11px; }
     .buy-btn {
       position: relative;
       overflow: hidden;
       background: linear-gradient(135deg, var(--sg-primary) 0%, var(--sg-primary-dark) 100%);
       color: #ffffff;
       border: 1px solid var(--sg-primary-dark);
-      padding: 13px 26px;
-      border-radius: 12px;
-      font-size: 15.5px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 13px;
       font-weight: 900;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
       cursor: pointer;
+      width: auto;
+      min-width: 78px;
+      margin-left: auto;
       flex-shrink: 0;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: transform 0.15s ease;
     }
     .buy-btn::after {
@@ -928,14 +932,14 @@
       </div>
       <div class="shimmer-box" style="width:125px;height:18px;margin-bottom:14px;"></div>
       <div class="shimmer-plan-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <div class="shimmer-box" style="width:86px;height:26px;"></div>
-          <div class="shimmer-box" style="width:34px;height:34px;border-radius:999px;"></div>
-          <div class="shimmer-box" style="width:96px;height:26px;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div class="shimmer-box" style="width:76px;height:20px;"></div>
+          <div class="shimmer-box" style="width:26px;height:26px;border-radius:999px;"></div>
+          <div class="shimmer-box" style="width:86px;height:20px;"></div>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-          <div class="shimmer-box" style="flex:1;height:40px;border-radius:12px;"></div>
-          <div class="shimmer-box" style="width:92px;height:44px;border-radius:12px;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div class="shimmer-box" style="flex:1;height:34px;border-radius:10px;"></div>
+          <div class="shimmer-box" style="width:78px;height:34px;border-radius:10px;"></div>
         </div>
       </div>
     </div>
@@ -1322,7 +1326,7 @@
       <div id="paymentPage" class="section">
         <div class="page-bar">
           <button class="back-btn" onclick="promptLeavePaymentPage()"><i class="fas fa-arrow-left"></i></button>
-          <h2>pay &amp; Activate</h2>
+          <h2>Pay &amp; Activate</h2>
         </div>
         <div class="qr-card">
           <div class="qr-amount-chip"><span class="qr-amount-label">Payable Amount</span><div class="qr-pay-amount" id="payQrAmount">₹0</div></div>
@@ -2508,7 +2512,7 @@
             '<div class="fintech-amt-col right"><span class="fintech-amt-lbl">Total Received</span><span class="fintech-amt-out">₹' + escapeHtml(plan.total) + '</span></div>' +
           '</div>' +
           '<div class="popular-bottom-row">' +
-            '<div class="daily-inline-pill"><span>Daily </span><strong>' + fmtDaily(plan.total, plan.tenure) + '</strong><span class="daily-inline-sep">&bull;</span><span>Upto</span><strong>' + escapeHtml(plan.tenure) + ' Days</strong></div>' +
+            '<div class="daily-inline-pill"><span>Daily</span><strong>' + fmtDaily(plan.total, plan.tenure) + '</strong><span class="daily-inline-sep">&bull;</span><span>Upto</span><strong>' + escapeHtml(plan.tenure) + ' Days</strong></div>' +
             '<button class="buy-btn" onclick="activatePlan(' + pkgNum + ', ' + totalNum + ', ' + tenureNum + ')">Buy</button>' +
           '</div>' +
         '</div>';
@@ -2591,7 +2595,7 @@
         const completedDays = item.completedDays !== undefined ? Number(item.completedDays) : Math.max(0, Math.min(totalTenure, totalTenure - daysLeft));
         const progressPercent = Math.round((completedDays / totalTenure) * 100), dateVal = String(item.startDate || item.createdAt || "-").split(" | ")[0];
         const utrHtml = item.utr ? ('<span class="popular-return-tag id-copy-row">UTR: <strong>' + escapeHtml(item.utr) + '</strong> <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'UTR\', \'' + escapeHtml(item.utr) + '\')"><i class="fas fa-copy"></i> Copy</button></span>') : '';
-        return '<div class="popular-plan-card"><div class="fintech-plan-head"><span class="fintech-plan-pill"><i class="fas fa-sync-alt"></i> Active Package</span>' + utrHtml + '</div><div class="fintech-amount-banner"><div class="fintech-amt-col"><span class="fintech-amt-lbl">Package</span><span class="fintech-amt-in">₹' + escapeHtml(item.pkg) + '</span></div><div class="fintech-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div><div class="fintech-amt-col right"><span class="fintech-amt-lbl">Total Reward</span><span class="fintech-amt-out">₹' + escapeHtml(item.total) + '</span></div></div><div class="popular-bottom-row"><div class="daily-inline-pill"><span>Daily rewards</span><strong>' + fmtDaily(item.total, item.tenure) + '</strong><span class="daily-inline-sep">&bull;</span><span>Start</span><strong>' + escapeHtml(dateVal) + '</strong></div><span class="my-pkg-days-pill"><i class="fas fa-clock"></i> ' + totalTenure + 'd</span></div><div class="pkg-progress-wrap"><div class="pkg-progress-meta"><span>Progress (' + completedDays + '/' + totalTenure + ' Days)</span><strong>' + daysLeft + ' ' + (daysLeft === 1 ? "Day" : "Days") + ' Left</strong></div><div class="pkg-progress-track"><div class="pkg-progress-fill" style="width:' + progressPercent + '%;"></div></div></div><div class="pkg-maturity-note"><i class="fas fa-circle-info" style="color:var(--sg-primary);"></i> After ' + daysLeft + ' more ' + (daysLeft === 1 ? 'day' : 'days') + ', Total Reward <b>' + fmtRs(item.total) + '</b> will automatically unlock for withdrawal in your Main Wallet.</div></div>';
+        return '<div class="popular-plan-card"><div class="fintech-plan-head"><span class="fintech-plan-pill"><i class="fas fa-sync-alt"></i> Active Package</span>' + utrHtml + '</div><div class="fintech-amount-banner"><div class="fintech-amt-col"><span class="fintech-amt-lbl">Package</span><span class="fintech-amt-in">₹' + escapeHtml(item.pkg) + '</span></div><div class="fintech-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div><div class="fintech-amt-col right"><span class="fintech-amt-lbl">Total Reward</span><span class="fintech-amt-out">₹' + escapeHtml(item.total) + '</span></div></div><div class="popular-bottom-row"><div class="daily-inline-pill"><span>Daily</span><strong>' + fmtDaily(item.total, item.tenure) + '</strong><span class="daily-inline-sep">&bull;</span><span>Start</span><strong>' + escapeHtml(dateVal) + '</strong></div><span class="my-pkg-days-pill"><i class="fas fa-clock"></i> ' + totalTenure + 'd</span></div><div class="pkg-progress-wrap"><div class="pkg-progress-meta"><span>Progress (' + completedDays + '/' + totalTenure + ' Days)</span><strong>' + daysLeft + ' ' + (daysLeft === 1 ? "Day" : "Days") + ' Left</strong></div><div class="pkg-progress-track"><div class="pkg-progress-fill" style="width:' + progressPercent + '%;"></div></div></div><div class="pkg-maturity-note"><i class="fas fa-circle-info" style="color:var(--sg-primary);"></i> After ' + daysLeft + ' more ' + (daysLeft === 1 ? 'day' : 'days') + ', Total Reward <b>' + fmtRs(item.total) + '</b> will automatically unlock for withdrawal in your Main Wallet.</div></div>';
       }).join("");
     }
 
