@@ -2104,7 +2104,12 @@
       }
 
       if (state.currentSection === "admin" && state.adminToken) { handleAdminLogout(); state.suppressPopState = true; navigateTo("dashboard", false, true); state.suppressPopState = false; return; }
-      if (state.currentSection === "paymentPage") { state.pendingActivationPlan = null; try { const m = state?.session?.mobile || ""; if (m) localStorage.removeItem(getPendingPlanKey(m)); } catch (e) {} state.suppressPopState = true; navigateTo("dashboard", false, true); state.suppressPopState = false; return; }
+      if (state.currentSection === "paymentPage") {
+        // Re-anchor history entry so mobile back triggers the UTR exit alert instead of silently leaving
+        try { history.pushState({ sgTag: "section", sgSection: "paymentPage" }, "", window.location.href); } catch (e) {}
+        promptLeavePaymentPage();
+        return;
+      }
       if (state.currentSection === "coinHistory") { state.suppressPopState = true; navigateTo("rewards", false, true); state.suppressPopState = false; return; }
       if (state.currentSection === "transactionDetail") { state.suppressPopState = true; navigateTo("transactions", false, true); state.suppressPopState = false; return; }
       if (state.currentSection !== "dashboard") { state.suppressPopState = true; navigateTo("dashboard", false, true); state.suppressPopState = false; return; }
@@ -2538,7 +2543,33 @@
 
     function promptLeavePaymentPage() {
       const dest = (state.prevSection === "paymentPage" ? "dashboard" : (state.prevSection || "dashboard"));
-      showModal({ type: "info", title: "UTR नंबर आवश्यक है", note: "भुगतान पूरा होने पर UTR नंबर डालकर सबमिट करें। बिना UTR नंबर के पैकेज नहीं खरीदा जा सकेगा।", buttons: [{ label: "Back", className: "btn-outline", onClick: () => { state.pendingActivationPlan = null; try { const m = state?.session?.mobile || ""; if (m) localStorage.removeItem(getPendingPlanKey(m)); } catch (e) {} state.suppressPopState = true; navigateTo(dest, false, true); state.suppressPopState = false; } }, { label: "Enter UTR", className: "btn-primary", onClick: () => { const el = document.getElementById("utrNumberInput"); el?.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => el?.focus(), 220); } }] });
+      showModal({
+        type: "info",
+        title: "UTR Reference Number Required",
+        note: "भुगतान पूरा होने पर 12-digit UTR / Reference Number डालना ज़रूरी है। बिना UTR नंबर के पैकेज एक्टिव नहीं होगा। क्या आप वापस जाना चाहते हैं?",
+        buttons: [
+          {
+            label: "Back",
+            className: "btn-outline",
+            onClick: () => {
+              state.pendingActivationPlan = null;
+              try { const m = state?.session?.mobile || ""; if (m) localStorage.removeItem(getPendingPlanKey(m)); } catch (e) {}
+              state.suppressPopState = true;
+              navigateTo(dest, false, true);
+              state.suppressPopState = false;
+            }
+          },
+          {
+            label: "Enter UTR",
+            className: "btn-primary",
+            onClick: () => {
+              const el = document.getElementById("utrNumberInput");
+              el?.scrollIntoView({ behavior: "smooth", block: "center" });
+              setTimeout(() => el?.focus(), 220);
+            }
+          }
+        ]
+      });
     }
     function closePaymentPage() { promptLeavePaymentPage(); }
 
