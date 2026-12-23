@@ -339,11 +339,11 @@
     @keyframes buyBtnShine { 0% { left: -80%; } 45%, 100% { left: 145%; } }
 
     .shimmer-hero-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
-    .shimmer-plan-card { background: var(--sg-surface); border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .shimmer-plan-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 16px; margin-bottom: 14px; }
     .shimmer-bnav { height: 64px; background: #ffffff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; padding: 0 12px; gap: 16px; }
 
     .nav-loading-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 26px 16px; color: var(--sg-muted); font-size: 13.5px; font-weight: 700; }
-    .plans-loading-card { background: var(--sg-surface); border: 1px solid #cbd5e1; border-radius: 16px; padding: 28px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
+    .plans-loading-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 28px 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; }
     .plans-loading-title { font-size: 15px; font-weight: 800; color: var(--sg-ink); letter-spacing: 0.2px; }
     .nav-spinner { width: 28px; height: 28px; border: 3px solid var(--sg-blue-tint); border-top-color: var(--sg-primary); border-radius: 50%; animation: rotate 0.75s linear infinite; }
     .action-loader-backdrop { position: fixed; inset: 0; width: 100vw; height: var(--sg-vh); background: rgba(15, 23, 42, 0.38); display: none; align-items: center; justify-content: center; z-index: 2600; padding: 20px; }
@@ -477,22 +477,174 @@
     .section-heading-accent::before { content: ""; display: inline-block; width: 4px; height: 18px; border-radius: 4px; background: var(--sg-primary); }
     .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
 
-    .popular-plan-card { position: relative; background: var(--sg-surface); border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-bottom: 14px; overflow: hidden; transition: transform 0.16s ease; }
-    .popular-plan-card:active { transform: scale(0.99); }
-    .popular-plan-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed #cbd5e1; }
-    .popular-pkg-block { display: flex; flex-direction: column; gap: 2px; }
-    .popular-pkg-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--sg-muted); }
-    .popular-pkg-amount { font-size: 26px; font-weight: 900; color: #000000; letter-spacing: -0.4px; line-height: 1.1; }
-    .popular-badges-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+    /* ================= FINTECH POPULAR PLAN CARD (DISTINCT APP-STORE STYLE) ================= */
+    .popular-plan-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .popular-plan-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sg-primary) 0%, var(--sg-accent) 100%);
+    }
+    .popular-plan-card:active { transform: scale(0.99); border-color: #93c5fd; }
+    .fintech-plan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .fintech-plan-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--sg-blue-tint);
+      color: var(--sg-primary-dark);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .fintech-gain-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--sg-green-bg);
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+      font-size: 11.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .fintech-amount-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+    .fintech-amt-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .fintech-amt-col.right { align-items: flex-end; text-align: right; }
+    .fintech-amt-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--sg-muted);
+    }
+    .fintech-amt-in {
+      font-size: 25px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+    .fintech-amt-out {
+      font-size: 25px;
+      font-weight: 900;
+      color: #15803d;
+      letter-spacing: -0.5px;
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+    .fintech-flow-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--sg-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
     .popular-return-tag { font-size: 12.5px; font-weight: 700; color: #334155; white-space: nowrap; }
     .popular-return-tag strong { color: var(--sg-ink); font-weight: 800; }
     .popular-bottom-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .daily-inline-pill { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; background: var(--sg-green-bg); border: 1px solid #86efac; padding: 9px 11px; border-radius: 10px; white-space: nowrap; min-width: 0; }
-    .daily-inline-pill::after { content: ""; position: absolute; top: -20%; left: -80%; width: 55%; height: 140%; background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%); transform: skewX(-24deg); animation: buyBtnShine 2.5s ease-in-out infinite; pointer-events: none; }
-    .daily-inline-pill span { font-size: 13px; font-weight: 700; color: #166534; }
-    .daily-inline-pill strong { font-size: 14px; font-weight: 900; color: var(--sg-accent); }
-    .buy-btn { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--sg-primary) 0%, var(--sg-primary-dark) 100%); color: #ffffff; border: 1px solid var(--sg-primary-dark); padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.2px; cursor: pointer; flex-shrink: 0; transition: transform 0.15s ease; }
-    .buy-btn::after { content: ""; position: absolute; top: -20%; left: -80%; width: 55%; height: 140%; background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); transform: skewX(-24deg); animation: buyBtnShine 2.3s ease-in-out infinite; pointer-events: none; }
+    .daily-inline-pill {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sg-green-bg);
+      border: 1px solid #86efac;
+      padding: 11px 13px;
+      border-radius: 12px;
+      white-space: nowrap;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .daily-inline-pill::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -80%;
+      width: 55%;
+      height: 140%;
+      background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-24deg);
+      animation: buyBtnShine 2.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .daily-inline-pill span { font-size: 12.5px; font-weight: 700; color: #166534; }
+    .daily-inline-pill strong { font-size: 13.5px; font-weight: 900; color: var(--sg-accent); }
+    .daily-inline-sep { color: #15803d; font-weight: 800; font-size: 12px; }
+    .buy-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--sg-primary) 0%, var(--sg-primary-dark) 100%);
+      color: #ffffff;
+      border: 1px solid var(--sg-primary-dark);
+      padding: 13px 26px;
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+    .buy-btn::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -80%;
+      width: 55%;
+      height: 140%;
+      background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
+      transform: skewX(-24deg);
+      animation: buyBtnShine 2.3s ease-in-out infinite;
+      pointer-events: none;
+    }
     .buy-btn:active { transform: scale(0.96); }
 
     .my-pkg-days-pill { display: inline-flex; align-items: center; justify-content: center; gap: 5px; background: var(--sg-green-tint); color: var(--sg-accent); border: 1px solid #86efac; font-size: 12.5px; font-weight: 800; padding: 9px 13px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
@@ -776,19 +928,14 @@
       </div>
       <div class="shimmer-box" style="width:125px;height:18px;margin-bottom:14px;"></div>
       <div class="shimmer-plan-card">
-        <div style="display:flex;justify-content:space-between;margin-bottom:14px;">
-          <div>
-            <div class="shimmer-box" style="width:55px;height:11px;margin-bottom:6px;"></div>
-            <div class="shimmer-box" style="width:95px;height:26px;"></div>
-          </div>
-          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-            <div class="shimmer-box" style="width:85px;height:12px;"></div>
-            <div class="shimmer-box" style="width:110px;height:12px;"></div>
-          </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div class="shimmer-box" style="width:86px;height:26px;"></div>
+          <div class="shimmer-box" style="width:34px;height:34px;border-radius:999px;"></div>
+          <div class="shimmer-box" style="width:96px;height:26px;"></div>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div class="shimmer-box" style="width:145px;height:36px;border-radius:10px;"></div>
-          <div class="shimmer-box" style="width:95px;height:36px;border-radius:10px;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div class="shimmer-box" style="flex:1;height:40px;border-radius:12px;"></div>
+          <div class="shimmer-box" style="width:92px;height:44px;border-radius:12px;"></div>
         </div>
       </div>
     </div>
@@ -1175,7 +1322,7 @@
       <div id="paymentPage" class="section">
         <div class="page-bar">
           <button class="back-btn" onclick="promptLeavePaymentPage()"><i class="fas fa-arrow-left"></i></button>
-          <h2>Pay &amp; Activate</h2>
+          <h2>pay &amp; Activate</h2>
         </div>
         <div class="qr-card">
           <div class="qr-amount-chip"><span class="qr-amount-label">Payable Amount</span><div class="qr-pay-amount" id="payQrAmount">₹0</div></div>
@@ -2347,7 +2494,25 @@
     function renderDashboardPlans() {
       const listEl = document.getElementById("dashPlansList"); if (!listEl) return;
       if (!state.plans?.length) { listEl.innerHTML = '<div class="panel-card"><div class="empty-state">No plans available yet.</div></div>'; return; }
-      listEl.innerHTML = state.plans.map(plan => '<div class="popular-plan-card"><div class="popular-plan-top"><div class="popular-pkg-block"><span class="popular-pkg-label">Package</span><span class="popular-pkg-amount">₹' + escapeHtml(plan.pkg) + '</span></div><div class="popular-badges-right"><span class="popular-return-tag">Validity: <strong>' + escapeHtml(plan.tenure) + ' Days</strong></span><span class="popular-return-tag">Total Reward: <strong>₹' + escapeHtml(plan.total) + '</strong></span></div></div><div class="popular-bottom-row"><div class="daily-inline-pill"><span>Daily rewards</span><strong>' + fmtDaily(plan.total, plan.tenure) + '</strong></div><button class="buy-btn" onclick="activatePlan(' + Number(plan.pkg) + ', ' + Number(plan.total) + ', ' + Number(plan.tenure) + ')">Buy Now</button></div></div>').join("");
+      listEl.innerHTML = state.plans.map(plan => {
+        const pkgNum = Number(plan.pkg) || 0, totalNum = Number(plan.total) || 0, tenureNum = Number(plan.tenure) || 1;
+        const gainPct = pkgNum > 0 ? Math.max(0, Math.round(((totalNum - pkgNum) / pkgNum) * 100)) : 0;
+        return '<div class="popular-plan-card">' +
+          '<div class="fintech-plan-head">' +
+            '<span class="fintech-plan-pill"><i class="fas fa-bolt"></i> Growth Plan</span>' +
+            (gainPct > 0 ? ('<span class="fintech-gain-chip"><i class="fas fa-arrow-trend-up"></i> +' + gainPct + '% Return</span>') : '') +
+          '</div>' +
+          '<div class="fintech-amount-banner">' +
+            '<div class="fintech-amt-col"><span class="fintech-amt-lbl">Package</span><span class="fintech-amt-in">₹' + escapeHtml(plan.pkg) + '</span></div>' +
+            '<div class="fintech-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>' +
+            '<div class="fintech-amt-col right"><span class="fintech-amt-lbl">Total Received</span><span class="fintech-amt-out">₹' + escapeHtml(plan.total) + '</span></div>' +
+          '</div>' +
+          '<div class="popular-bottom-row">' +
+            '<div class="daily-inline-pill"><span>Daily </span><strong>' + fmtDaily(plan.total, plan.tenure) + '</strong><span class="daily-inline-sep">&bull;</span><span>Upto</span><strong>' + escapeHtml(plan.tenure) + ' Days</strong></div>' +
+            '<button class="buy-btn" onclick="activatePlan(' + pkgNum + ', ' + totalNum + ', ' + tenureNum + ')">Buy</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
     }
 
     function activatePlan(pkg, total, tenure) {
@@ -2426,7 +2591,7 @@
         const completedDays = item.completedDays !== undefined ? Number(item.completedDays) : Math.max(0, Math.min(totalTenure, totalTenure - daysLeft));
         const progressPercent = Math.round((completedDays / totalTenure) * 100), dateVal = String(item.startDate || item.createdAt || "-").split(" | ")[0];
         const utrHtml = item.utr ? ('<span class="popular-return-tag id-copy-row">UTR: <strong>' + escapeHtml(item.utr) + '</strong> <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'UTR\', \'' + escapeHtml(item.utr) + '\')"><i class="fas fa-copy"></i> Copy</button></span>') : '';
-        return '<div class="popular-plan-card"><div class="popular-plan-top" style="margin-bottom:10px;"><div class="popular-pkg-block"><span class="popular-pkg-label">Package</span><span class="popular-pkg-amount">₹' + escapeHtml(item.pkg) + '</span></div><div class="popular-badges-right"><span class="popular-return-tag">Validity: <strong>' + totalTenure + ' Days</strong></span>' + utrHtml + '</div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed #cbd5e1;"><span class="popular-return-tag">Daily rewards: <strong>' + fmtDaily(item.total, item.tenure) + '</strong></span><span class="popular-return-tag">Start: <strong>' + escapeHtml(dateVal) + '</strong></span></div><div class="popular-bottom-row"><div class="daily-inline-pill"><span>Total Reward</span><strong>' + fmtRs(item.total) + '</strong></div><span class="my-pkg-days-pill"><i class="fas fa-sync-alt"></i> Running</span></div><div class="pkg-progress-wrap"><div class="pkg-progress-meta"><span>Progress (' + completedDays + '/' + totalTenure + ' Days)</span><strong>' + daysLeft + ' ' + (daysLeft === 1 ? "Day" : "Days") + ' Left</strong></div><div class="pkg-progress-track"><div class="pkg-progress-fill" style="width:' + progressPercent + '%;"></div></div></div><div class="pkg-maturity-note"><i class="fas fa-circle-info" style="color:var(--sg-primary);"></i> After ' + daysLeft + ' more ' + (daysLeft === 1 ? 'day' : 'days') + ', Total Reward <b>' + fmtRs(item.total) + '</b> will automatically unlock for withdrawal in your Main Wallet.</div></div>';
+        return '<div class="popular-plan-card"><div class="fintech-plan-head"><span class="fintech-plan-pill"><i class="fas fa-sync-alt"></i> Active Package</span>' + utrHtml + '</div><div class="fintech-amount-banner"><div class="fintech-amt-col"><span class="fintech-amt-lbl">Package</span><span class="fintech-amt-in">₹' + escapeHtml(item.pkg) + '</span></div><div class="fintech-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div><div class="fintech-amt-col right"><span class="fintech-amt-lbl">Total Reward</span><span class="fintech-amt-out">₹' + escapeHtml(item.total) + '</span></div></div><div class="popular-bottom-row"><div class="daily-inline-pill"><span>Daily rewards</span><strong>' + fmtDaily(item.total, item.tenure) + '</strong><span class="daily-inline-sep">&bull;</span><span>Start</span><strong>' + escapeHtml(dateVal) + '</strong></div><span class="my-pkg-days-pill"><i class="fas fa-clock"></i> ' + totalTenure + 'd</span></div><div class="pkg-progress-wrap"><div class="pkg-progress-meta"><span>Progress (' + completedDays + '/' + totalTenure + ' Days)</span><strong>' + daysLeft + ' ' + (daysLeft === 1 ? "Day" : "Days") + ' Left</strong></div><div class="pkg-progress-track"><div class="pkg-progress-fill" style="width:' + progressPercent + '%;"></div></div></div><div class="pkg-maturity-note"><i class="fas fa-circle-info" style="color:var(--sg-primary);"></i> After ' + daysLeft + ' more ' + (daysLeft === 1 ? 'day' : 'days') + ', Total Reward <b>' + fmtRs(item.total) + '</b> will automatically unlock for withdrawal in your Main Wallet.</div></div>';
       }).join("");
     }
 
@@ -3032,7 +3197,7 @@
     }
     async function processWithdrawal(txId, decision) {
       if (adminActionBusy) return; adminActionBusy = true; renderAdminWithdrawals(); showActionLoader(decision === "APPROVED" ? "Approving withdrawal..." : "Rejecting withdrawal...");
-      try { const res = await apiCall({ action: "processWithdrawal", adminToken: state.adminToken, transactionId: txId, decision }); if (res.success) { const wdrs = res.withdrawals || []; state.adminWithdrawals = wdrs; state.snapshots.adminWithdrawals = snapshotOf(wdrs); updateAdminApprovalCounts(); renderAdminWithdrawals(wdrs); showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) }); } }
+      try { const res = await apiCall({ action: "processWithdrawal", adminToken: state.adminToken, transactionId: txId, decision }); if (!res.success) return showModal({ type: "err", title: "Error", note: escapeHtml(res.message) }); const wdrs = res.withdrawals || []; state.adminWithdrawals = wdrs; state.snapshots.adminWithdrawals = snapshotOf(wdrs); updateAdminApprovalCounts(); renderAdminWithdrawals(wdrs); showModal({ type: "ok", title: "Updated!", note: escapeHtml(res.message) }); }
       finally { hideActionLoader(); adminActionBusy = false; renderAdminWithdrawals(); }
     }
   </script>
