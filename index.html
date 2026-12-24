@@ -413,9 +413,10 @@
     .header-pill-btn { height: 30px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; line-height: 1; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
     .header-share-pill { background: var(--sg-surface); border: none; color: var(--sg-ink); }
     .header-coin-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .header-coin-pill { background: var(--sg-green-bg); border: none; color: var(--sg-accent); }
-    .header-reward-count { position: absolute; top: -6px; right: -4px; min-width: 15px; height: 15px; padding: 0 3px; border-radius: 999px; background: var(--sg-red); color: #ffffff; font-size: 9px; font-weight: 800; line-height: 1; display: none; align-items: center; justify-content: center; pointer-events: none; z-index: 2; }
-    .header-reward-count.show { display: inline-flex; }
+    .header-coin-pill { background: var(--sg-green-bg); border: 1px solid #bbf7d0; color: var(--sg-accent); gap: 5px; padding: 0 11px; }
+    .header-coin-num { font-size: 12px; font-weight: 900; color: #14532d; }
+    .header-reward-count { position: absolute; top: -3px; right: -2px; width: 10px; height: 10px; border-radius: 999px; background: var(--sg-red); border: 2px solid #ffffff; display: none; pointer-events: none; z-index: 2; }
+    .header-reward-count.show { display: inline-block; }
 
     .sidebar { position: fixed; top: var(--sg-header-h); left: -265px; width: 265px; height: calc(var(--sg-vh) - var(--sg-header-h) - env(safe-area-inset-bottom, 0px)); background-color: #ffffff; color: var(--sg-ink); border-right: 1px solid #e2e8f0; transition: left 0.24s ease; z-index: 999; display: flex; flex-direction: column; padding-top: 8px; }
     .sidebar.active { left: 0; }
@@ -477,7 +478,7 @@
     .section-heading-accent::before { content: ""; display: inline-block; width: 4px; height: 16px; border-radius: 4px; background: var(--sg-primary); }
     .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
 
-    /* ================= COMPACT FINTECH POPULAR PLAN CARD (NO TOP BAR, 3+ CARDS FIT) ================= */
+    /* ================= COMPACT FINTECH POPULAR PLAN CARD ================= */
     .popular-plan-card {
       position: relative;
       background: #ffffff;
@@ -490,165 +491,26 @@
     }
     .popular-plan-card:last-child { margin-bottom: 0; }
     .popular-plan-card:active { transform: scale(0.99); border-color: #93c5fd; }
-    .fintech-plan-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .fintech-plan-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--sg-blue-tint);
-      color: var(--sg-primary-dark);
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.25px;
-      text-transform: uppercase;
-    }
-    .fintech-gain-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--sg-green-bg);
-      color: #15803d;
-      border: 1px solid #bbf7d0;
-      font-size: 10.5px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-    .fintech-amount-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 11px;
-      padding: 7px 11px;
-      margin-bottom: 8px;
-    }
-    .fintech-amt-col {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      min-width: 0;
-    }
+    .fintech-plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .fintech-plan-pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: var(--sg-blue-tint); color: var(--sg-primary-dark); font-size: 10px; font-weight: 900; letter-spacing: 0.25px; text-transform: uppercase; }
+    .fintech-gain-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--sg-green-bg); color: #15803d; border: 1px solid #bbf7d0; font-size: 10.5px; font-weight: 900; white-space: nowrap; }
+    .fintech-amount-banner { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px; padding: 7px 11px; margin-bottom: 8px; }
+    .fintech-amt-col { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
     .fintech-amt-col.right { align-items: flex-end; text-align: right; }
-    .fintech-amt-lbl {
-      font-size: 9.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--sg-muted);
-    }
-    .fintech-amt-in {
-      font-size: 19px;
-      font-weight: 900;
-      color: #0f172a;
-      letter-spacing: -0.3px;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-    .fintech-amt-out {
-      font-size: 19px;
-      font-weight: 900;
-      color: #15803d;
-      letter-spacing: -0.3px;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-    .fintech-flow-arrow {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: var(--sg-accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11.5px;
-      flex-shrink: 0;
-    }
+    .fintech-amt-lbl { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: var(--sg-muted); }
+    .fintech-amt-in { font-size: 19px; font-weight: 900; color: #0f172a; letter-spacing: -0.3px; line-height: 1.1; white-space: nowrap; }
+    .fintech-amt-out { font-size: 19px; font-weight: 900; color: #15803d; letter-spacing: -0.3px; line-height: 1.1; white-space: nowrap; }
+    .fintech-flow-arrow { width: 26px; height: 26px; border-radius: 50%; background: #ffffff; border: 1px solid #cbd5e1; color: var(--sg-accent); display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; flex-shrink: 0; }
     .popular-return-tag { font-size: 12px; font-weight: 700; color: #334155; white-space: nowrap; }
     .popular-return-tag strong { color: var(--sg-ink); font-weight: 800; }
-    .popular-bottom-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .daily-inline-pill {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      background: var(--sg-green-bg);
-      border: 1px solid #86efac;
-      padding: 8px 10px;
-      border-radius: 10px;
-      white-space: nowrap;
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-    .daily-inline-pill::after {
-      content: "";
-      position: absolute;
-      top: -20%;
-      left: -80%;
-      width: 55%;
-      height: 140%;
-      background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%);
-      transform: skewX(-24deg);
-      animation: buyBtnShine 2.5s ease-in-out infinite;
-      pointer-events: none;
-    }
+    .popular-bottom-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .daily-inline-pill { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 5px; background: var(--sg-green-bg); border: 1px solid #86efac; padding: 8px 10px; border-radius: 10px; white-space: nowrap; min-width: 0; flex: 1 1 auto; }
+    .daily-inline-pill::after { content: ""; position: absolute; top: -20%; left: -80%; width: 55%; height: 140%; background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%); transform: skewX(-24deg); animation: buyBtnShine 2.5s ease-in-out infinite; pointer-events: none; }
     .daily-inline-pill span { font-size: 11px; font-weight: 700; color: #166534; }
     .daily-inline-pill strong { font-size: 12px; font-weight: 900; color: var(--sg-accent); }
     .daily-inline-sep { color: #15803d; font-weight: 800; font-size: 11px; }
-    .buy-btn {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--sg-primary) 0%, var(--sg-primary-dark) 100%);
-      color: #ffffff;
-      border: 1px solid var(--sg-primary-dark);
-      padding: 8px 18px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.25px;
-      cursor: pointer;
-      width: auto;
-      min-width: 78px;
-      margin-left: auto;
-      flex-shrink: 0;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.15s ease;
-    }
-    .buy-btn::after {
-      content: "";
-      position: absolute;
-      top: -20%;
-      left: -80%;
-      width: 55%;
-      height: 140%;
-      background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
-      transform: skewX(-24deg);
-      animation: buyBtnShine 2.3s ease-in-out infinite;
-      pointer-events: none;
-    }
+    .buy-btn { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--sg-primary) 0%, var(--sg-primary-dark) 100%); color: #ffffff; border: 1px solid var(--sg-primary-dark); padding: 8px 18px; border-radius: 10px; font-size: 13px; font-weight: 900; letter-spacing: 0.25px; cursor: pointer; width: auto; min-width: 78px; margin-left: auto; flex-shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.15s ease; }
+    .buy-btn::after { content: ""; position: absolute; top: -20%; left: -80%; width: 55%; height: 140%; background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); transform: skewX(-24deg); animation: buyBtnShine 2.3s ease-in-out infinite; pointer-events: none; }
     .buy-btn:active { transform: scale(0.96); }
 
     .my-pkg-days-pill { display: inline-flex; align-items: center; justify-content: center; gap: 5px; background: var(--sg-green-tint); color: var(--sg-accent); border: 1px solid #86efac; font-size: 12.5px; font-weight: 800; padding: 9px 13px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
@@ -709,39 +571,109 @@
 
     .scratch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .scratch-tile { border-radius: 14px; padding: 16px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 146px; position: relative; overflow: hidden; transition: transform 0.15s ease; }
-    .scratch-tile.unscratched { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; cursor: pointer; }
-    .scratch-tile.unscratched::after { content: ""; position: absolute; top: -20%; left: -80%; width: 55%; height: 140%; background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%); transform: skewX(-24deg); animation: buyBtnShine 2.6s ease-in-out infinite; pointer-events: none; }
+    .scratch-tile.unscratched { background: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #1d4ed8 100%); color: #ffffff; cursor: pointer; border: 1px solid #93c5fd; }
+    .scratch-tile.unscratched::after { content: ""; position: absolute; top: -20%; left: -80%; width: 55%; height: 140%; background: linear-gradient(120deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.42) 50%, rgba(255,255,255,0) 100%); transform: skewX(-24deg); animation: buyBtnShine 2.2s ease-in-out infinite; pointer-events: none; }
     .scratch-tile.unscratched:active { transform: scale(0.96); }
     .scratch-tile.scratched { background: var(--sg-green-bg); border: 1px dashed #86efac; color: var(--sg-ink); }
     .st-icon-circle { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 8px; }
-    .scratch-tile.unscratched .st-icon-circle { background: rgba(255, 255, 255, 0.2); color: #ffffff; }
+    .scratch-tile.unscratched .st-icon-circle { background: rgba(255, 255, 255, 0.22); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.55); }
     .scratch-tile.scratched .st-icon-circle { background: var(--sg-green-tint); color: var(--sg-accent); }
-    .st-tile-title { font-size: 15px; font-weight: 800; line-height: 1.2; }
+    .st-tile-title { font-size: 15px; font-weight: 900; line-height: 1.2; }
     .scratch-tile.scratched .st-tile-title { color: #166534; font-size: 18px; }
     .st-tile-sub { font-size: 11px; margin-top: 4px; opacity: 0.92; }
-    .st-tile-pill { margin-top: 8px; font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 12px; display: inline-block; }
-    .scratch-tile.unscratched .st-tile-pill { background: #ffffff; color: var(--sg-primary-dark); }
+    .st-tile-pill { margin-top: 8px; font-size: 10.5px; font-weight: 900; padding: 3px 10px; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px; }
+    .scratch-tile.unscratched .st-tile-pill { background: #facc15; color: #0f172a; }
     .scratch-tile.scratched .st-tile-pill { background: var(--sg-green-tint); color: #166534; }
 
-    .scratch-modal-box { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; width: 100%; max-width: 340px; border-radius: 16px; padding: 20px 18px 22px; text-align: center; position: relative; }
-    .scratch-modal-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.22); color: #ffffff; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; z-index: 5; }
+    /* ================= REAL & PROFESSIONAL SCRATCH POPUP ================= */
+    .scratch-modal-box {
+      background: linear-gradient(165deg, #0b2768 0%, #1d4ed8 58%, #0f172a 100%);
+      color: #ffffff;
+      width: 100%;
+      max-width: 350px;
+      border-radius: 22px;
+      padding: 20px 18px 20px;
+      text-align: center;
+      position: relative;
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
+    }
+    .scratch-modal-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.18); color: #ffffff; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; z-index: 5; }
     .scratch-modal-close:active { transform: scale(0.92); background: var(--sg-red); }
-    .scratch-modal-header { margin-bottom: 14px; padding-right: 24px; }
-    .scratch-modal-kicker { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; color: var(--sg-blue-tint); }
-    .scratch-modal-title { font-size: 19px; font-weight: 900; color: #ffffff; margin-top: 2px; }
+    .scratch-modal-header { margin-bottom: 12px; padding-right: 26px; }
+    .scratch-modal-kicker { font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 1.3px; color: #facc15; }
+    .scratch-modal-title { font-size: 20px; font-weight: 900; color: #ffffff; margin-top: 2px; }
     .scratch-box-wrap { display: flex; flex-direction: column; align-items: center; }
-    .scratch-card-frame.vertical { position: relative; width: 240px; height: 340px; max-width: 100%; border-radius: 14px; overflow: hidden; background: var(--sg-green-bg); border: 2px solid #86efac; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; user-select: none; }
+    .scratch-card-frame.vertical {
+      position: relative;
+      width: 252px;
+      height: 332px;
+      max-width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #ffffff 0%, #f0fdf4 68%, #dcfce7 100%);
+      border: 3px solid #facc15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      user-select: none;
+    }
+    .scratch-card-frame.vertical::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+      transform: translateX(-140%);
+      animation: foilShimmerSlide 2.6s ease-in-out infinite;
+    }
+    .scratch-card-frame.vertical.revealed::before { display: none; }
+    @keyframes foilShimmerSlide {
+      0%, 55% { transform: translateX(-140%); }
+      100% { transform: translateX(140%); }
+    }
     .scratch-prize { padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .scratch-prize .sp-badge { font-size: 11px; font-weight: 800; color: #166534; background: #ffffff; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.8px; border: 1px solid #86efac; }
+    .scratch-prize .sp-badge { font-size: 11px; font-weight: 900; color: #166534; background: #ffffff; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.9px; border: 1px solid #86efac; }
     .scratch-prize .sp-coins { font-size: 38px; font-weight: 900; color: var(--sg-primary-dark); margin: 12px 0 6px; line-height: 1.05; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    .scratch-prize .sp-sub { font-size: 12.5px; font-weight: 700; color: #15803d; max-width: 196px; }
+    #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; z-index: 2; }
+    #scratchCanvas:active { cursor: grabbing; }
+    .scratch-foil-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 3;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #facc15;
+      border: 1px solid rgba(250, 204, 21, 0.72);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      animation: swipeHandCue 1.35s ease-in-out infinite;
+    }
+    .scratch-foil-cue.hidden { display: none !important; }
+    @keyframes swipeHandCue {
+      0%, 100% { transform: translateX(calc(-50% - 12px)); }
+      50% { transform: translateX(calc(-50% + 12px)); }
+    }
     .sg-dots { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .sg-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--sg-primary); animation: sgDotBounce 1.1s infinite ease-in-out; }
     .sg-dots span:nth-child(2) { animation-delay: 0.18s; background: var(--sg-accent); }
     .sg-dots span:nth-child(3) { animation-delay: 0.36s; background: var(--sg-primary); }
     @keyframes sgDotBounce { 0%, 80%, 100% { transform: translateY(0) scale(0.8); opacity: 0.45; } 40% { transform: translateY(-7px) scale(1.15); opacity: 1; } }
-    .scratch-prize .sp-sub { font-size: 12.5px; font-weight: 700; color: #15803d; max-width: 190px; }
-    #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: none; }
-    .scratch-hint { font-size: 12.5px; color: #ffffff; font-weight: 600; margin-top: 12px; text-align: center; min-height: 18px; }
+    .scratch-hint { font-size: 12.5px; color: #e2e8f0; font-weight: 700; margin-top: 12px; text-align: center; min-height: 18px; }
+    .scratch-progress-mini { width: 100%; max-width: 252px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); overflow: hidden; margin-top: 8px; }
+    .scratch-progress-mini > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #facc15, #4ade80); transition: width 0.14s ease; }
 
     .admin-top-nav { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; margin-bottom: 12px; -webkit-overflow-scrolling: touch; }
     .admin-top-nav::-webkit-scrollbar { display: none; }
@@ -867,7 +799,7 @@
     .bottom-nav button i { font-size: 18px; }
     .bottom-nav button.active { color: var(--sg-primary); }
 
-    .modal-backdrop { position: fixed; inset: 0; width: 100vw; height: var(--sg-vh); background: rgba(15, 23, 42, 0.45); display: none; align-items: center; justify-content: center; z-index: 2000; padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 18px; }
+    .modal-backdrop { position: fixed; inset: 0; width: 100vw; height: var(--sg-vh); background: rgba(15, 23, 42, 0.52); display: none; align-items: center; justify-content: center; z-index: 2000; padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 18px; }
     .modal-backdrop.active { display: flex; }
     .modal-box { background: #fff; width: 100%; max-width: 360px; border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px 18px; text-align: center; position: relative; }
     .modal-close-x { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #cbd5e1; background: var(--sg-surface); color: var(--sg-ink); font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
@@ -1182,9 +1114,9 @@
             <i class="fas fa-share-nodes"></i><span>Share</span>
           </button>
           <div class="header-coin-wrap">
-            <span class="header-reward-count" id="headerRewardCount">0</span>
+            <span class="header-reward-count" id="headerRewardCount" aria-hidden="true"></span>
             <button type="button" class="header-pill-btn header-coin-pill" onclick="openRewardsPage()" title="Coins Wallet & Scratch Card" aria-label="Coins Wallet & Scratch Card">
-              <span aria-hidden="true">🪙</span><span>Coins</span>
+              <span aria-hidden="true">🪙</span><span class="header-coin-num" id="headerCoinsCount">0</span>
             </button>
           </div>
         </div>
@@ -1379,7 +1311,7 @@
         </div>
       </div>
 
-      <!-- 6. TRANSACTIONS (FULL PAGE, NO NAV, STICKY SEARCH, NO LEFT/RIGHT BORDER, WITH DIVIDERS) -->
+      <!-- 6. TRANSACTIONS -->
       <div id="transactions" class="section">
         <div class="page-bar"><h2>Transaction History</h2></div>
         <div class="tx-search-sticky">
@@ -1667,24 +1599,27 @@
     </div>
   </div>
 
-  <!-- Vertical Scratch Card Pop-up Window -->
+  <!-- Vertical Scratch Card Pop-up Window (Real Foil + Clear Swipe Cue) -->
   <div class="modal-backdrop" id="scratchPopupModal">
     <div class="scratch-modal-box">
       <button type="button" class="scratch-modal-close" onclick="closeScratchPopup()" aria-label="Close"><i class="fas fa-times"></i></button>
-      <div class="scratch-modal-header"><div class="scratch-modal-kicker">SmartGrow Reward</div><div class="scratch-modal-title" id="scratchPopupTitle">Scratch Card</div></div>
+      <div class="scratch-modal-header"><div class="scratch-modal-kicker">Instant Reward Turn</div><div class="scratch-modal-title" id="scratchPopupTitle">Scratch Card</div></div>
       <div class="scratch-box-wrap">
         <div class="scratch-card-frame vertical" id="scratchCardFrame">
           <div class="scratch-prize">
             <div class="sp-badge" id="scratchPrizeBadge">MYSTERY REWARD</div>
             <div class="sp-coins" id="scratchPrizeCoins"><span class="sg-dots"><span></span><span></span><span></span></span></div>
-            <div class="sp-sub" id="scratchPrizeSub">Scratch card to see your reward</div>
+            <div class="sp-sub" id="scratchPrizeSub">Reward unlocks as you scratch</div>
           </div>
-          <canvas id="scratchCanvas" width="240" height="340"></canvas>
+          <canvas id="scratchCanvas" width="252" height="332"></canvas>
+          <div class="scratch-foil-cue" id="scratchFoilCue"><i class="fas fa-hand-pointer"></i> Swipe finger to scratch</div>
         </div>
-        <div class="scratch-hint" id="scratchHintText">Swipe your finger across the card to scratch</div>
+        <div class="scratch-progress-mini"><i id="scratchProgressBar"></i></div>
+        <div class="scratch-hint" id="scratchHintText">Rub the metallic foil with your finger to reveal</div>
       </div>
-      <div class="modal-actions" style="margin-top:14px;">
-        <button type="button" class="btn-primary hidden" id="btnScratchDone" style="background:var(--sg-accent);" onclick="closeScratchPopup()"><i class="fas fa-check"></i> Done</button>
+      <div class="modal-actions" style="margin-top:12px;">
+        <button type="button" class="btn-outline" id="btnScratchNow" style="background:rgba(255,255,255,0.14);color:#ffffff;border-color:rgba(255,255,255,0.35);" onclick="instantScratchReveal()"><i class="fas fa-wand-magic-sparkles"></i> Scratch Now</button>
+        <button type="button" class="btn-primary hidden" id="btnScratchDone" style="background:var(--sg-accent);" onclick="closeScratchPopup()"><i class="fas fa-check"></i> Claim &amp; Done</button>
       </div>
     </div>
   </div>
@@ -1725,6 +1660,33 @@
     const sectionSpinnerTimers = {};
     const adminUserDrawerState = {};
 
+    function hasActivePackage() {
+      if (Array.isArray(state.myPackages) && state.myPackages.some(item => ["running", "active"].includes(String(item.status || "").trim().toLowerCase()))) {
+        return true;
+      }
+      return Number(state.user?.activePackages || 0) > 0;
+    }
+
+    function showRequireActivePackageAlert() {
+      showModal({
+        type: "info",
+        title: "Package Purchase is Required.",
+        note: "निकासी करने के लिए आपके खाते में कम से कम एक सक्रिय पैकेज होना आवश्यक है। कृपया पहले पैकेज खरीदेंज खरीदें।",
+        buttons: [
+          {
+            label: "OK",
+            className: "btn-primary",
+            onClick: () => {
+              navigateTo("dashboard");
+              setTimeout(() => {
+                document.getElementById("popularPlansSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }, 120);
+            }
+          }
+        ]
+      });
+    }
+
     function getISTDateKey() {
       try {
         const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
@@ -1737,10 +1699,6 @@
       return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
     }
 
-    function getDailyScratchPromptKey(mobile) {
-      return "sg_daily_scratch_prompt_" + (mobile || "guest") + "_" + getISTDateKey();
-    }
-
     function findUnscratchedTodayCard() {
       const todayKey = getISTDateKey();
       if (state.todayCard && String(state.todayCard.status || "").toUpperCase() === "UNSCRATCHED") {
@@ -1748,7 +1706,9 @@
         if (!dk || dk === todayKey) return state.todayCard;
       }
       const hist = Array.isArray(state.scratchHistory) ? state.scratchHistory : [];
-      return hist.find(c => String(c.status || "").toUpperCase() === "UNSCRATCHED" && (!c.dateKey || String(c.dateKey).trim() === todayKey)) || null;
+      const match = hist.find(c => String(c.status || "").toUpperCase() === "UNSCRATCHED" && (!c.dateKey || String(c.dateKey).trim() === todayKey));
+      if (match) return match;
+      return hist.find(c => String(c.status || "").toUpperCase() === "UNSCRATCHED") || null;
     }
 
     function maybeAutoOpenDailyScratchPopup() {
@@ -1756,16 +1716,12 @@
       if (document.getElementById("scratchPopupModal")?.classList.contains("active")) return false;
       if (document.getElementById("customModal")?.classList.contains("active")) return false;
       if (state.currentSection === "paymentPage" || state.currentSection === "admin") return false;
-      const promptKey = getDailyScratchPromptKey(state.session.mobile);
-      try { if (localStorage.getItem(promptKey) === "1") return false; } catch (e) {}
       const card = findUnscratchedTodayCard();
       if (!card) return false;
-      try { localStorage.setItem(promptKey, "1"); } catch (e) {}
       openScratchPopup(card.cardId);
       return true;
     }
 
-    // Block general text copy/cut/contextmenu while keeping inputs & explicit Copy buttons working
     (function setupCopyProtection() {
       const isEditable = (el) => !!(el && el.closest && el.closest("input, textarea, [contenteditable='true']"));
       document.addEventListener("copy", (e) => { if (!isEditable(e.target)) e.preventDefault(); });
@@ -2105,7 +2061,6 @@
 
       if (state.currentSection === "admin" && state.adminToken) { handleAdminLogout(); state.suppressPopState = true; navigateTo("dashboard", false, true); state.suppressPopState = false; return; }
       if (state.currentSection === "paymentPage") {
-        // Re-anchor history entry so mobile back triggers the UTR exit alert instead of silently leaving
         try { history.pushState({ sgTag: "section", sgSection: "paymentPage" }, "", window.location.href); } catch (e) {}
         promptLeavePaymentPage();
         return;
@@ -2197,9 +2152,16 @@
       if (data.notificationsSent !== undefined) document.getElementById("sentCount").innerText = data.notificationsSent;
     }
 
+    function updateHeaderCoinsDisplay(coins) {
+      const el = document.getElementById("headerCoinsCount");
+      if (el) el.textContent = String(Math.max(0, Math.floor(Number(coins) || 0)));
+    }
+
     function updateHeaderRewardBadge(count) {
       const n = Math.max(0, Math.floor(Number(count) || 0)), el = document.getElementById("headerRewardCount");
-      if (!el) return; el.textContent = String(n); el.classList.toggle("show", n > 0);
+      if (!el) return;
+      el.classList.toggle("show", n > 0);
+      el.title = n > 0 ? (n + " Scratch Card available") : "";
     }
 
     function updateAdminApprovalCounts() {
@@ -2344,13 +2306,16 @@
       if (targetSection === "transactions") renderFilteredTransactions();
       if (targetSection === "rewards") renderScratchGridUI();
       if (targetSection === "coinHistory") renderCoinHistoryPage();
-      if (hadCache) maybeAutoOpenDailyScratchPopup();
+      if (hadCache && targetSection !== "paymentPage") {
+        hideShimmer();
+        maybeAutoOpenDailyScratchPopup();
+      }
       if (!state.initialBootComplete) {
-        showShimmer();
-        const safetyTimer = setTimeout(() => { state.initialBootComplete = true; hideShimmer(); }, 4500);
+        if (!hadCache) showShimmer();
+        const safetyTimer = setTimeout(() => { state.initialBootComplete = true; hideShimmer(); maybeAutoOpenDailyScratchPopup(); }, 3500);
         try { await Promise.all([refreshDashboard(true).catch(() => {}), loadPackagesPage(true).catch(() => {}), loadReferralsPage(true).catch(() => {}), loadAllTransactions(true).catch(() => {})]); }
         finally { clearTimeout(safetyTimer); state.initialBootComplete = true; hideShimmer(); maybeAutoOpenDailyScratchPopup(); }
-      } else { hideShimmer(); runSilentBackgroundSync(); }
+      } else { hideShimmer(); maybeAutoOpenDailyScratchPopup(); runSilentBackgroundSync(); }
       startUserBackgroundSync();
     }
 
@@ -2430,6 +2395,7 @@
       const coins = Math.max(0, Math.floor(Number(u.coins) || 0)), rate = Math.max(1, Number(state.settings.coinsPerRupee) || 10), minC = Math.max(1, Math.floor(Number(state.settings.minCoinsConvert) || 10));
       const rs = state.rewardsSummary || { lifetimeTotalCoins: Math.max(Math.floor(Number(u.lifetimeTotalCoins) || 0), Math.floor(Number(u.lifetimeEarnedCoins) || 0) + Math.floor(Number(u.lifetimeScratchCoins) || 0), coins) };
       const ci = state.conversionInfo || { coinsPerRupee: rate, minCoinsConvert: minC, availableCoins: coins, availableCashValue: Math.round(((coins / rate) + Number.EPSILON) * 100) / 100, canConvert: coins >= minC, coinsNeededToConvert: Math.max(0, minC - coins), progressPercent: Math.min(100, Math.round((coins / minC) * 100)) };
+      updateHeaderCoinsDisplay(coins);
       document.getElementById("rewardCoinsSummary").textContent = coins + " = ₹" + Number(ci.availableCashValue ?? (coins / rate)).toFixed(2);
       document.getElementById("rewardLifetimeTotal").textContent = rs.lifetimeTotalCoins;
       document.getElementById("rewardRatePill").textContent = "🪙 " + (ci.coinsPerRupee || rate) + "=₹1";
@@ -2440,6 +2406,7 @@
     function syncUserUI() {
       const u = state.user; if (!u) return;
       document.getElementById("headerGreeting").textContent = "Hi, " + (u.name || "User");
+      updateHeaderCoinsDisplay(u.coins);
       document.getElementById("dashTotalBal").textContent = fmtRs(getUserMainWallet(u));
       document.getElementById("dashWithdrawableHint").textContent = "Withdrawable Balance: " + fmtRs(getUserWithdrawable(u));
       renderRewardsSummaryUI();
@@ -2658,20 +2625,30 @@
       gridBox.innerHTML = '<div class="scratch-grid">' + cards.map(c => {
         const isNew = String(c.status || "").toUpperCase() === "UNSCRATCHED", dateLabel = String(c.scratchedAt || c.createdAt || c.dateKey || "").split(" | ")[0];
         return isNew
-          ? '<div class="scratch-tile unscratched" onclick="openScratchPopup(\'' + escapeHtml(c.cardId) + '\')" role="button" tabindex="0"><div class="st-icon-circle"><i class="fas fa-coins"></i></div><div class="st-tile-title">New Card</div><div class="st-tile-sub">' + escapeHtml(dateLabel) + '</div><span class="st-tile-pill">Tap to Scratch</span></div>'
+          ? '<div class="scratch-tile unscratched" onclick="openScratchPopup(\'' + escapeHtml(c.cardId) + '\')" role="button" tabindex="0"><div class="st-icon-circle"><i class="fas fa-hand-pointer"></i></div><div class="st-tile-title">Scratch Turn</div><div class="st-tile-sub">' + escapeHtml(dateLabel) + '</div><span class="st-tile-pill"><i class="fas fa-sparkles"></i> Tap to Scratch</span></div>'
           : '<div class="scratch-tile scratched"><div class="st-icon-circle"><i class="fas fa-coins"></i></div><div class="st-tile-title">🪙 +' + Number(c.rewardCoins || 0) + ' Coins</div><div class="st-tile-sub">' + escapeHtml(dateLabel) + '</div><span class="st-tile-pill"><i class="fas fa-check"></i> Scratched</span></div>';
       }).join("") + '</div>';
     }
 
     function renderScratchDotsHtml() { return '<span class="sg-dots"><span></span><span></span><span></span></span>'; }
+    function setScratchProgress(pct) { const bar = document.getElementById("scratchProgressBar"); if (bar) bar.style.width = Math.max(0, Math.min(100, Math.round(pct))) + "%"; }
+
     function openScratchPopup(cardId) {
       const card = (state.scratchHistory || []).find(c => String(c.cardId) === String(cardId)) || (state.todayCard && String(state.todayCard.cardId) === String(cardId) ? state.todayCard : null);
       if (!card || String(card.status || "").toUpperCase() === "SCRATCHED") return;
       state.activeScratchCard = card; state.scratchRevealed = false; state.scratchClaiming = false;
-      document.getElementById("scratchPopupTitle").textContent = "Daily Scratch Card"; document.getElementById("scratchPrizeBadge").textContent = "MYSTERY REWARD";
-      document.getElementById("scratchPrizeCoins").innerHTML = renderScratchDotsHtml(); document.getElementById("scratchPrizeSub").textContent = "Scratch card to see your reward";
-      document.getElementById("scratchHintText").textContent = "Swipe your finger across the card to scratch";
-      document.getElementById("scratchCanvas").classList.remove("hidden"); document.getElementById("btnScratchDone").classList.add("hidden"); document.getElementById("scratchPopupModal").classList.add("active");
+      document.getElementById("scratchCardFrame")?.classList.remove("revealed");
+      document.getElementById("scratchPopupTitle").textContent = "Scratch & Win Coins";
+      document.getElementById("scratchPrizeBadge").textContent = "MYSTERY REWARD";
+      document.getElementById("scratchPrizeCoins").innerHTML = renderScratchDotsHtml();
+      document.getElementById("scratchPrizeSub").textContent = "Reward unlocks as you scratch";
+      document.getElementById("scratchHintText").textContent = "Rub the metallic foil with your finger to reveal";
+      document.getElementById("scratchCanvas").classList.remove("hidden");
+      document.getElementById("scratchFoilCue").classList.remove("hidden");
+      document.getElementById("btnScratchNow").classList.remove("hidden");
+      document.getElementById("btnScratchDone").classList.add("hidden");
+      setScratchProgress(0);
+      document.getElementById("scratchPopupModal").classList.add("active");
       setupScratchCanvas();
     }
     function closeScratchPopup() { document.getElementById("scratchPopupModal").classList.remove("active"); state.activeScratchCard = null; state.scratchClaiming = false; }
@@ -2679,15 +2656,34 @@
     function setupScratchCanvas() {
       const canvas = document.getElementById("scratchCanvas"), ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
       ctx.globalCompositeOperation = "source-over";
-      const grad = ctx.createLinearGradient(0, 0, w, h); grad.addColorStop(0, "#2563eb"); grad.addColorStop(1, "#1d4ed8");
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = "rgba(255, 255, 255, 0.5)"; ctx.lineWidth = 2; ctx.strokeRect(12, 12, w - 24, h - 24);
-      ctx.fillStyle = "#ffffff"; ctx.font = "900 22px -apple-system, Segoe UI, sans-serif"; ctx.textAlign = "center"; ctx.fillText("SCRATCH", w / 2, h / 2 - 10);
-      ctx.fillStyle = "#eff6ff"; ctx.font = "700 13px -apple-system, Segoe UI, sans-serif"; ctx.fillText("Hold & Swipe to Reveal", w / 2, h / 2 + 18);
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#b8c4d0"); grad.addColorStop(0.25, "#f8fafc"); grad.addColorStop(0.5, "#8b9bb0"); grad.addColorStop(0.76, "#e2e8f0"); grad.addColorStop(1, "#5c6f87");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+      for (let i = -h; i < w + h; i += 32) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 12, 0); ctx.lineTo(i - h + 12, h); ctx.lineTo(i - h, h); ctx.closePath(); ctx.fill(); }
+      for (let n = 0; n < 420; n++) {
+        const gx = (n * 73) % w, gy = (n * 137) % h;
+        ctx.fillStyle = (n % 2 === 0) ? "rgba(255,255,255,0.22)" : "rgba(15,23,42,0.08)";
+        ctx.fillRect(gx, gy, 2, 2);
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.3)"; ctx.setLineDash([8, 6]); ctx.lineWidth = 2; ctx.strokeRect(13, 13, w - 26, h - 26); ctx.setLineDash([]);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.88)"; ctx.beginPath(); ctx.arc(w / 2, h / 2 - 58, 28, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#facc15"; ctx.font = "900 22px -apple-system, Segoe UI, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("🪙", w / 2, h / 2 - 57);
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 24px -apple-system, Segoe UI, sans-serif"; ctx.fillText("SCRATCH HERE", w / 2, h / 2 + 4);
+      ctx.fillStyle = "#1d4ed8"; ctx.font = "800 12.5px -apple-system, Segoe UI, sans-serif"; ctx.fillText("COIN REWARD INSIDE", w / 2, h / 2 + 29);
+      ctx.fillStyle = "#334155"; ctx.font = "700 12px -apple-system, Segoe UI, sans-serif"; ctx.fillText("Hold & rub silver foil", w / 2, h / 2 + 52);
+
       let drawing = false, scratchedOnce = false;
-      const getPos = e => { const rect = canvas.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e; return { x: (pt.clientX - rect.left) * (w / rect.width), y: (pt.clientY - rect.top) * (h / rect.height) }; };
+      const getPos = e => { const rect = canvas.getBoundingClientRect(), pt = e.touches && e.touches[0] ? e.touches[0] : (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0] : e); return { x: (pt.clientX - rect.left) * (w / rect.width), y: (pt.clientY - rect.top) * (h / rect.height) }; };
       const erase = e => {
-        if (!drawing || state.scratchRevealed) return; e.preventDefault(); const pos = getPos(e);
-        ctx.globalCompositeOperation = "destination-out"; ctx.beginPath(); ctx.arc(pos.x, pos.y, 26, 0, Math.PI * 2); ctx.fill();
+        if (!drawing || state.scratchRevealed) return; e.preventDefault();
+        const cue = document.getElementById("scratchFoilCue"); if (cue) cue.classList.add("hidden");
+        const pos = getPos(e); ctx.globalCompositeOperation = "destination-out"; ctx.beginPath(); ctx.arc(pos.x, pos.y, 29, 0, Math.PI * 2); ctx.fill();
         if (!scratchedOnce) { scratchedOnce = true; claimScratchCardReward(); }
         checkScratchPercentage(ctx, w, h);
       };
@@ -2699,7 +2695,25 @@
       if (state.scratchRevealed) return;
       const pixels = ctx.getImageData(0, 0, w, h).data; let cleared = 0;
       for (let i = 3; i < pixels.length; i += 16) if (pixels[i] < 128) cleared++;
-      if (cleared / (pixels.length / 16) > 0.32) { state.scratchRevealed = true; document.getElementById("scratchCanvas").classList.add("hidden"); if (state.activeScratchCard?._claimedAmount !== undefined) document.getElementById("btnScratchDone").classList.remove("hidden"); }
+      const ratio = cleared / (pixels.length / 16); setScratchProgress(Math.min(100, (ratio / 0.34) * 100));
+      if (ratio > 0.34) {
+        state.scratchRevealed = true; setScratchProgress(100);
+        document.getElementById("scratchCardFrame")?.classList.add("revealed");
+        document.getElementById("scratchCanvas").classList.add("hidden");
+        document.getElementById("scratchFoilCue").classList.add("hidden");
+        document.getElementById("btnScratchNow").classList.add("hidden");
+        if (state.activeScratchCard?._claimedAmount !== undefined) document.getElementById("btnScratchDone").classList.remove("hidden");
+      }
+    }
+
+    async function instantScratchReveal() {
+      if (!state.activeScratchCard || state.scratchRevealed) return;
+      const canvas = document.getElementById("scratchCanvas"), ctx = canvas.getContext("2d");
+      ctx.globalCompositeOperation = "destination-out"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      state.scratchRevealed = true; setScratchProgress(100);
+      document.getElementById("scratchCardFrame")?.classList.add("revealed");
+      canvas.classList.add("hidden"); document.getElementById("scratchFoilCue").classList.add("hidden"); document.getElementById("btnScratchNow").classList.add("hidden");
+      await claimScratchCardReward();
     }
 
     async function claimScratchCardReward() {
@@ -2712,9 +2726,11 @@
         const cardsTmp = state.scratchHistory.slice(); if (state.todayCard && !cardsTmp.some(c => String(c.cardId) === String(state.todayCard.cardId))) cardsTmp.unshift(state.todayCard);
         applyUserAndSettingsIfChanged(res.user, null, cardsTmp.filter(c => String(c.status || "").toUpperCase() === "UNSCRATCHED").length, res.rewardsSummary, res.conversionInfo);
         state.snapshots.rewards = snapshotOf({ todayCard: state.todayCard, history: state.scratchHistory }); state.snapshots.transactions = ""; persistCache(); renderScratchGridUI();
-        await new Promise(r => setTimeout(r, 650));
+        await new Promise(r => setTimeout(r, 500));
         document.getElementById("scratchPrizeBadge").textContent = "REWARD WON"; document.getElementById("scratchPrizeCoins").textContent = "🪙 +" + rewardCoins + " Coins";
-        document.getElementById("scratchPrizeSub").textContent = "Added to your Available Coins!"; document.getElementById("scratchHintText").textContent = "Scratch more to reveal the full card"; document.getElementById("btnScratchDone").classList.remove("hidden");
+        document.getElementById("scratchPrizeSub").textContent = "Added to your Available Coins!"; document.getElementById("scratchHintText").textContent = "Reward credited to your Coins Wallet";
+        document.getElementById("scratchCardFrame")?.classList.add("revealed");
+        document.getElementById("scratchCanvas").classList.add("hidden"); document.getElementById("scratchFoilCue").classList.add("hidden"); document.getElementById("btnScratchNow").classList.add("hidden"); document.getElementById("btnScratchDone").classList.remove("hidden");
       } catch (e) { state.scratchClaiming = false; document.getElementById("scratchPrizeCoins").innerHTML = renderScratchDotsHtml(); document.getElementById("scratchHintText").textContent = "Network error. Swipe again to retry."; }
     }
 
@@ -2726,7 +2742,8 @@
         const res = await apiCall({ action: "convertCoins", mobile: state.session.mobile, token: state.session.token });
         if (!res.success) return showModal({ type: "err", title: "Failed", note: escapeHtml(res.message) });
         applyUserAndSettingsIfChanged(res.user, null, undefined, res.rewardsSummary, res.conversionInfo); state.snapshots.transactions = ""; persistCache();
-        showModal({ type: "ok", title: "Cash Added!", rows: [{ label: "Coins", value: res.coinsConverted }, { label: "Main Wallet", value: fmtRs(res.rupeesAdded), style: "color:#15803d;" }, { label: "Txn ID", value: res.transactionId }], note: "Ready to withdraw." });
+        const noPkgNote = hasActivePackage() ? "Ready to withdraw." : "Added to Withdrawable Balance. Active Package is required for withdrawal.";
+        showModal({ type: "ok", title: "Cash Added!", rows: [{ label: "Coins", value: res.coinsConverted }, { label: "Withdrawable Wallet", value: fmtRs(res.rupeesAdded), style: "color:#15803d;" }, { label: "Txn ID", value: res.transactionId }], note: noPkgNote });
       } catch (e) { showModal({ type: "err", title: "Error", note: escapeHtml(e.message) }); }
       finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-wallet"></i> Get Cash'; }
     }
@@ -2754,35 +2771,29 @@
     }
 
     async function submitWithdrawal() {
+      if (!hasActivePackage()) {
+        showRequireActivePackageAlert();
+        return;
+      }
       const amount = Number(document.getElementById("wdrAmountInput").value), eligibleAvail = getUserWithdrawable(state.user), minW = state.settings.minWithdrawMain || 10, hintEl = document.getElementById("wdrAmountHint");
       if (!amount || amount < minW) { hintEl.textContent = "Minimum withdrawal is ₹" + minW + "."; hintEl.className = "inline-hint err show"; return; }
       if (amount > eligibleAvail) { hintEl.textContent = "Max withdrawable balance is " + fmtRs(eligibleAvail) + "."; hintEl.className = "inline-hint err show"; return; }
       const btn = document.getElementById("btnSubmitWithdraw"); btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
       try {
         const res = await apiCall({ action: "requestWithdrawal", mobile: state.session.mobile, token: state.session.token, amount, oneSignalId: getCurrentOneSignalId() });
-        if (!res.success) return res.needBank ? showModal({ type: "info", title: "Bank Details Required", note: escapeHtml(res.message), buttons: [{ label: "Cancel", className: "btn-outline" }, { label: "Add Bank Details", className: "btn-primary", onClick: () => navigateTo("profile") }] }) : showModal({ type: "err", title: "Withdrawal Failed", note: escapeHtml(res.message) });
+        if (!res.success) return res.needBank ? showModal({ type: "info", title: "बैंक विवरण आवश्यक", note: "निकासी के लिए कृपया प्रोफ़ाइल में अपना बैंक विवरण जोड़ें।", buttons: [{ label: "OK", className: "btn-primary", onClick: () => navigateTo("dashboard") }] }) : showModal({ type: "err", title: "निकासी असफल", note: "निकासी अनुरोध पूरा नहीं हो सका। कृपया पुनः प्रयास करें।", buttons: [{ label: "OK", className: "btn-primary", onClick: () => navigateTo("dashboard") }] });
         applyUserAndSettingsIfChanged(res.user, null, undefined);
         if (Array.isArray(res.myPackages)) { state.myPackages = res.myPackages; state.snapshots.myPackages = snapshotOf(res.myPackages); }
         state.snapshots.transactions = ""; persistCache(); document.getElementById("wdrAmountInput").value = ""; updateWithdrawPreview();
         const w = res.withdrawal, roundNet = Math.max(0, Math.round(Number(w.netAmount ?? (Number(w.amount || 0) - Number(w.chargeAmount || 0)))));
-        showModal({ type: "ok", title: "Withdrawal Request Submitted!", rows: [{ label: "Source", value: w.walletLabel }, { label: "Amount", value: fmtRs(w.amount) }, { label: "Charge (" + w.chargePercent + "%)", value: "- " + fmtRs(w.chargeAmount), style: "color:#dc2626;" }, { label: "Net Receivable", value: fmtRoundRs(roundNet), style: "color:#15803d;" }, { label: "Transaction ID", value: w.transactionId }, { label: "Date & Time", value: w.dateTime }, { label: "Status", value: "Prosess" }], note: "Your withdrawal request will be credited after admin verification.", buttons: [{ label: "Done", className: "btn-primary", onClick: () => navigateTo("transactions") }] });
-      } catch (e) { showModal({ type: "err", title: "Error", note: escapeHtml(e.message) }); }
+        showModal({ type: "ok", title: "निकासी अनुरोध सबमिट", rows: [{ label: "स्रोत", value: w.walletLabel }, { label: "राशि", value: fmtRs(w.amount) }, { label: "शुल्क (" + w.chargePercent + "%)", value: "- " + fmtRs(w.chargeAmount), style: "color:#dc2626;" }, { label: "प्राप्त राशि", value: fmtRoundRs(roundNet), style: "color:#15803d;" }, { label: "लेन-देन आईडी", value: w.transactionId }, { label: "स्थिति", value: "प्रक्रिया में" }], note: "आपका निकासी अनुरोध प्राप्त हो गया है। सत्यापन के बाद राशि खाते में भेज दी जाएगी।", buttons: [{ label: "OK", className: "btn-primary", onClick: () => navigateTo("dashboard") }] });
+      } catch (e) { showModal({ type: "err", title: "त्रुटि", note: "नेटवर्क या सर्वर में समस्या आई है। कृपया बाद में प्रयास करें।", buttons: [{ label: "OK", className: "btn-primary", onClick: () => navigateTo("dashboard") }] }); }
       finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Withdraw Now'; }
     }
 
-    function isPendingStatus(status) {
-      const s = String(status || "").trim().toLowerCase();
-      return s === "pending" || s === "process" || s === "prosess";
-    }
-    function isCompleteStatus(status) {
-      const s = String(status || "").trim().toLowerCase();
-      return s === "complete" || s === "completed" || s === "approved" || s === "scratched" || s === "active" || s === "running" || s === "matured";
-    }
-    function getDisplayStatusLabel(status) {
-      if (isPendingStatus(status)) return "Prosess";
-      if (isCompleteStatus(status)) return "Complete";
-      return status || "-";
-    }
+    function isPendingStatus(status) { const s = String(status || "").trim().toLowerCase(); return s === "pending" || s === "process" || s === "prosess"; }
+    function isCompleteStatus(status) { const s = String(status || "").trim().toLowerCase(); return s === "complete" || s === "completed" || s === "approved" || s === "scratched" || s === "active" || s === "running" || s === "matured"; }
+    function getDisplayStatusLabel(status) { if (isPendingStatus(status)) return "Prosess"; if (isCompleteStatus(status)) return "Complete"; return status || "-"; }
 
     function clearTxSearch() { const inp = document.getElementById("txSearchInput"); if (inp) inp.value = ""; renderFilteredTransactions(); }
     function renderFilteredTransactions() {
@@ -2803,29 +2814,9 @@
     }
     function openTransactionDetailById(txId) { const found = (state.allTransactions || []).find(t => String(t.transactionId) === String(txId)); if (found) { state.selectedTransaction = found; navigateTo("transactionDetail"); } }
     function extractPackageLabel(t) { return t?.packageName || (t?.pkg ? "₹" + t.pkg + " Package" : t?.packageId || String(t?.details || "").match(/(?:package|plan|pkg)\s*[:#-]?\s*₹?\s*\d+/i)?.[0] || ""); }
-    function extractUtrValue(t) {
-      const direct = String(t?.utr || t?.utrNumber || "").replace(/\D/g, "");
-      if (direct.length >= 6) return direct;
-      const detailsStr = String(t?.details || "");
-      const m = detailsStr.match(/\bUTR\s*[:#-]?\s*(\d{6,18})\b/i);
-      return m ? m[1] : "";
-    }
-    function stripUtrFromDetails(details, utrVal) {
-      let d = String(details || "").trim();
-      if (!d) return "";
-      if (utrVal) {
-        d = d.replace(new RegExp("(?:[,;|\\-–—•/\\s]*)?\\bUTR\\s*[:#=-]?\\s*" + utrVal + "\\b", "gi"), " ");
-      } else {
-        d = d.replace(/(?:[,;|\-–—•/\s]*)?\bUTR\s*[:#=-]?\s*\d{6,18}\b/gi, " ");
-      }
-      return d.replace(/\s*[|•]\s*(?=\s*[|•]|$)/g, " ").replace(/^\s*[,;|•\-–—]+\s*|\s*[,;|•\-–—]+\s*$/g, "").replace(/\s{2,}/g, " ").trim();
-    }
-    function stripPackageIdFromDetails(details) {
-      let d = String(details || "").trim();
-      if (!d) return "";
-      d = d.replace(/(?:[,;|\-–—•/\s]*)?\b(?:package\s*id|pkg\s*id|packageId|pkgId)\s*[:#=-]?\s*[A-Za-z0-9_-]+\b/gi, " ");
-      return d.replace(/\s*[|•]\s*(?=\s*[|•]|$)/g, " ").replace(/^\s*[,;|•\-–—]+\s*|\s*[,;|•\-–—]+\s*$/g, "").replace(/\s{2,}/g, " ").trim();
-    }
+    function extractUtrValue(t) { const direct = String(t?.utr || t?.utrNumber || "").replace(/\D/g, ""); if (direct.length >= 6) return direct; const m = String(t?.details || "").match(/\bUTR\s*[:#-]?\s*(\d{6,18})\b/i); return m ? m[1] : ""; }
+    function stripUtrFromDetails(details, utrVal) { let d = String(details || "").trim(); if (!d) return ""; d = utrVal ? d.replace(new RegExp("(?:[,;|\\-–—•/\\s]*)?\\bUTR\\s*[:#=-]?\\s*" + utrVal + "\\b", "gi"), " ") : d.replace(/(?:[,;|\-–—•/\s]*)?\bUTR\s*[:#=-]?\s*\d{6,18}\b/gi, " "); return d.replace(/\s*[|•]\s*(?=\s*[|•]|$)/g, " ").replace(/^\s*[,;|•\-–—]+\s*|\s*[,;|•\-–—]+\s*$/g, "").replace(/\s{2,}/g, " ").trim(); }
+    function stripPackageIdFromDetails(details) { let d = String(details || "").trim(); if (!d) return ""; d = d.replace(/(?:[,;|\-–—•/\s]*)?\b(?:package\s*id|pkg\s*id|packageId|pkgId)\s*[:#=-]?\s*[A-Za-z0-9_-]+\b/gi, " "); return d.replace(/\s*[|•]\s*(?=\s*[|•]|$)/g, " ").replace(/^\s*[,;|•\-–—]+\s*|\s*[,;|•\-–—]+\s*$/g, "").replace(/\s{2,}/g, " ").trim(); }
 
     function renderTransactionDetailPage() {
       const card = document.getElementById("txDetailCard"), t = state.selectedTransaction; if (!card) return;
@@ -2842,17 +2833,10 @@
       else if (tp === "PACKAGE_MATURITY") { amtText = fmtRs(Number(t.amount || 0)); amtColor = "var(--sg-primary)"; }
       else if (Number(t.amount || 0) < 0) { amtText = fmtRs(t.amount); amtColor = "#dc2626"; }
       else { amtText = (Number(t.amount || 0) > 0 ? "+" : "") + fmtRs(t.amount); amtColor = "var(--sg-primary)"; }
-      const pkgLabel = extractPackageLabel(t);
-      const txIdVal = String(t.transactionId || "-");
-      const txIdRow = txIdVal && txIdVal !== "-"
-        ? ('<div class="detail-row" style="border-bottom:none;padding-bottom:4px;"><span>Transaction ID</span><b>' + escapeHtml(txIdVal) + '</b></div><div class="detail-row detail-row-copy-next"><button type="button" class="copy-id-btn" onclick="copyFieldValue(\'Transaction ID\', \'' + escapeHtml(txIdVal) + '\')"><i class="fas fa-copy"></i> Copy</button></div>')
-        : '<div class="detail-row"><span>Transaction ID</span><b>-</b></div>';
+      const pkgLabel = extractPackageLabel(t), txIdVal = String(t.transactionId || "-");
+      const txIdRow = txIdVal && txIdVal !== "-" ? ('<div class="detail-row" style="border-bottom:none;padding-bottom:4px;"><span>Transaction ID</span><b>' + escapeHtml(txIdVal) + '</b></div><div class="detail-row detail-row-copy-next"><button type="button" class="copy-id-btn" onclick="copyFieldValue(\'Transaction ID\', \'' + escapeHtml(txIdVal) + '\')"><i class="fas fa-copy"></i> Copy</button></div>') : '<div class="detail-row"><span>Transaction ID</span><b>-</b></div>';
       const utrVal = extractUtrValue(t);
-      const utrRow = (tp === "PACKAGE_BUY" || utrVal)
-        ? (utrVal
-          ? ('<div class="detail-row"><span>UTR Number</span><span class="id-copy-row"><b>' + escapeHtml(utrVal) + '</b> <button type="button" class="copy-id-btn" onclick="copyFieldValue(\'UTR Number\', \'' + escapeHtml(utrVal) + '\')"><i class="fas fa-copy"></i> Copy</button></span></div>')
-          : '<div class="detail-row"><span>UTR Number</span><b>-</b></div>')
-        : "";
+      const utrRow = (tp === "PACKAGE_BUY" || utrVal) ? (utrVal ? ('<div class="detail-row"><span>UTR Number</span><span class="id-copy-row"><b>' + escapeHtml(utrVal) + '</b> <button type="button" class="copy-id-btn" onclick="copyFieldValue(\'UTR Number\', \'' + escapeHtml(utrVal) + '\')"><i class="fas fa-copy"></i> Copy</button></span></div>') : '<div class="detail-row"><span>UTR Number</span><b>-</b></div>') : "";
       let cleanDetails = String(t.details || "").trim();
       if (tp === "PACKAGE_BUY") cleanDetails = stripUtrFromDetails(cleanDetails, utrVal);
       if (tp === "DAILY_EARNING") cleanDetails = stripPackageIdFromDetails(cleanDetails);
@@ -2990,94 +2974,29 @@
     function switchAdminTab(k) { document.querySelectorAll(".admin-nav-btn").forEach(b => b.classList.remove("active")); document.querySelectorAll(".admin-tab-pane").forEach(p => p.classList.remove("active")); document.getElementById("anav-" + k)?.classList.add("active"); document.getElementById("atab-" + k)?.classList.add("active"); }
 
     function normalizeUserKey(mobile) { return String(mobile || "").replace(/\D/g, "").slice(-10); }
-    function classifyAdminPkgStatus(rawStatus) {
-      const s = String(rawStatus || "").trim().toLowerCase();
-      if (s.includes("reject") || s.includes("fail") || s.includes("cancel")) return "rejected";
-      if (s.includes("matur") || s.includes("complete") || s.includes("expired") || s.includes("done")) return "matured";
-      if (s.includes("active") || s.includes("running") || s.includes("approv")) return "active";
-      return "pending";
-    }
+    function classifyAdminPkgStatus(rawStatus) { const s = String(rawStatus || "").trim().toLowerCase(); if (s.includes("reject") || s.includes("fail") || s.includes("cancel")) return "rejected"; if (s.includes("matur") || s.includes("complete") || s.includes("expired") || s.includes("done")) return "matured"; if (s.includes("active") || s.includes("running") || s.includes("approv")) return "active"; return "pending"; }
     function buildUserPackageRecords(user) {
-      const mobKey = normalizeUserKey(user?.mobile);
-      const records = [];
-      const seen = new Set();
-
+      const mobKey = normalizeUserKey(user?.mobile), records = [], seen = new Set();
       const pushRecord = (item, fallbackStatus) => {
         if (!item || typeof item !== "object") return;
         const pkgId = String(item.packageId || item.pkgId || item.id || item.entryId || item.transactionId || "").trim();
         const utr = String(item.utr || item.utrNumber || "").replace(/\D/g, "") || String(item.utr || "").trim();
-        const pkgAmt = item.pkg ?? item.amount ?? "";
-        const statusRaw = item.status || fallbackStatus || "Pending";
-        const cat = classifyAdminPkgStatus(statusRaw);
+        const pkgAmt = item.pkg ?? item.amount ?? "", statusRaw = item.status || fallbackStatus || "Pending", cat = classifyAdminPkgStatus(statusRaw);
         const key = (pkgId || ("pkg_" + pkgAmt)) + "|" + (utr || "no_utr") + "|" + String(item.startDate || item.createdAt || item.dateTime || "");
-        if (seen.has(key)) return;
-        seen.add(key);
-        records.push({
-          packageId: pkgId || "-",
-          utr: utr || "-",
-          pkg: pkgAmt,
-          tenure: item.tenure || "",
-          total: item.total || "",
-          statusRaw,
-          category: cat,
-          dateTime: String(item.startDate || item.createdAt || item.dateTime || "-")
-        });
+        if (seen.has(key)) return; seen.add(key);
+        records.push({ packageId: pkgId || "-", utr: utr || "-", pkg: pkgAmt, tenure: item.tenure || "", total: item.total || "", statusRaw, category: cat, dateTime: String(item.startDate || item.createdAt || item.dateTime || "-") });
       };
-
-      const userArrays = [user?.packages, user?.userPackages, user?.myPackages, user?.packageHistory];
-      userArrays.forEach(arr => { if (Array.isArray(arr)) arr.forEach(p => pushRecord(p)); });
-
-      (state.adminPackages || []).forEach(p => {
-        if (normalizeUserKey(p?.mobile) === mobKey) pushRecord(p, p.status || "Pending");
-      });
-
-      const boughtCount = Math.max(
-        Number(user?.totalPackages || user?.boughtPackages || 0),
-        records.length
-      );
-      const activeCount = Math.max(
-        Number(user?.activePackages || 0),
-        records.filter(r => r.category === "active").length
-      );
-      const maturedCount = Math.max(
-        Number(user?.maturedPackages || user?.completedPackages || 0),
-        records.filter(r => r.category === "matured").length
-      );
-      const rejectedCount = Math.max(
-        Number(user?.rejectedPackages || 0),
-        records.filter(r => r.category === "rejected").length
-      );
-
-      return {
-        records,
-        boughtCount: Math.max(boughtCount, activeCount + maturedCount + rejectedCount),
-        activeCount,
-        maturedCount,
-        rejectedCount
-      };
+      [user?.packages, user?.userPackages, user?.myPackages, user?.packageHistory].forEach(arr => { if (Array.isArray(arr)) arr.forEach(p => pushRecord(p)); });
+      (state.adminPackages || []).forEach(p => { if (normalizeUserKey(p?.mobile) === mobKey) pushRecord(p, p.status || "Pending"); });
+      const boughtCount = Math.max(Number(user?.totalPackages || user?.boughtPackages || 0), records.length);
+      const activeCount = Math.max(Number(user?.activePackages || 0), records.filter(r => r.category === "active").length);
+      const maturedCount = Math.max(Number(user?.maturedPackages || user?.completedPackages || 0), records.filter(r => r.category === "matured").length);
+      const rejectedCount = Math.max(Number(user?.rejectedPackages || 0), records.filter(r => r.category === "rejected").length);
+      return { records, boughtCount: Math.max(boughtCount, activeCount + maturedCount + rejectedCount), activeCount, maturedCount, rejectedCount };
     }
-
     function getAdminDrawerKey(mobile) { return normalizeUserKey(mobile) || String(mobile || ""); }
-
-    function toggleUserPkgDrawer(mobile, filterCat) {
-      const key = getAdminDrawerKey(mobile);
-      const cur = adminUserDrawerState[key] || { open: false, filter: "all" };
-      if (filterCat) {
-        if (cur.open && cur.filter === filterCat) cur.open = false;
-        else { cur.open = true; cur.filter = filterCat; }
-      } else {
-        cur.open = !cur.open;
-      }
-      adminUserDrawerState[key] = cur;
-      const list = (state.adminUsers && state.adminUsers.length) ? state.adminUsers : [];
-      renderAdminUsersList(list);
-    }
-
-    function setUserPkgFilter(mobile, filterCat) {
-      const key = getAdminDrawerKey(mobile);
-      adminUserDrawerState[key] = { open: true, filter: filterCat || "all" };
-      renderAdminUsersList(state.adminUsers || []);
-    }
+    function toggleUserPkgDrawer(mobile, filterCat) { const key = getAdminDrawerKey(mobile), cur = adminUserDrawerState[key] || { open: false, filter: "all" }; if (filterCat) { if (cur.open && cur.filter === filterCat) cur.open = false; else { cur.open = true; cur.filter = filterCat; } } else cur.open = !cur.open; adminUserDrawerState[key] = cur; renderAdminUsersList(state.adminUsers || []); }
+    function setUserPkgFilter(mobile, filterCat) { adminUserDrawerState[getAdminDrawerKey(mobile)] = { open: true, filter: filterCat || "all" }; renderAdminUsersList(state.adminUsers || []); }
 
     async function searchAdminUsers(e) {
       if (e) e.preventDefault(); if (!state.adminToken) return;
@@ -3093,51 +3012,16 @@
       if (!list?.length) { box.innerHTML = '<div class="empty-state">No registered user found matching your search.</div>'; return; }
       box.innerHTML = list.map(u => {
         const b = u.bank || {}, bankText = (b.accountNumber && b.ifsc) ? (escapeHtml(b.bankName || "-") + " | A/C: " + escapeHtml(b.accountNumber) + " | IFSC: " + escapeHtml(b.ifsc) + (b.upi ? (" | UPI: " + escapeHtml(b.upi)) : "")) : (b.upi ? ("UPI: " + escapeHtml(b.upi)) : "Not Added");
-        const pkgInfo = buildUserPackageRecords(u);
-        const dKey = getAdminDrawerKey(u.mobile);
-        const drawer = adminUserDrawerState[dKey] || { open: false, filter: "all" };
+        const pkgInfo = buildUserPackageRecords(u), dKey = getAdminDrawerKey(u.mobile), drawer = adminUserDrawerState[dKey] || { open: false, filter: "all" };
         const filteredRecords = drawer.filter === "all" ? pkgInfo.records : pkgInfo.records.filter(r => r.category === drawer.filter);
-
-        const pkgRowsHtml = filteredRecords.length
-          ? filteredRecords.map(r => {
-              const badgeCls = r.category === "rejected" ? "st-rejected" : (r.category === "pending" ? "st-pending" : "st-approved");
-              const utrCopy = (r.utr && r.utr !== "-") ? (' <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'UTR\', \'' + escapeHtml(r.utr) + '\')"><i class="fas fa-copy"></i> Copy</button>') : '';
-              const idCopy = (r.packageId && r.packageId !== "-") ? (' <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'Package ID\', \'' + escapeHtml(r.packageId) + '\')"><i class="fas fa-copy"></i> Copy</button>') : '';
-              return '<div class="udc-pkg-row">' +
-                '<div class="udc-pkg-row-top"><b>Pkg: ' + (r.pkg ? ("₹" + escapeHtml(r.pkg)) : "-") + (r.tenure ? (" (" + escapeHtml(r.tenure) + "d)") : "") + '</b><span class="status-badge ' + badgeCls + '">' + escapeHtml(r.statusRaw) + '</span></div>' +
-                '<div class="udc-pkg-row-meta"><span class="id-copy-row" style="justify-content:flex-start;">Pkg ID: <b>' + escapeHtml(r.packageId) + '</b>' + idCopy + '</span><span class="id-copy-row" style="justify-content:flex-start;">UTR: <b>' + escapeHtml(r.utr) + '</b>' + utrCopy + '</span></div>' +
-                '<div class="udc-pkg-row-meta"><span>Date: ' + escapeHtml(r.dateTime) + '</span>' + (r.total ? ('<span>Reward: <b>' + fmtRs(r.total) + '</b></span>') : '') + '</div>' +
-              '</div>';
-            }).join("")
-          : '<div class="empty-state" style="padding:14px 8px;">No package ID / UTR records for this filter.</div>';
-
-        const drawerHtml =
-          '<button type="button" class="udc-pkg-toggle-btn" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\')">' +
-            '<span><i class="fas fa-box-open"></i> Package IDs &amp; UTR Details (' + pkgInfo.records.length + ')</span>' +
-            '<i class="fas fa-chevron-' + (drawer.open ? 'up' : 'down') + '"></i>' +
-          '</button>' +
-          '<div class="udc-pkg-drawer ' + (drawer.open ? 'open' : '') + '">' +
-            '<div class="udc-pkg-filters">' +
-              '<button type="button" class="udc-pkg-filter-btn ' + (drawer.filter === 'all' ? 'active' : '') + '" onclick="setUserPkgFilter(\'' + escapeHtml(u.mobile) + '\', \'all\')">All (' + pkgInfo.records.length + ')</button>' +
-              '<button type="button" class="udc-pkg-filter-btn ' + (drawer.filter === 'active' ? 'active' : '') + '" onclick="setUserPkgFilter(\'' + escapeHtml(u.mobile) + '\', \'active\')">Active (' + pkgInfo.records.filter(r => r.category === 'active').length + ')</button>' +
-              '<button type="button" class="udc-pkg-filter-btn ' + (drawer.filter === 'matured' ? 'active' : '') + '" onclick="setUserPkgFilter(\'' + escapeHtml(u.mobile) + '\', \'matured\')">Matured (' + pkgInfo.records.filter(r => r.category === 'matured').length + ')</button>' +
-              '<button type="button" class="udc-pkg-filter-btn ' + (drawer.filter === 'rejected' ? 'active' : '') + '" onclick="setUserPkgFilter(\'' + escapeHtml(u.mobile) + '\', \'rejected\')">Rejected (' + pkgInfo.records.filter(r => r.category === 'rejected').length + ')</button>' +
-            '</div>' +
-            pkgRowsHtml +
-          '</div>';
-
-        return '<div class="user-detail-card">' +
-          '<div class="udc-head"><div><div class="udc-name">' + escapeHtml(u.name || "User") + '</div><div class="udc-sub">+91 ' + escapeHtml(u.mobile) + ' &bull; ' + escapeHtml(u.email || "-") + '</div></div><span class="tenure-badge">Code: ' + escapeHtml(u.referralCode || "-") + '</span></div>' +
-          '<div class="udc-grid"><div class="udc-metric"><span>Main Wallet</span><strong style="color:var(--sg-primary);">' + fmtRs(getUserMainWallet(u)) + '</strong></div><div class="udc-metric"><span>Withdrawable</span><strong style="color:var(--sg-accent);">' + fmtRs(getUserWithdrawable(u)) + '</strong></div><div class="udc-metric"><span>Coins Wallet</span><strong style="color:var(--sg-primary-dark);">' + (u.coins || 0) + ' Coins</strong></div><div class="udc-metric"><span>Packages</span><strong>' + pkgInfo.activeCount + ' / ' + pkgInfo.maturedCount + '</strong></div></div>' +
-          '<div class="udc-pkg-summary">' +
-            '<div class="udc-pkg-pill bought" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\', \'all\')"><span>Bought</span><strong>' + pkgInfo.boughtCount + '</strong></div>' +
-            '<div class="udc-pkg-pill active-pkg" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\', \'active\')"><span>Active</span><strong>' + pkgInfo.activeCount + '</strong></div>' +
-            '<div class="udc-pkg-pill matured" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\', \'matured\')"><span>Matured</span><strong>' + pkgInfo.maturedCount + '</strong></div>' +
-            '<div class="udc-pkg-pill rejected" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\', \'rejected\')"><span>Rejected</span><strong>' + pkgInfo.rejectedCount + '</strong></div>' +
-          '</div>' +
-          drawerHtml +
-          '<div class="udc-meta"><b>Bank:</b> ' + bankText + '</div>' +
-        '</div>';
+        const pkgRowsHtml = filteredRecords.length ? filteredRecords.map(r => {
+          const badgeCls = r.category === "rejected" ? "st-rejected" : (r.category === "pending" ? "st-pending" : "st-approved");
+          const utrCopy = (r.utr && r.utr !== "-") ? (' <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'UTR\', \'' + escapeHtml(r.utr) + '\')"><i class="fas fa-copy"></i> Copy</button>') : '';
+          const idCopy = (r.packageId && r.packageId !== "-") ? (' <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'Package ID\', \'' + escapeHtml(r.packageId) + '\')"><i class="fas fa-copy"></i> Copy</button>') : '';
+          return '<div class="udc-pkg-row"><div class="udc-pkg-row-top"><b>Pkg: ' + (r.pkg ? ("₹" + escapeHtml(r.pkg)) : "-") + (r.tenure ? (" (" + escapeHtml(r.tenure) + "d)") : "") + '</b><span class="status-badge ' + badgeCls + '">' + escapeHtml(r.statusRaw) + '</span></div><div class="udc-pkg-row-meta"><span class="id-copy-row" style="justify-content:flex-start;">Pkg ID: <b>' + escapeHtml(r.packageId) + '</b>' + idCopy + '</span><span class="id-copy-row" style="justify-content:flex-start;">UTR: <b>' + escapeHtml(r.utr) + '</b>' + utrCopy + '</span></div><div class="udc-pkg-row-meta"><span>Date: ' + escapeHtml(r.dateTime) + '</span>' + (r.total ? ('<span>Reward: <b>' + fmtRs(r.total) + '</b></span>') : '') + '</div></div>';
+        }).join("") : '<div class="empty-state" style="padding:14px 8px;">No package ID / UTR records for this filter.</div>';
+        const drawerHtml = '<button type="button" class="udc-pkg-toggle-btn" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\')"><span><i class="fas fa-box-open"></i> Package IDs &amp; UTR Details (' + pkgInfo.records.length + ')</span><i class="fas fa-chevron-' + (drawer.open ? 'up' : 'down') + '"></i></button><div class="udc-pkg-drawer ' + (drawer.open ? 'open' : '') + '"><div class="udc-pkg-filters"><button type="button" class="udc-pkg-filter-btn ' + (drawer.filter === 'all' ? 'active' : '') + '" onclick="setUserPkgFilter(\'' + escapeHtml(u.mobile) + '\', \'all\')">All (' + pkgInfo.records.length + ')</button><button type="button" class="udc-pkg-filter-btn ' + (drawer.filter === 'active' ? 'active' : '') + '" onclick="setUserPkgFilter(\'' + escapeHtml(u.mobile) + '\', \'active\')">Active (' + pkgInfo.records.filter(r => r.category === 'active').length + ')</button><button type="button" class="udc-pkg-filter-btn ' + (drawer.filter === 'matured' ? 'active' : '') + '" onclick="setUserPkgFilter(\'' + escapeHtml(u.mobile) + '\', \'matured\')">Matured (' + pkgInfo.records.filter(r => r.category === 'matured').length + ')</button><button type="button" class="udc-pkg-filter-btn ' + (drawer.filter === 'rejected' ? 'active' : '') + '" onclick="setUserPkgFilter(\'' + escapeHtml(u.mobile) + '\', \'rejected\')">Rejected (' + pkgInfo.records.filter(r => r.category === 'rejected').length + ')</button></div>' + pkgRowsHtml + '</div>';
+        return '<div class="user-detail-card"><div class="udc-head"><div><div class="udc-name">' + escapeHtml(u.name || "User") + '</div><div class="udc-sub">+91 ' + escapeHtml(u.mobile) + ' &bull; ' + escapeHtml(u.email || "-") + '</div></div><span class="tenure-badge">Code: ' + escapeHtml(u.referralCode || "-") + '</span></div><div class="udc-grid"><div class="udc-metric"><span>Main Wallet</span><strong style="color:var(--sg-primary);">' + fmtRs(getUserMainWallet(u)) + '</strong></div><div class="udc-metric"><span>Withdrawable</span><strong style="color:var(--sg-accent);">' + fmtRs(getUserWithdrawable(u)) + '</strong></div><div class="udc-metric"><span>Coins Wallet</span><strong style="color:var(--sg-primary-dark);">' + (u.coins || 0) + ' Coins</strong></div><div class="udc-metric"><span>Packages</span><strong>' + pkgInfo.activeCount + ' / ' + pkgInfo.maturedCount + '</strong></div></div><div class="udc-pkg-summary"><div class="udc-pkg-pill bought" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\', \'all\')"><span>Bought</span><strong>' + pkgInfo.boughtCount + '</strong></div><div class="udc-pkg-pill active-pkg" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\', \'active\')"><span>Active</span><strong>' + pkgInfo.activeCount + '</strong></div><div class="udc-pkg-pill matured" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\', \'matured\')"><span>Matured</span><strong>' + pkgInfo.maturedCount + '</strong></div><div class="udc-pkg-pill rejected" onclick="toggleUserPkgDrawer(\'' + escapeHtml(u.mobile) + '\', \'rejected\')"><span>Rejected</span><strong>' + pkgInfo.rejectedCount + '</strong></div></div>' + drawerHtml + '<div class="udc-meta"><b>Bank:</b> ' + bankText + '</div></div>';
       }).join("");
     }
 
@@ -3157,8 +3041,7 @@
       const list = (Array.isArray(listOverride) ? listOverride : (state.adminPackages || [])).filter(p => !q || String(p.utr || "").toLowerCase().includes(q) || String(p.mobile || "").toLowerCase().includes(q) || (qDigits && String(p.mobile || "").includes(qDigits)));
       if (!list.length) { box.innerHTML = '<div class="empty-state">No package requests.</div>'; return; }
       box.innerHTML = list.map(p => {
-        const stLow = String(p.status || "Pending").toLowerCase(), stClass = stLow === "pending" ? "st-pending" : (["failed", "rejected"].includes(stLow) ? "st-rejected" : "st-approved");
-        const utrVal = String(p.utr || "-");
+        const stLow = String(p.status || "Pending").toLowerCase(), stClass = stLow === "pending" ? "st-pending" : (["failed", "rejected"].includes(stLow) ? "st-rejected" : "st-approved"), utrVal = String(p.utr || "-");
         const utrCopyBtn = (utrVal && utrVal !== "-") ? (' <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'UTR\', \'' + escapeHtml(utrVal) + '\')"><i class="fas fa-copy"></i> Copy</button>') : '';
         return '<div class="wdr-admin-card"><div style="display:flex;justify-content:space-between;"><b>₹' + escapeHtml(p.pkg) + ' — ' + escapeHtml(p.userName || p.mobile) + '</b><span class="status-badge ' + stClass + '">' + escapeHtml(p.status) + '</span></div><div class="tx-meta id-copy-row" style="justify-content:flex-start;">UTR: <b>' + escapeHtml(utrVal) + '</b>' + utrCopyBtn + '</div>' + (stLow === "pending" ? '<div class="wdr-admin-actions"><button class="btn-sm btn-approve" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmPackageRequest(\'' + escapeHtml(p.id) + '\', \'APPROVED\', \'' + escapeHtml(p.pkg) + '\', \'' + escapeHtml(p.userName || p.mobile) + '\')">Approve</button><button class="btn-sm btn-reject" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmPackageRequest(\'' + escapeHtml(p.id) + '\', \'REJECTED\', \'' + escapeHtml(p.pkg) + '\', \'' + escapeHtml(p.userName || p.mobile) + '\')">Reject</button></div>' : '') + '</div>';
       }).join("");
@@ -3221,8 +3104,7 @@
       const list = (Array.isArray(listOverride) ? listOverride : (state.adminWithdrawals || [])).filter(w => !q || String(w.transactionId || "").toLowerCase().includes(q) || String(w.mobile || "").toLowerCase().includes(q) || (qDigits && String(w.mobile || "").includes(qDigits)));
       if (!list.length) { box.innerHTML = '<div class="empty-state">No withdrawal requests.</div>'; return; }
       box.innerHTML = list.map(w => {
-        const txIdVal = String(w.transactionId || "-");
-        const txCopyBtn = (txIdVal && txIdVal !== "-") ? (' <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'Transaction ID\', \'' + escapeHtml(txIdVal) + '\')"><i class="fas fa-copy"></i> Copy</button>') : '';
+        const txIdVal = String(w.transactionId || "-"), txCopyBtn = (txIdVal && txIdVal !== "-") ? (' <button type="button" class="copy-id-btn" onclick="event.stopPropagation(); copyFieldValue(\'Transaction ID\', \'' + escapeHtml(txIdVal) + '\')"><i class="fas fa-copy"></i> Copy</button>') : '';
         return '<div class="wdr-admin-card"><b>' + escapeHtml(w.userName) + ' (' + escapeHtml(w.mobile) + ')</b><div class="tx-meta id-copy-row" style="justify-content:flex-start;">Txn ID: <b>' + escapeHtml(txIdVal) + '</b>' + txCopyBtn + '</div><div class="tx-meta">Req: <b>' + fmtRs(w.amount) + '</b> | Net: <b>' + fmtRs(w.netAmount) + '</b></div>' + (w.status === "Pending" ? '<div class="wdr-admin-actions"><button class="btn-sm btn-approve" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmWithdrawal(\'' + escapeHtml(w.transactionId) + '\', \'APPROVED\', \'' + escapeHtml(w.userName) + '\', \'' + escapeHtml(fmtRs(w.netAmount)) + '\')">Approve</button><button class="btn-sm btn-reject" ' + (adminActionBusy ? "disabled" : "") + ' onclick="confirmWithdrawal(\'' + escapeHtml(w.transactionId) + '\', \'REJECTED\', \'' + escapeHtml(w.userName) + '\', \'' + escapeHtml(fmtRs(w.netAmount)) + '\')">Reject</button></div>' : '') + '</div>';
       }).join("");
     }
