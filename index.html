@@ -1619,7 +1619,7 @@
       </div>
       <div class="modal-actions" style="margin-top:12px;">
         <button type="button" class="btn-outline" id="btnScratchNow" style="background:rgba(255,255,255,0.14);color:#ffffff;border-color:rgba(255,255,255,0.35);" onclick="instantScratchReveal()"><i class="fas fa-wand-magic-sparkles"></i> Scratch Now</button>
-        <button type="button" class="btn-primary hidden" id="btnScratchDone" style="background:var(--sg-accent);" onclick="closeScratchPopup()"><i class="fas fa-check"></i> Claim &amp; Done</button>
+        <button type="button" class="btn-primary hidden" id="btnScratchDone" style="background:var(--sg-accent);" onclick="claimAndGoToCoinsWallet()"><i class="fas fa-check"></i> Claim &amp; Done</button>
       </div>
     </div>
   </div>
@@ -2338,6 +2338,7 @@
       if (sectionId === "profile") loadProfilePage();
       if (sectionId === "support") renderSupportUI();
       if (sectionId === "admin") openAdminPanelSection();
+      if (sectionId === "rewards") renderScratchGridUI();
       if (sectionId === "coinHistory") renderCoinHistoryPage();
     }
 
@@ -2651,7 +2652,24 @@
       document.getElementById("scratchPopupModal").classList.add("active");
       setupScratchCanvas();
     }
-    function closeScratchPopup() { document.getElementById("scratchPopupModal").classList.remove("active"); state.activeScratchCard = null; state.scratchClaiming = false; }
+    function closeScratchPopup() {
+      document.getElementById("scratchPopupModal").classList.remove("active");
+      state.activeScratchCard = null;
+      state.scratchClaiming = false;
+      if (state.appVisible && state.currentSection !== "rewards") {
+        navigateTo("rewards");
+        renderRewardsSummaryUI();
+        renderScratchGridUI();
+      }
+    }
+    function claimAndGoToCoinsWallet() {
+      document.getElementById("scratchPopupModal").classList.remove("active");
+      state.activeScratchCard = null;
+      state.scratchClaiming = false;
+      navigateTo("rewards");
+      renderRewardsSummaryUI();
+      renderScratchGridUI();
+    }
 
     function setupScratchCanvas() {
       const canvas = document.getElementById("scratchCanvas"), ctx = canvas.getContext("2d"), w = canvas.width, h = canvas.height;
