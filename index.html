@@ -81,15 +81,15 @@
         OneSignal.Notifications.addEventListener("foregroundWillDisplay", function(event) {
           try {
             const n = event && event.notification;
-            if (n && typeof showToastBanner === "function") {
-              const title = n.title || "SmartGrow";
-              const body = n.body || "";
-              const tag = (n.additionalData && n.additionalData.notifType) ? String(n.additionalData.notifType) : "onesignal_fg";
-              if (typeof handleIncomingNotificationAlert === "function") {
-                handleIncomingNotificationAlert(title, body, tag, true);
-              } else {
-                showToastBanner(title, body);
-              }
+            if (!n) return;
+            const title = n.title || "SmartGrow";
+            const body = n.body || "";
+            const tag = (n.additionalData && n.additionalData.notifType) ? String(n.additionalData.notifType) : "onesignal_fg";
+            const dedupeKey = String(n.notificationId || (title + "|" + body + "|" + tag));
+            if (typeof handleBackendNotificationAlert === "function") {
+              handleBackendNotificationAlert(title, body, tag, dedupeKey);
+            } else if (typeof showToastBanner === "function") {
+              showToastBanner(title, body);
             }
           } catch (e) {}
         });
@@ -296,7 +296,7 @@
       margin-top: 4px;
     }
 
-    /* Professional On-Screen Notification Banner */
+    /* Professional On-Screen Notification Banner (Backend / OneSignal Only) */
     .sg-toast {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top, 0px));
@@ -857,7 +857,7 @@
 </head>
 <body>
 
-  <!-- Professional On-Screen Notification Banner -->
+  <!-- Professional On-Screen Notification Banner (Backend / OneSignal Only) -->
   <div id="sgToast" class="sg-toast" onclick="dismissToastBanner()">
     <button type="button" class="sg-toast-close" onclick="event.stopPropagation(); dismissToastBanner();" aria-label="Close notification">&times;</button>
     <div class="sg-toast-inner">
@@ -1704,6 +1704,7 @@
     let adminActionBusy = false, notifSending = false;
     const sectionSpinnerTimers = {};
     const adminUserDrawerState = {};
+    const recentBackendNotifKeys = new Map();
 
     function hasActivePackage() {
       if (Array.isArray(state.myPackages) && state.myPackages.some(item => ["running", "active"].includes(String(item.status || "").trim().toLowerCase()))) {
@@ -1908,95 +1909,20 @@
       return state.settings?.scratchCardNotify !== false;
     }
 
-    function handleIncomingNotificationAlert(title, body, tag, skipSystemPush) {
+    /* ONLY Backend / OneSignal notifications reach here, deduplicated to prevent double alerts */
+    function handleBackendNotificationAlert(title, body, tag, dedupeKey) {
       const tStr = String(tag || "").toUpperCase();
       if ((tStr.includes("SCRATCH") || String(title || "").toLowerCase().includes("scratch")) && !isScratchNotifyEnabled()) {
         return;
       }
+      const key = String(dedupeKey || (title + "|" + body + "|" + tStr));
+      const now = Date.now();
+      for (const [k, ts] of recentBackendNotifKeys.entries()) {
+        if (now - ts > 15000) recentBackendNotifKeys.delete(k);
+      }
+      if (recentBackendNotifKeys.has(key)) return;
+      recentBackendNotifKeys.set(key, now);
       showToastBanner(title, body);
-      if (skipSystemPush) return;
-      try {
-        if ("Notification" in window && Notification.permission === "granted") {
-          const iconUrl = window.sgBrandLogoPng || document.getElementById("sgAppleIcon")?.href || undefined;
-          if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
-            navigator.serviceWorker.getRegistration().then(reg => {
-              if (reg && reg.showNotification) reg.showNotification(title, { body, tag: tag || ("sg_" + Date.now()), renotify: true, icon: iconUrl }).catch(() => new Notification(title, { body, tag, icon: iconUrl }));
-              else new Notification(title, { body, tag, icon: iconUrl });
-            }).catch(() => new Notification(title, { body, tag, icon: iconUrl }));
-          } else new Notification(title, { body, tag, icon: iconUrl });
-        }
-      } catch (e) {}
-    }
-
-    function triggerInstantMobileNotification(title, body, tag) {
-      handleIncomingNotificationAlert(title, body, tag, false);
-    }
-
-    function notifyNewDailyEarningsIfAny(txList) {
-      if (!Array.isArray(txList) || !state.session || !state.session.mobile) return;
-      const key = "sg_notified_tx_" + state.session.mobile;
-      let seen = new Set();
-      try { const arr = JSON.parse(localStorage.getItem(key) || "[]"); if (Array.isArray(arr)) seen = new Set(arr); } catch (e) {}
-      const watchTx = txList.filter(t => {
-        const tp = String(t.type || "").toUpperCase();
-        return tp === "DAILY_EARNING" || tp === "PACKAGE_MATURITY" || tp === "SCRATCH_COIN" || tp === "PACKAGE_BUY" || tp === "WITHDRAWAL";
-      });
-      if (!watchTx.length) return;
-      if (!state.dailyAlertInitialized) {
-        watchTx.forEach(t => seen.add(String(t.transactionId || (t.dateTime + "|" + t.type + "|" + t.amount))));
-        state.dailyAlertInitialized = true;
-        try { localStorage.setItem(key, JSON.stringify(Array.from(seen).slice(-250))); } catch (e) {}
-        return;
-      }
-      let alerted = false;
-      watchTx.forEach(t => {
-        const tp = String(t.type || "").toUpperCase();
-        const st = String(t.status || "").trim().toLowerCase();
-        const id = String(t.transactionId || (t.dateTime + "|" + tp + "|" + t.amount)) + "|" + st;
-        if (seen.has(id)) return;
-        if (tp === "DAILY_EARNING") {
-          seen.add(id); alerted = true;
-          triggerInstantMobileNotification("Daily Earning Credited", fmtRs(Math.abs(Number(t.amount || 0))) + " credited.", "daily_" + id);
-        } else if (tp === "PACKAGE_MATURITY") {
-          seen.add(id); alerted = true;
-          triggerInstantMobileNotification("Package Matured", fmtRs(Math.abs(Number(t.amount || 0))) + " unlocked for withdrawal.", "mat_" + id);
-        } else if (tp === "SCRATCH_COIN" && isScratchNotifyEnabled()) {
-          seen.add(id); alerted = true;
-          triggerInstantMobileNotification("Scratch Reward Credited", "+" + Math.abs(Number(t.coinsChange || 0)) + " Coins added.", "scr_" + id);
-        } else if (tp === "PACKAGE_BUY" && (st === "completed" || st === "approved" || st === "failed" || st === "rejected")) {
-          seen.add(id); alerted = true;
-          const approved = st === "completed" || st === "approved";
-          triggerInstantMobileNotification(approved ? "Deposit Approved" : "Deposit Rejected", fmtRs(Math.abs(Number(t.amount || 0))) + (approved ? " plan activated." : " request declined."), "pkg_" + id);
-        } else if (tp === "WITHDRAWAL" && (st === "approved" || st === "completed" || st === "rejected" || st === "failed")) {
-          seen.add(id); alerted = true;
-          const approved = st === "approved" || st === "completed";
-          triggerInstantMobileNotification(approved ? "Withdrawal Approved" : "Withdrawal Refunded", fmtRs(Math.abs(Number(t.amount || 0))) + (approved ? " approved." : " refunded to Main Wallet."), "wdr_" + id);
-        }
-      });
-      if (alerted) { try { localStorage.setItem(key, JSON.stringify(Array.from(seen).slice(-250))); } catch (e) {} }
-    }
-
-    function notifyNewAdminRequestsIfAny(pkgs, wdrs, users) {
-      if (!state.adminToken) return;
-      const key = "sg_admin_seen_reqs";
-      let seen = new Set();
-      try { const arr = JSON.parse(localStorage.getItem(key) || "[]"); if (Array.isArray(arr)) seen = new Set(arr); } catch (e) {}
-      const pkgList = (Array.isArray(pkgs) ? pkgs : []).filter(p => String(p.status || "").toLowerCase() === "pending");
-      const wdrList = (Array.isArray(wdrs) ? wdrs : []).filter(w => String(w.status || "").toLowerCase() === "pending");
-      const bankList = (Array.isArray(users) ? users : []).filter(u => { const b = u.bank || {}; return !!(b.accountNumber && b.ifsc) || !!b.upi; });
-      if (!state.adminAlertInitialized) {
-        pkgList.forEach(p => seen.add("pkg_" + String(p.id || p.utr || "")));
-        wdrList.forEach(w => seen.add("wdr_" + String(w.transactionId || "")));
-        bankList.forEach(u => { const b = u.bank || {}; seen.add("bank_" + String(u.mobile || "") + "_" + String(b.accountNumber || b.upi || "")); });
-        state.adminAlertInitialized = true;
-        try { localStorage.setItem(key, JSON.stringify(Array.from(seen).slice(-400))); } catch (e) {}
-        return;
-      }
-      let changed = false;
-      pkgList.forEach(p => { const id = "pkg_" + String(p.id || p.utr || ""); if (!seen.has(id)) { seen.add(id); changed = true; triggerInstantMobileNotification("New Deposit Request", (p.userName || p.mobile || "User") + " • ₹" + (p.pkg || ""), id); } });
-      wdrList.forEach(w => { const id = "wdr_" + String(w.transactionId || ""); if (!seen.has(id)) { seen.add(id); changed = true; triggerInstantMobileNotification("New Withdrawal Request", (w.userName || w.mobile || "User") + " • " + fmtRs(w.amount), id); } });
-      bankList.forEach(u => { const b = u.bank || {}; const id = "bank_" + String(u.mobile || "") + "_" + String(b.accountNumber || b.upi || ""); if (!seen.has(id)) { seen.add(id); changed = true; triggerInstantMobileNotification("Bank Details Updated", (u.name || "User") + " • " + (b.bankName || "UPI"), id); } });
-      if (changed) { try { localStorage.setItem(key, JSON.stringify(Array.from(seen).slice(-400))); } catch (e) {} }
     }
 
     function runSilentBackgroundSync() {
@@ -2075,7 +2001,7 @@
       rewardsSummary: null, conversionInfo: null, plans: [], myPackages: [], adminPackages: [], adminWithdrawals: [], adminUsers: [],
       pendingActivationPlan: null, editingPlanId: null, allTransactions: [], selectedTransaction: null, referrals: [], lifetimeEarnedCoins: 0,
       scratchHistory: [], todayCard: null, activeScratchCard: null, scratchRevealed: false, scratchClaiming: false, bankMasked: true,
-      dailyAlertInitialized: false, adminAlertInitialized: false, initialBootComplete: false,
+      initialBootComplete: false,
       prevSection: "dashboard", currentSection: "dashboard", currentAuthStep: "auth-step-mobile", suppressPopState: false, currentTxFilter: "ALL",
       loaded: { dashboard: false, packages: false, transactions: false, referrals: false, rewards: false, admin: false },
       snapshots: { userSettings: "", plans: "", myPackages: "", transactions: "", referrals: "", rewards: "", adminUsers: "", adminPackages: "", adminWithdrawals: "" }
@@ -2151,7 +2077,7 @@
       if (state.currentSection !== "dashboard") { state.suppressPopState = true; navigateTo("dashboard", false, true); state.suppressPopState = false; return; }
     });
 
-    function resetLoadedCache() { Object.keys(state.loaded).forEach(k => state.loaded[k] = false); Object.keys(state.snapshots).forEach(k => state.snapshots[k] = ""); state.currentTxFilter = "ALL"; state.dailyAlertInitialized = false; state.adminAlertInitialized = false; state.initialBootComplete = false; }
+    function resetLoadedCache() { Object.keys(state.loaded).forEach(k => state.loaded[k] = false); Object.keys(state.snapshots).forEach(k => state.snapshots[k] = ""); state.currentTxFilter = "ALL"; state.initialBootComplete = false; }
     function getMobileDateTime() { const now = new Date(); let hrs = now.getHours(); const ampm = hrs >= 12 ? "PM" : "AM"; hrs = hrs % 12 || 12; return String(now.getDate()).padStart(2, "0") + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + now.getFullYear() + " | " + String(hrs).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ":" + String(now.getSeconds()).padStart(2, "0") + " " + ampm; }
     function showShimmer() { if (shimmerHideTimer) { clearTimeout(shimmerHideTimer); shimmerHideTimer = null; } document.getElementById("shimmerLoader")?.classList.remove("hidden"); }
     function hideShimmer() { document.getElementById("shimmerLoader")?.classList.add("hidden"); }
@@ -2439,7 +2365,7 @@
       try {
         const [txRes, rewRes] = await Promise.all([apiCall({ action: "getTransactions", mobile: state.session.mobile, token: state.session.token }), apiCall({ action: "getRewardsData", mobile: state.session.mobile, token: state.session.token })]);
         let updated = false;
-        if (txRes?.success && Array.isArray(txRes.transactions)) { const s = snapshotOf(txRes.transactions); if (s !== state.snapshots.transactions) { state.allTransactions = txRes.transactions; state.snapshots.transactions = s; updated = true; } state.loaded.transactions = true; notifyNewDailyEarningsIfAny(txRes.transactions); }
+        if (txRes?.success && Array.isArray(txRes.transactions)) { const s = snapshotOf(txRes.transactions); if (s !== state.snapshots.transactions) { state.allTransactions = txRes.transactions; state.snapshots.transactions = s; updated = true; } state.loaded.transactions = true; }
         if (rewRes?.success) { const s = snapshotOf({ todayCard: rewRes.todayCard || null, history: rewRes.history || [] }); if (s !== state.snapshots.rewards) { state.todayCard = rewRes.todayCard; state.scratchHistory = rewRes.history || []; state.snapshots.rewards = s; updated = true; } applyUserAndSettingsIfChanged(rewRes.user, rewRes.settings, undefined, rewRes.rewardsSummary, rewRes.conversionInfo); state.loaded.rewards = true; }
         if (updated) persistCache(); renderCoinHistoryPage();
       } catch (e) { renderCoinHistoryPage(); }
@@ -2528,7 +2454,6 @@
         applyUserAndSettingsIfChanged(res.user, res.settings, badgeCount, res.rewardsSummary, res.conversionInfo);
         if (res.todayCard !== undefined) state.todayCard = res.todayCard;
         if (Array.isArray(res.scratchHistory)) state.scratchHistory = res.scratchHistory;
-        if (Array.isArray(res.recentTransactions)) notifyNewDailyEarningsIfAny(res.recentTransactions);
         if (res.stats) updateStatsUI(res.stats);
         const nextPlans = Array.isArray(res.plans) ? res.plans : [], plansSnap = snapshotOf(nextPlans);
         if (!state.loaded.dashboard || plansSnap !== state.snapshots.plans) { state.plans = nextPlans; state.snapshots.plans = plansSnap; renderDashboardPlans(); persistCache(); }
@@ -2650,7 +2575,6 @@
         document.getElementById("utrNumberInput").value = ""; state.pendingActivationPlan = null;
         try { localStorage.removeItem(getPendingPlanKey(state.session.mobile)); } catch (e) {}
         navigateTo("packages");
-        showToastBanner("Deposit Submitted", "₹" + pkg + " request under review.");
         showModal({ type: "ok", title: "Request Submitted!", rows: [{ label: "Package", value: "₹" + pkg }, { label: "UTR Number", value: utrValue }, { label: "Date & Time", value: submittedAt }, { label: "Status", value: "Prosess" }], note: "Your ₹" + pkg + " package will activate once verified by admin." });
       } catch (err) { showModal({ type: "err", title: "Error", note: escapeHtml(err.message) }); }
       finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-check-circle"></i> Submit UTR &amp; Activate'; }
@@ -2827,7 +2751,6 @@
         const cardsTmp = state.scratchHistory.slice(); if (state.todayCard && !cardsTmp.some(c => String(c.cardId) === String(state.todayCard.cardId))) cardsTmp.unshift(state.todayCard);
         applyUserAndSettingsIfChanged(res.user, null, cardsTmp.filter(c => String(c.status || "").toUpperCase() === "UNSCRATCHED").length, res.rewardsSummary, res.conversionInfo);
         state.snapshots.rewards = snapshotOf({ todayCard: state.todayCard, history: state.scratchHistory }); state.snapshots.transactions = ""; persistCache(); renderScratchGridUI();
-        if (isScratchNotifyEnabled()) showToastBanner("Scratch Reward Credited", "+" + rewardCoins + " Coins added.");
         await new Promise(r => setTimeout(r, 500));
         document.getElementById("scratchPrizeBadge").textContent = "REWARD WON"; document.getElementById("scratchPrizeCoins").textContent = "🪙 +" + rewardCoins + " Coins";
         document.getElementById("scratchPrizeSub").textContent = "Added to your Available Coins!"; document.getElementById("scratchHintText").textContent = "Reward credited to your Coins Wallet";
@@ -2888,7 +2811,6 @@
         if (Array.isArray(res.myPackages)) { state.myPackages = res.myPackages; state.snapshots.myPackages = snapshotOf(res.myPackages); }
         state.snapshots.transactions = ""; persistCache(); document.getElementById("wdrAmountInput").value = ""; updateWithdrawPreview();
         const w = res.withdrawal, roundNet = Math.max(0, Math.round(Number(w.netAmount ?? (Number(w.amount || 0) - Number(w.chargeAmount || 0)))));
-        showToastBanner("Withdrawal Requested", fmtRs(w.amount) + " submitted.");
         showModal({ type: "ok", title: "निकासी अनुरोध सबमिट", rows: [{ label: "स्रोत", value: w.walletLabel }, { label: "राशि", value: fmtRs(w.amount) }, { label: "शुल्क (" + w.chargePercent + "%)", value: "- " + fmtRs(w.chargeAmount), style: "color:#dc2626;" }, { label: "प्राप्त राशि", value: fmtRoundRs(roundNet), style: "color:#15803d;" }, { label: "लेन-देन आईडी", value: w.transactionId }, { label: "स्थिति", value: "प्रक्रिया में" }], note: "आपका निकासी अनुरोध प्राप्त हो गया है। सत्यापन के बाद राशि खाते में भेज दी जाएगी।", buttons: [{ label: "OK", className: "btn-primary", onClick: () => navigateTo("dashboard") }] });
       } catch (e) { showModal({ type: "err", title: "त्रुटि", note: "नेटवर्क या सर्वर में समस्या आई है। कृपया बाद में प्रयास करें।", buttons: [{ label: "OK", className: "btn-primary", onClick: () => navigateTo("dashboard") }] }); }
       finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Withdraw Now'; }
@@ -2910,7 +2832,7 @@
       renderFilteredTransactions(); if (!state.session) return;
       try {
         const res = await apiCall({ action: "getTransactions", mobile: state.session.mobile, token: state.session.token }); if (!res.success) return;
-        const nextTx = res.transactions || []; notifyNewDailyEarningsIfAny(nextTx);
+        const nextTx = res.transactions || [];
         const s = snapshotOf(nextTx); if (!state.loaded.transactions || s !== state.snapshots.transactions) { state.allTransactions = nextTx; state.snapshots.transactions = s; persistCache(); renderFilteredTransactions(); }
         state.loaded.transactions = true;
       } catch (e) { if (!isSilent) renderFilteredTransactions(); }
@@ -3048,7 +2970,7 @@
     function openAdminPanelSection() { stopAdminPolling(); if (state.adminToken) { const t = state.adminToken; state.adminToken = ""; apiCall({ action: "adminLogout", adminToken: t }).catch(() => {}); } lockAdminPanelUI(""); document.getElementById("adminLoginUserId").value = ""; document.getElementById("adminLoginPassword").value = ""; }
     function exitAdminPanel() { const dest = state.prevSection === "admin" ? "dashboard" : (state.prevSection || "dashboard"); if (!state.adminToken) return navigateTo(dest, false, true); showModal({ type: "info", title: "Exit Admin Panel?", note: "Session will auto-logout.", buttons: [{ label: "Cancel", className: "btn-outline" }, { label: "Logout & Exit", className: "btn-primary", onClick: () => { handleAdminLogout(); navigateTo(dest, false, true); } }] }); }
     function syncAdminGateUI() { const ok = !!state.adminToken; document.getElementById("adminLoginGate").classList.toggle("hidden", ok); document.getElementById("adminProtectedContent").classList.toggle("hidden", !ok); document.getElementById("btnAdminLock").classList.toggle("hidden", !ok); }
-    function lockAdminPanelUI(msg) { stopAdminPolling(); state.adminToken = ""; state.loaded.admin = false; state.adminAlertInitialized = false; state.snapshots.adminUsers = state.snapshots.adminPackages = state.snapshots.adminWithdrawals = ""; syncAdminGateUI(); if (msg) showErr("errAdminLogin", msg); }
+    function lockAdminPanelUI(msg) { stopAdminPolling(); state.adminToken = ""; state.loaded.admin = false; state.snapshots.adminUsers = state.snapshots.adminPackages = state.snapshots.adminWithdrawals = ""; syncAdminGateUI(); if (msg) showErr("errAdminLogin", msg); }
 
     async function submitAdminLogin(e) {
       e.preventDefault(); hideErr("errAdminLogin");
@@ -3070,7 +2992,7 @@
       if (Array.isArray(res.pendingPackages)) { state.adminPackages = res.pendingPackages; const s = snapshotOf(res.pendingPackages); if (forceRender || s !== state.snapshots.adminPackages) { state.snapshots.adminPackages = s; renderAdminPackageRequests(); } }
       if (Array.isArray(res.users)) { state.adminUsers = res.users; const s = snapshotOf(res.users); if (!searchVal && (forceRender || s !== state.snapshots.adminUsers || pkgsChanged)) { state.snapshots.adminUsers = s; renderAdminUsersList(res.users); } renderAdminBankRequests(); }
       if (Array.isArray(res.withdrawals)) { state.adminWithdrawals = res.withdrawals; const s = snapshotOf(res.withdrawals); if (forceRender || s !== state.snapshots.adminWithdrawals) { state.snapshots.adminWithdrawals = s; renderAdminWithdrawals(); } }
-      notifyNewAdminRequestsIfAny(res.pendingPackages, res.withdrawals, res.users); updateAdminApprovalCounts();
+      updateAdminApprovalCounts();
     }
 
     function handleAdminLogout() { stopAdminPolling(); if (state.adminToken) apiCall({ action: "adminLogout", adminToken: state.adminToken }).catch(() => {}); lockAdminPanelUI(""); document.getElementById("adminLoginUserId").value = ""; document.getElementById("adminLoginPassword").value = ""; }
@@ -3173,7 +3095,6 @@
       try {
         const res = await apiCall({ action: "sendScratchCardNotification", adminToken: state.adminToken });
         if (st) { st.style.display = "block"; st.className = res.success ? "success" : "error"; st.innerText = res.message || (res.success ? "Scratch card alert sent!" : "Failed."); }
-        showToastBanner("Scratch Card Alert", res.message || "Done.");
       } catch (err) {
         if (st) { st.style.display = "block"; st.className = "error"; st.innerText = err.message || "Error."; }
       } finally { hideActionLoader(); adminActionBusy = false; if (btn) btn.disabled = false; }
@@ -3237,7 +3158,7 @@
       notifSending = true; btn.disabled = true; if (cancelBtn) cancelBtn.disabled = true; if (closeBtn) closeBtn.disabled = true;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...'; st.style.display = "none"; showActionLoader("Sending notification...");
       apiCall({ action: "sendNotification", adminToken: state.adminToken, title: titleVal, message: msgVal })
-        .then(r => { st.style.display = "block"; st.className = r.success ? "success" : "error"; st.innerText = r.message || (r.success ? "Notification sent!" : "Failed to send."); if (r.success) { document.getElementById("notifForm").reset(); updateStatsUI(r); notifSending = false; closeNotifPopup(); showToastBanner(titleVal, msgVal); } else showErr("errNotifModal", r.message || "Failed to send."); })
+        .then(r => { st.style.display = "block"; st.className = r.success ? "success" : "error"; st.innerText = r.message || (r.success ? "Notification sent!" : "Failed to send."); if (r.success) { document.getElementById("notifForm").reset(); updateStatsUI(r); notifSending = false; closeNotifPopup(); } else showErr("errNotifModal", r.message || "Failed to send."); })
         .catch(err => { st.style.display = "block"; st.className = "error"; st.innerText = err.message || "Network error."; showErr("errNotifModal", err.message || "Network error."); })
         .finally(() => { hideActionLoader(); notifSending = false; btn.disabled = false; if (cancelBtn) cancelBtn.disabled = false; if (closeBtn) closeBtn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send'; });
     }
