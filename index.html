@@ -215,8 +215,9 @@
     .wallet-card-title { font-size: 13px; font-weight: 900; color: var(--sg-muted); text-transform: uppercase; letter-spacing: 0.4px; }
     .wallet-card-bal { font-size: 24px; font-weight: 900; color: #0f172a; margin-top: 6px; }
 
-    .wdr-status-banner { display: none; border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 800; margin-bottom: 12px; border: 1px solid #fecaca; background: var(--sg-red-bg); color: var(--sg-red); }
+    .wdr-status-banner { display: none; border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 800; margin-bottom: 12px; border: 1px solid #fecaca; background: var(--sg-red-bg); color: var(--sg-red); text-align: center; }
     .wdr-status-banner.show { display: block; }
+    .wdr-status-banner.auto-open { border-color: #bbf7d0; background: var(--sg-green-bg); color: #166534; }
 
     .panel-card { background: var(--sg-surface); border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
     .panel-title { font-size: 15.5px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -771,7 +772,7 @@
 
                 <div class="form-group">
                   <label for="setDepositWithdrawInterval">Deposit Lock Cycle (Months)</label>
-                  <select id="setDepositWithdrawInterval" onchange="updateDepositCycleNote()">
+                  <select id="setDepositWithdrawInterval" onchange="onDepositIntervalChange()">
                     <option value="1">1 Month</option>
                     <option value="2">2 Months</option>
                     <option value="3">3 Months</option>
@@ -816,7 +817,7 @@
   <div class="modal-backdrop" id="customModal"><div class="modal-box"><div class="modal-icon info" id="modalIcon"><i class="fas fa-info"></i></div><div class="modal-title" id="modalTitle">Alert</div><div class="modal-body" id="modalBody"></div><div class="modal-actions" id="modalActions"><button class="btn-primary" onclick="closeModal()">OK</button></div></div></div>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxlYDWlYfHxOLkNqW7-V7Trpx7HLxPIc-Ums-cwWPLDrDmcVXY2yS8akho1DO3iRbSmCg/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxIVgcN2K2v-wV5MoVqOLhl9T2-ppUtpnWQi41eHUoNMKX5GKDIyf-XikB3E1PqPAO/exec";
     const SITE_URL = "https://ranjanlab.github.io/SmartGrow/";
     const PAYMENT_MERCHANT_NAME = "SmartGrow";
     const GOOGLE_CLIENT_ID = "897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com";
@@ -1056,8 +1057,9 @@
       const wc = state.withdrawalControls || {};
       const intOn = wc.interestWithdrawEnabled !== undefined ? !!wc.interestWithdrawEnabled : (state.settings.interestWithdrawEnabled !== false);
       const depMode = String(wc.depositWithdrawMode || state.settings.depositWithdrawMode || "AUTO").toUpperCase();
-      const depOn = wc.depositWithdrawEffectiveEnabled !== undefined ? !!wc.depositWithdrawEffectiveEnabled : (depMode === "ON" || (depMode === "AUTO" && state.settings.depositWithdrawEnabled !== false));
-      return { intOn, depMode, depOn, unlockStart: wc.depositWithdrawUnlockStartDate || "" };
+      const depOn = depMode === "ON" ? true : (depMode === "OFF" ? false : (wc.depositWithdrawEffectiveEnabled !== undefined ? !!wc.depositWithdrawEffectiveEnabled : false));
+      const openDate = wc.depositWithdrawUnlockStartDate || wc.depositWithdrawOpenUntilDate || "";
+      return { intOn, depMode, depOn, openDate };
     }
     function renderWithdrawWalletsUI() {
       const u = state.user||{};
@@ -1072,17 +1074,31 @@
       const amt = Number(document.getElementById("wdrAmountInput").value||0), btn = document.getElementById("btnSubmitWithdraw"), box = document.getElementById("wdrSummaryBox"), hint = document.getElementById("wdrAmountHint"), banner = document.getElementById("wdrStatusBanner");
       const isDep = state.selectedWithdrawWallet==="deposit"; document.getElementById("wdrSumWallet").textContent = isDep ? "Deposit" : "Interest";
       const st = getWithdrawalStatus_();
-      const walletEnabled = isDep ? st.depOn : st.intOn;
       box.classList.add("hidden"); hint.textContent=""; hint.className="inline-hint";
+      banner.classList.remove("show", "auto-open"); banner.textContent = "";
 
-      if (!walletEnabled) {
-        banner.textContent = isDep ? ("Currently Withdrawal Unavailable" + (st.unlockStart ? (" • Opens " + st.unlockStart) : "")) : "Currently Withdrawal Unavailable";
-        banner.classList.add("show");
-        btn.disabled = true;
-        return;
+      if (!isDep) {
+        if (!st.intOn) {
+          banner.textContent = "Withdrawal Unavailable";
+          banner.classList.add("show");
+          btn.disabled = true;
+          return;
+        }
+      } else {
+        if (st.depMode === "ON") {
+          // ON: no message, no condition
+        } else if (st.depMode === "OFF") {
+          banner.textContent = "Withdrawal Unavailable";
+          banner.classList.add("show");
+          btn.disabled = true;
+          return;
+        } else {
+          // AUTO: DD-MM-YYYY
+          banner.textContent = st.openDate ? ("Please Wait Withdrawal Open " + st.openDate) : "Please Wait Withdrawal Open";
+          banner.classList.add("show", "auto-open");
+          if (!st.depOn) { btn.disabled = true; return; }
+        }
       }
-      banner.classList.remove("show");
-      banner.textContent = "";
 
       if (!amt||amt<=0) { btn.disabled=true; return; }
       const chPct = Number(state.settings.withdrawChargePercent||0), chAmt = Math.round(amt*chPct)/100;
@@ -1184,8 +1200,26 @@
 
     function renderInterestWithdrawToggleUI_() { const on = state.settings.interestWithdrawEnabled !== false; const btn = document.getElementById("btnInterestWithdrawToggle"); if (btn) { btn.textContent = on ? "ON" : "OFF"; btn.className = "admin-toggle-btn " + (on ? "on" : "off"); } }
     function toggleInterestWithdrawSetting() { state.settings.interestWithdrawEnabled = !(state.settings.interestWithdrawEnabled !== false); renderInterestWithdrawToggleUI_(); }
-    function setDepositWithdrawModeSetting(mode) { const m = ["ON","OFF","AUTO"].includes(String(mode).toUpperCase()) ? String(mode).toUpperCase() : "AUTO"; state.settings.depositWithdrawMode = m; document.getElementById("btnDepModeON")?.classList.toggle("active", m === "ON"); document.getElementById("btnDepModeOFF")?.classList.toggle("active", m === "OFF"); document.getElementById("btnDepModeAUTO")?.classList.toggle("active", m === "AUTO"); updateDepositCycleNote(); }
-    function updateDepositCycleNote() { const m = String(state.settings.depositWithdrawMode || "AUTO").toUpperCase(); const months = Number(document.getElementById("setDepositWithdrawInterval")?.value || state.settings.depositWithdrawIntervalMonths || 1); const openDays = Math.max(1, Math.min(30, Number(document.getElementById("setDepositWithdrawOpenDays")?.value || state.settings.depositWithdrawOpenDays || 2))); const note = document.getElementById("depositWithdrawCycleNote"); if (note) note.textContent = m === "AUTO" ? ("AUTO • " + months + "M lock, " + openDays + "d open") : ("Manual " + m); }
+    function setDepositWithdrawModeSetting(mode) {
+      const m = ["ON","OFF","AUTO"].includes(String(mode).toUpperCase()) ? String(mode).toUpperCase() : "AUTO";
+      state.settings.depositWithdrawMode = m;
+      document.getElementById("btnDepModeON")?.classList.toggle("active", m === "ON");
+      document.getElementById("btnDepModeOFF")?.classList.toggle("active", m === "OFF");
+      document.getElementById("btnDepModeAUTO")?.classList.toggle("active", m === "AUTO");
+      updateDepositCycleNote();
+    }
+    function onDepositIntervalChange() {
+      const sel = document.getElementById("setDepositWithdrawInterval");
+      if (sel) state.settings.depositWithdrawIntervalMonths = Number(sel.value) || 1;
+      updateDepositCycleNote();
+    }
+    function updateDepositCycleNote() {
+      const m = String(state.settings.depositWithdrawMode || "AUTO").toUpperCase();
+      const months = Number(document.getElementById("setDepositWithdrawInterval")?.value || state.settings.depositWithdrawIntervalMonths || 1);
+      const openDays = Math.max(1, Math.min(30, Number(document.getElementById("setDepositWithdrawOpenDays")?.value || state.settings.depositWithdrawOpenDays || 2)));
+      const note = document.getElementById("depositWithdrawCycleNote");
+      if (note) note.textContent = m === "AUTO" ? ("AUTO • " + months + "M lock, " + openDays + "d open") : ("Manual " + m);
+    }
 
     function fillAdminSettingsForm(s) {
       document.getElementById("setAdminUpiId").value=s.adminUpiId||"";
@@ -1200,7 +1234,9 @@
       const depMode = ["ON","OFF","AUTO"].includes(String(s.depositWithdrawMode||"").toUpperCase()) ? String(s.depositWithdrawMode).toUpperCase() : "AUTO";
       const validMonths = [1,2,3,5,6,12].includes(Number(s.depositWithdrawIntervalMonths)) ? Number(s.depositWithdrawIntervalMonths) : 1;
       const openDays = Math.max(1, Math.min(30, Number(s.depositWithdrawOpenDays) || 2));
-      document.getElementById("setDepositWithdrawInterval").value = String(validMonths);
+      const intSel = document.getElementById("setDepositWithdrawInterval");
+      if (intSel) intSel.value = String(validMonths);
+      state.settings.depositWithdrawIntervalMonths = validMonths;
       document.getElementById("setDepositWithdrawOpenDays").value = String(openDays);
       setDepositWithdrawModeSetting(depMode);
       document.getElementById("setReferralCoins").value=s.referralCoins??50;
