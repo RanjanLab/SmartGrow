@@ -61,7 +61,8 @@
       --sg-red: #dc2626; --sg-red-bg: #fef2f2; --sg-red-tint: #fee2e2; --sg-border: #cbd5e1;
       --sg-header-h: calc(60px + env(safe-area-inset-top, 0px)); --sg-bnav-h: calc(64px + env(safe-area-inset-bottom, 0px));
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; box-shadow: none !important; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; box-shadow: none !important; scrollbar-width: none; -ms-overflow-style: none; }
+    *::-webkit-scrollbar { display: none; width: 0; height: 0; }
     input, textarea, select { user-select: text; -webkit-user-select: text; }
     html, body { background: var(--sg-bg); color: var(--sg-ink); width: 100%; min-height: var(--sg-vh); overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom, 0px); }
     body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: #ffffff; z-index: 9999; pointer-events: none; }
@@ -153,18 +154,18 @@
     #appContainer.no-header.fullscreen-page .main-content { height: calc(var(--sg-vh) - env(safe-area-inset-top, 0px)); padding-bottom: 0; }
     #appContainer.admin-fullscreen .main-content { height: calc(var(--sg-vh) - env(safe-area-inset-top, 0px)); padding-bottom: 24px; }
 
-    header { background: #fff; height: var(--sg-header-h); padding-top: env(safe-area-inset-top, 0px); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; border-bottom: 1px solid #e2e8f0; }
+    header { background: var(--sg-primary-dark); height: var(--sg-header-h); padding-top: env(safe-area-inset-top, 0px); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; border-bottom: none; }
     .header-inner { height: 60px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; }
     .header-left { display: flex; align-items: center; min-width: 0; flex: 1; }
-    .hamburger { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; margin-right: 10px; }
-    .header-title { font-size: 17px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hamburger { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; margin-right: 10px; color: #fff; }
+    .header-title { font-size: 17px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
     .header-actions { display: flex; align-items: center; gap: 6px; }
-    .header-icon-btn { width: 30px; height: 30px; border-radius: 999px; background: var(--sg-blue-tint); border: none; color: var(--sg-primary); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; }
+    .header-icon-btn { width: 30px; height: 30px; border-radius: 999px; background: rgba(255,255,255,0.2); border: none; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer; }
     .header-pill-btn { height: 30px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
-    .header-share-pill { background: var(--sg-surface); border: none; color: var(--sg-ink); }
+    .header-share-pill { background: rgba(255,255,255,0.2); border: none; color: #fff; }
     .header-coin-wrap { position: relative; display: inline-flex; }
-    .header-coin-pill { background: var(--sg-green-bg); border: 1px solid #bbf7d0; color: var(--sg-accent); gap: 5px; padding: 0 11px; }
-    .header-coin-num { font-size: 12px; font-weight: 900; color: #14532d; }
+    .header-coin-pill { background: #fff; border: 1px solid #bfdbfe; color: var(--sg-primary-dark); gap: 5px; padding: 0 11px; }
+    .header-coin-num { font-size: 12px; font-weight: 900; color: var(--sg-primary-dark); }
     .header-reward-count { position: absolute; top: -3px; right: -2px; width: 10px; height: 10px; border-radius: 999px; background: var(--sg-red); border: 2px solid #fff; display: none; }
     .header-reward-count.show { display: inline-block; }
 
@@ -181,7 +182,12 @@
     .main-content { margin-top: var(--sg-header-h); height: calc(var(--sg-vh) - var(--sg-header-h) - var(--sg-bnav-h)); padding: 14px 16px 8px; overflow: hidden; display: flex; flex-direction: column; background: var(--sg-bg); }
     .section { display: none; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .section.active { display: block; }
-    #dashboard.section.active, #depositAmountPage.section.active, #paymentPage.section.active { display: flex; flex-direction: column; overflow-y: auto; padding-top: 2px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+    #dashboard.section.active {
+      display: flex; flex-direction: column; overflow-y: auto;
+      margin: -14px -16px 0; padding: 6px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(180deg, var(--sg-primary-dark) 0%, var(--sg-primary-dark) 68px, var(--sg-bg) 68px, var(--sg-bg) 100%);
+    }
+    #depositAmountPage.section.active, #paymentPage.section.active { display: flex; flex-direction: column; overflow-y: auto; padding-top: 2px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
     #transactions.section.active { display: flex; flex-direction: column; overflow: hidden; }
     #transactions .page-bar { position: sticky; top: 0; z-index: 20; background: var(--sg-bg); padding: 4px 0 8px; margin-bottom: 0; }
     .tx-search-sticky { position: sticky; top: 48px; z-index: 19; background: var(--sg-bg); padding: 4px 0 12px; }
@@ -206,11 +212,17 @@
     .bal-icon-btn.spinning i { animation: rotate 0.7s linear infinite; }
     .bal-label { font-size: 11px; color: var(--sg-muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 800; }
     .bal-total { font-size: 32px; font-weight: 900; margin-top: 4px; color: #000; }
-    .dash-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .dash-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .btn-deposit-main { background: var(--sg-primary); color: #fff; border: 1px solid var(--sg-primary-dark); border-radius: 12px; padding: 13px 14px; font-size: 14.5px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.14s ease; }
     .btn-deposit-main:active { transform: scale(0.96); }
     .btn-withdraw-main { background: var(--sg-accent); color: #fff; border: 1px solid #15803d; border-radius: 12px; padding: 13px 14px; font-size: 14.5px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.14s ease; }
     .btn-withdraw-main:active { transform: scale(0.96); }
+
+    .dash-ref-banner { background: linear-gradient(135deg, #0b2768 0%, #1d4ed8 58%, #16a34a 145%); color: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; border: 1px solid rgba(255,255,255,0.22); }
+    .dash-ref-badge { display: inline-flex; align-items: center; gap: 5px; background: #facc15; color: #0f172a; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; margin-bottom: 5px; }
+    .dash-ref-title { font-size: 15px; font-weight: 900; line-height: 1.25; }
+    .dash-ref-sub { font-size: 12px; color: #dbeafe; font-weight: 600; margin-top: 2px; }
+    .dash-ref-btn { background: #fff; color: var(--sg-primary-dark); border: none; border-radius: 11px; padding: 10px 13px; font-size: 12.5px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0; }
 
     .btn-show-more { background: var(--sg-blue-tint); color: var(--sg-primary); border: 1px solid #bfdbfe; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 
@@ -408,7 +420,7 @@
     .btn-approve { background: var(--sg-accent); color: #fff; }
     .btn-reject { background: var(--sg-red); color: #fff; }
 
-    .bottom-nav { position: fixed; bottom: env(safe-area-inset-bottom, 0px); left: 0; width: 100%; height: 64px; background: #fff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(3,1fr); z-index: 950; }
+    .bottom-nav { position: fixed; bottom: env(safe-area-inset-bottom, 0px); left: 0; width: 100%; height: 64px; background: #ffffff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(3,1fr); z-index: 950; }
     .bottom-nav button { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--sg-muted); font-size: 11px; font-weight: 800; cursor: pointer; }
     .bottom-nav button i { font-size: 18px; }
     .bottom-nav button.active { color: var(--sg-primary); }
@@ -584,6 +596,15 @@
         <div class="dash-action-row">
           <button type="button" class="btn-deposit-main" id="btnDashDeposit" onclick="openDepositAmountPage()"><i class="fas fa-plus-circle"></i> Deposit</button>
           <button type="button" class="btn-withdraw-main" id="btnDashWithdraw" onclick="openWithdrawPage()"><i class="fas fa-arrow-up-from-bracket"></i> Withdrawal</button>
+        </div>
+
+        <div class="dash-ref-banner" onclick="navigateTo('referral')">
+          <div>
+            <div class="dash-ref-badge"><i class="fas fa-gift"></i> Referral Bonus</div>
+            <div class="dash-ref-title" id="dashRefBannerTitle">Invite Friends &amp; Earn 50 Coins</div>
+            <div class="dash-ref-sub">Share your referral code and collect rewards</div>
+          </div>
+          <button type="button" class="dash-ref-btn" onclick="event.stopPropagation(); shareReferralLink();"><i class="fas fa-share-nodes"></i> Invite</button>
         </div>
 
         <div class="panel-card">
@@ -841,7 +862,7 @@
   <div class="modal-backdrop" id="customModal"><div class="modal-box"><div class="modal-icon info" id="modalIcon"><i class="fas fa-info"></i></div><div class="modal-title" id="modalTitle">Alert</div><div class="modal-body" id="modalBody"></div><div class="modal-actions" id="modalActions"><button class="btn-primary" onclick="closeModal()">OK</button></div></div></div>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxeRNFTlIDaT686Z2e1amW-ZucvPzuxmjnhrwsR3GcES_KJlqUe1neJA2_6x7jSEUjOhg/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxIVgcN2K2v-wV5MoVqOLhl9T2-ppUtpnWQi41eHUoNMKX5GKDIyf-XikB3E1PqPAO/exec";
     const SITE_URL = "https://ranjanlab.github.io/SmartGrow/";
     const PAYMENT_MERCHANT_NAME = "SmartGrow";
     const GOOGLE_CLIENT_ID = "897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com";
@@ -1083,7 +1104,10 @@
       document.getElementById("myRefCodeDisplay").textContent = u.referralCode || "--------";
       document.getElementById("refTotalCount").textContent = u.totalReferrals || 0;
       document.getElementById("refLifetimeCoins").textContent = state.lifetimeEarnedCoins || u.lifetimeEarnedCoins || 0;
-      document.getElementById("refBonusCoinsTxt").textContent = (state.settings.referralCoins||50)+" Coins";
+      const refCoins = Number(state.settings.referralCoins || 50);
+      document.getElementById("refBonusCoinsTxt").textContent = refCoins + " Coins";
+      const dashRefTitle = document.getElementById("dashRefBannerTitle");
+      if (dashRefTitle) dashRefTitle.textContent = "Invite Friends & Earn " + refCoins + " Coins";
       document.getElementById("tempPinBanner").classList.toggle("hidden", !state.session?.isTempPin);
       renderRewardsSummaryUI(); renderWithdrawWalletsUI();
     }
