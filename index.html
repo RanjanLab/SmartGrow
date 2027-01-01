@@ -36,7 +36,10 @@
       function captureAndSyncPushId() {
         try {
           const id = (OneSignal.User?.PushSubscription?.id || "").trim();
-          if (id && id !== "null" && id !== "undefined" && id.length >= 8) { window.sgOneSignalId = id; if (typeof syncPushIdToBackend === "function") syncPushIdToBackend(id); }
+          if (id && id !== "null" && id !== "undefined" && id.length >= 8) {
+            window.sgOneSignalId = id;
+            if (typeof syncPushIdToBackend === "function") syncPushIdToBackend(id);
+          }
         } catch (e) {}
       }
       captureAndSyncPushId();
@@ -103,6 +106,7 @@
     .tx-skel-line:last-child { margin-bottom: 0; }
 
     .nav-spinner { width: 28px; height: 28px; border: 3px solid var(--sg-blue-tint); border-top-color: var(--sg-primary); border-radius: 50%; animation: rotate 0.75s linear infinite; }
+    .inline-wait { display: inline-flex; align-items: center; gap: 8px; color: var(--sg-muted); font-size: 13px; font-weight: 700; padding: 14px 8px; justify-content: center; width: 100%; }
     .action-loader-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.35); display: none; align-items: center; justify-content: center; z-index: 2600; padding: 18px; }
     .action-loader-backdrop.active { display: flex; }
     .action-loader-box { background: #fff; border: 1px solid var(--sg-border); border-radius: 14px; padding: 15px 22px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; box-shadow: var(--sg-card-shadow); }
@@ -214,7 +218,7 @@
     .bal-icon-btn:active { transform: scale(0.94); background: var(--sg-blue-tint); color: var(--sg-primary); }
     .bal-icon-btn.spinning i { animation: rotate 0.7s linear infinite; }
     .bal-label { font-size: 11px; color: var(--sg-muted); text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
-    .bal-total { font-size: 32px; font-weight: 800; margin-top: 3px; color: #0f172a; letter-spacing: -0.5px; line-height: 1.05; }
+    .bal-total { font-size: 32px; font-weight: 800; margin-top: 3px; color: #0f172a; letter-spacing: -0.5px; line-height: 1.05; display: inline-flex; align-items: center; gap: 8px; }
     .dash-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex-shrink: 0; }
     .btn-deposit-main { background: var(--sg-primary); color: #fff; border: none; border-radius: 14px; padding: 12px 14px; font-size: 15px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.14s ease; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22); }
     .btn-deposit-main:active { transform: scale(0.96); }
@@ -571,7 +575,7 @@
           <button type="button" class="header-pill-btn header-share-pill" onclick="shareReferralLink()"><i class="fas fa-share-nodes"></i><span>Share</span></button>
           <div class="header-coin-wrap">
             <span class="header-reward-count" id="headerRewardCount"></span>
-            <button type="button" class="header-pill-btn header-coin-pill" onclick="openRewardsPage()" title="Available Coins"><span aria-hidden="true">🪙</span><span class="header-coin-num" id="headerCoinsCount">0</span></button>
+            <button type="button" class="header-pill-btn header-coin-pill" onclick="openRewardsPage()" title="Available Coins"><span aria-hidden="true">🪙</span><span class="header-coin-num" id="headerCoinsCount">…</span></button>
           </div>
         </div>
       </div>
@@ -594,7 +598,7 @@
         <div class="balance-card">
           <div class="balance-card-main">
             <div class="bal-label">Available Balance</div>
-            <div class="bal-total" id="dashAvailableBal">₹0.00</div>
+            <div class="bal-total" id="dashAvailableBal"><span class="nav-spinner" style="width:22px;height:22px;"></span></div>
           </div>
           <div class="balance-card-actions">
             <button type="button" class="bal-icon-btn" id="btnDashRefreshBal" onclick="refreshDashboardBalance(this)" title="Refresh Balance" aria-label="Refresh Balance"><i class="fas fa-rotate-right"></i></button>
@@ -610,7 +614,7 @@
         <div class="dash-ref-banner" onclick="navigateTo('referral')">
           <div>
             <div class="dash-ref-badge"><i class="fas fa-gift"></i> Referral Bonus</div>
-            <div class="dash-ref-title" id="dashRefBannerTitle">Invite Friends &amp; Earn 50 Coins</div>
+            <div class="dash-ref-title" id="dashRefBannerTitle">Invite Friends &amp; Earn Coins</div>
             <div class="dash-ref-sub">Share your referral code and collect rewards</div>
           </div>
           <button type="button" class="dash-ref-btn" onclick="event.stopPropagation(); shareReferralLink();">Invite <i class="fas fa-chevron-right"></i></button>
@@ -630,7 +634,7 @@
         <div class="page-bar"><button class="back-btn" onclick="goBackApp()"><i class="fas fa-chevron-left"></i></button><h2>Deposit Amount</h2></div>
         <div class="panel-card">
           <form onsubmit="continueToDepositQr(event)">
-            <div class="form-group"><label for="depositAmountInput">Enter Deposit Amount (₹)</label><input type="number" id="depositAmountInput" min="1" step="0.01" required><div class="tx-meta" id="minDepositHint">Minimum deposit: ₹100</div></div>
+            <div class="form-group"><label for="depositAmountInput">Enter Deposit Amount (₹)</label><input type="number" id="depositAmountInput" min="1" step="0.01" required><div class="tx-meta" id="minDepositHint">Please wait…</div></div>
             <button type="submit" class="btn-primary" id="btnContinueDeposit">Continue <i class="fas fa-chevron-right"></i></button>
           </form>
         </div>
@@ -642,10 +646,10 @@
         <div class="qr-card" id="paymentQrCard">
           <div class="qr-amount-chip">
             <span class="qr-amount-label">Amount</span>
-            <div class="qr-pay-amount" id="payQrAmount">₹0</div>
+            <div class="qr-pay-amount" id="payQrAmount">…</div>
           </div>
           <div class="qr-frame"><div class="qr-loader" id="payQrLoader"><div class="nav-spinner"></div><span>Generating QR...</span></div><img id="payQrImage" src="" alt="UPI QR Code" crossorigin="anonymous"></div>
-          <div class="qr-upi-text" id="payUpiIdText">-</div>
+          <div class="qr-upi-text" id="payUpiIdText">Please wait…</div>
           <div class="qr-action-row"><button type="button" class="qr-action-btn" onclick="copyPaymentUpi()"><i class="fas fa-copy"></i> Copy UPI ID</button><button type="button" class="qr-action-btn" onclick="sharePaymentQrSilently()"><i class="fas fa-share-nodes"></i> Share QR</button></div>
           <div class="upi-apps-strip"><span class="upi-app-pill">PhonePe</span><span class="upi-app-pill">Google Pay</span><span class="upi-app-pill">Paytm</span><span class="upi-app-pill">BHIM UPI</span></div>
           <p class="qr-helper-note">Enter any one available: UTR, Reference Number, or Transaction ID.</p>
@@ -663,17 +667,17 @@
       <div id="rewards" class="section">
         <div class="page-bar"><button class="back-btn" onclick="goBackApp()"><i class="fas fa-chevron-left"></i></button><h2>Coins Wallet</h2><div class="page-bar-actions"><button type="button" class="history-link-btn" onclick="openCoinHistoryPage()"><i class="fas fa-clock-rotate-left"></i> Coins History</button></div></div>
         <div class="coins-card" onclick="openCoinsInfoPopup()">
-          <div class="coins-top-row"><div><div class="c-lbl">Available Coins</div><div class="c-val"><span aria-hidden="true">🪙</span> <span id="rewardCoinsSummary">0 = ₹0.00</span></div></div><div class="coins-rate-pill" id="rewardRatePill">🪙 10=₹1</div></div>
-          <div class="coins-action-row" onclick="event.stopPropagation()"><button class="btn-convert" id="btnConvertCoins" onclick="convertCoinsToCash()"><i class="fas fa-wallet"></i> Get Cash</button><div class="lifetime-inline-pill"><span class="li-lbl">Lifetime</span> <span class="li-val" id="rewardLifetimeTotal">0</span></div></div>
-          <div class="convert-progress-box"><div class="convert-progress-track"><div class="convert-progress-fill" id="convertProgressFill"></div></div><div class="convert-status-note" id="convertStatusNote">Need 0 more Coins</div></div>
+          <div class="coins-top-row"><div><div class="c-lbl">Available Coins</div><div class="c-val"><span aria-hidden="true">🪙</span> <span id="rewardCoinsSummary">Please wait…</span></div></div><div class="coins-rate-pill" id="rewardRatePill">…</div></div>
+          <div class="coins-action-row" onclick="event.stopPropagation()"><button class="btn-convert" id="btnConvertCoins" onclick="convertCoinsToCash()"><i class="fas fa-wallet"></i> Get Cash</button><div class="lifetime-inline-pill"><span class="li-lbl">Lifetime</span> <span class="li-val" id="rewardLifetimeTotal">…</span></div></div>
+          <div class="convert-progress-box"><div class="convert-progress-track"><div class="convert-progress-fill" id="convertProgressFill"></div></div><div class="convert-status-note" id="convertStatusNote">Please wait…</div></div>
         </div>
-        <div class="panel-card"><div class="panel-title"><span>Scratch Cards</span> <span class="status-badge st-unscratched" id="scratchStatusBadge">Ready</span></div><div id="scratchCardsGrid"></div></div>
+        <div class="panel-card"><div class="panel-title"><span>Scratch Cards</span> <span class="status-badge st-unscratched" id="scratchStatusBadge">Syncing</span></div><div id="scratchCardsGrid"><div class="inline-wait"><div class="nav-spinner" style="width:20px;height:20px;"></div><span>Please wait…</span></div></div></div>
       </div>
 
       <div id="coinHistory" class="section">
         <div class="page-bar"><button class="back-btn" onclick="goBackApp()"><i class="fas fa-chevron-left"></i></button><h2>Coins History</h2></div>
-        <div class="lifetime-hero-card"><div class="lh-lbl">Lifetime Earned Coins</div><div class="lh-val"><i class="fas fa-trophy"></i> <span id="coinHistoryLifetimeVal">0</span></div></div>
-        <div class="panel-card"><div class="panel-title"><span>Coins History</span> <span class="tenure-badge" id="coinHistoryCountBadge">0 Entries</span></div><div id="coinHistoryList"></div></div>
+        <div class="lifetime-hero-card"><div class="lh-lbl">Lifetime Earned Coins</div><div class="lh-val"><i class="fas fa-trophy"></i> <span id="coinHistoryLifetimeVal">…</span></div></div>
+        <div class="panel-card"><div class="panel-title"><span>Coins History</span> <span class="tenure-badge" id="coinHistoryCountBadge">Syncing</span></div><div id="coinHistoryList"></div></div>
       </div>
 
       <!-- 3. WITHDRAWAL -->
@@ -682,18 +686,18 @@
         <div class="wallet-cards-grid">
           <div class="wallet-select-card selected" id="walletCardInterest" onclick="selectWithdrawWallet('interest')">
             <div class="wallet-card-title">Earning Wallet</div>
-            <div class="wallet-card-bal" id="wdrInterestBal">₹0.00</div>
+            <div class="wallet-card-bal" id="wdrInterestBal">…</div>
           </div>
           <div class="wallet-select-card" id="walletCardDeposit" onclick="selectWithdrawWallet('deposit')">
             <div class="wallet-card-title">Deposit</div>
-            <div class="wallet-card-bal" id="wdrDepositBal">₹0.00</div>
+            <div class="wallet-card-bal" id="wdrDepositBal">…</div>
           </div>
         </div>
         <div id="wdrStatusBanner" class="wdr-status-banner"></div>
         <div class="panel-card">
           <div class="form-group"><label for="wdrAmountInput">Enter Amount</label><input type="number" id="wdrAmountInput" step="0.01" min="1" placeholder="Enter amount" oninput="updateWithdrawPreview()"><div id="wdrAmountHint" class="inline-hint"></div></div>
-          <div class="wdr-summary hidden" id="wdrSummaryBox"><div class="wdr-row"><span>Wallet</span><b id="wdrSumWallet">Earning Wallet</b></div><div class="wdr-row"><span>Amount</span><b id="wdrSumAmt">₹0.00</b></div><div class="wdr-row"><span id="wdrSumChargeLbl">Charge (5%)</span><b style="color:#dc2626;" id="wdrSumCharge">- ₹0.00</b></div><div class="wdr-row net"><span>Net Receivable</span><span id="wdrSumNet">₹0</span></div></div>
-          <div id="wdrBankPreview" class="info-box"></div>
+          <div class="wdr-summary hidden" id="wdrSummaryBox"><div class="wdr-row"><span>Wallet</span><b id="wdrSumWallet">Earning Wallet</b></div><div class="wdr-row"><span>Amount</span><b id="wdrSumAmt">₹0.00</b></div><div class="wdr-row"><span id="wdrSumChargeLbl">Charge</span><b style="color:#dc2626;" id="wdrSumCharge">- ₹0.00</b></div><div class="wdr-row net"><span>Net Receivable</span><span id="wdrSumNet">₹0</span></div></div>
+          <div id="wdrBankPreview" class="info-box">Please wait…</div>
           <button class="btn-primary" id="btnSubmitWithdraw" onclick="submitWithdrawal()"><i class="fas fa-paper-plane"></i> Withdraw Now</button>
         </div>
       </div>
@@ -702,15 +706,15 @@
       <div id="referral" class="section">
         <div class="page-bar"><h2>Refer &amp; Earn</h2></div>
         <div class="panel-card">
-          <div style="font-size:14px;color:#334155;font-weight:600;margin-bottom:6px;">Earn <b id="refBonusCoinsTxt">50 Coins</b> for every new registration!</div>
-          <div class="ref-code-box"><div><div style="font-size:11px;color:#64748b;font-weight:700;">Your Referral Code</div><div class="code" id="myRefCodeDisplay">--------</div></div><button class="btn-sm btn-approve" style="background:var(--sg-primary);" onclick="copyReferralLink()"><i class="fas fa-copy"></i> Copy Link</button></div>
+          <div style="font-size:14px;color:#334155;font-weight:600;margin-bottom:6px;">Earn <b id="refBonusCoinsTxt">…</b> for every new registration!</div>
+          <div class="ref-code-box"><div><div style="font-size:11px;color:#64748b;font-weight:700;">Your Referral Code</div><div class="code" id="myRefCodeDisplay">…</div></div><button class="btn-sm btn-approve" style="background:var(--sg-primary);" onclick="copyReferralLink()"><i class="fas fa-copy"></i> Copy Link</button></div>
           <button class="btn-primary" onclick="shareReferralLink()"><i class="fas fa-share-nodes"></i> Share with Friends</button>
         </div>
         <div class="quick-grid">
-          <div class="ref-stat-card"><div class="ref-stat-lbl">Total Referrals</div><div class="ref-stat-val"><span id="refTotalCount">0</span></div></div>
-          <div class="ref-stat-card"><div class="ref-stat-lbl">Lifetime Coins</div><div class="ref-stat-val" style="color:var(--sg-accent);"><span id="refLifetimeCoins">0</span></div></div>
+          <div class="ref-stat-card"><div class="ref-stat-lbl">Total Referrals</div><div class="ref-stat-val"><span id="refTotalCount">…</span></div></div>
+          <div class="ref-stat-card"><div class="ref-stat-lbl">Lifetime Coins</div><div class="ref-stat-val" style="color:var(--sg-accent);"><span id="refLifetimeCoins">…</span></div></div>
         </div>
-        <div class="panel-card"><div class="panel-title"><span>Referred Users</span> <span class="tenure-badge" id="refListCountBadge">0 Joined</span></div><div id="referredUsersList"></div></div>
+        <div class="panel-card"><div class="panel-title"><span>Referred Users</span> <span class="tenure-badge" id="refListCountBadge">Syncing</span></div><div id="referredUsersList"></div></div>
       </div>
 
       <!-- 5. TRANSACTIONS -->
@@ -728,7 +732,7 @@
       <!-- 6. PROFILE / MORE -->
       <div id="profile" class="section">
         <div class="page-bar"><button class="back-btn" onclick="goBackApp()"><i class="fas fa-chevron-left"></i></button><h2>More &amp; Profile</h2></div>
-        <div class="panel-card"><div style="display:flex;align-items:center;gap:12px;"><div style="width:48px;height:48px;border-radius:12px;background:var(--sg-blue-tint);color:var(--sg-primary);display:flex;align-items:center;justify-content:center;font-size:22px;"><i class="fas fa-user"></i></div><div><div style="font-size:17px;font-weight:800;color:var(--sg-ink);" id="profName">-</div><div style="font-size:13px;color:var(--sg-muted);" id="profMobile">-</div><div style="font-size:12px;color:var(--sg-muted);" id="profEmail">-</div></div></div></div>
+        <div class="panel-card"><div style="display:flex;align-items:center;gap:12px;"><div style="width:48px;height:48px;border-radius:12px;background:var(--sg-blue-tint);color:var(--sg-primary);display:flex;align-items:center;justify-content:center;font-size:22px;"><i class="fas fa-user"></i></div><div><div style="font-size:17px;font-weight:800;color:var(--sg-ink);" id="profName">Please wait…</div><div style="font-size:13px;color:var(--sg-muted);" id="profMobile"></div><div style="font-size:12px;color:var(--sg-muted);" id="profEmail"></div></div></div></div>
         <div class="panel-card">
           <div class="panel-title"><span>Bank Details</span></div>
           <div id="bankCardView" class="hidden"><div class="bank-pro-card"><div class="bank-pro-top"><div class="bank-pro-name" id="bcBankName">BANK</div><button class="bank-edit-btn" onclick="openBankEditForm()"><i class="fas fa-pen"></i> Edit</button></div><div class="bank-chip"></div><div class="bank-acc-num"><span id="bcAccNum">XXXX</span><button type="button" style="background:none;border:none;color:#fff;cursor:pointer;" onclick="toggleBankMask()"><i class="fas fa-eye" id="bcEyeIcon"></i></button></div><div class="bank-pro-grid"><div><span class="lbl">Holder</span><span class="val" id="bcHolderName">-</span></div><div><span class="lbl">IFSC</span><span class="val" id="bcIFSC">-</span></div><div id="bcUpiWrap"><span class="lbl">UPI</span><span class="val" id="bcUPI">-</span></div></div></div></div>
@@ -756,7 +760,7 @@
       <!-- 7. SUPPORT -->
       <div id="support" class="section">
         <div class="page-bar"><button class="back-btn" onclick="goBackApp()"><i class="fas fa-chevron-left"></i></button><h2>Support</h2></div>
-        <div class="panel-card"><a id="supEmailLink" href="mailto:support@smartgrow.in" class="btn-outline" style="text-decoration:none;"><i class="fas fa-envelope"></i> <span id="supEmailText">support@smartgrow.in</span></a><a id="supWaLink" href="#" target="_blank" class="btn-primary hidden" style="background:var(--sg-accent);margin-top:8px;text-decoration:none;"><i class="fab fa-whatsapp"></i> WhatsApp Support</a></div>
+        <div class="panel-card"><a id="supEmailLink" href="#" class="btn-outline" style="text-decoration:none;"><i class="fas fa-envelope"></i> <span id="supEmailText">Please wait…</span></a><a id="supWaLink" href="#" target="_blank" class="btn-primary hidden" style="background:var(--sg-accent);margin-top:8px;text-decoration:none;"><i class="fab fa-whatsapp"></i> WhatsApp Support</a></div>
       </div>
 
       <!-- 8. ADMIN -->
@@ -780,11 +784,11 @@
           </div>
           <div id="atab-overview" class="admin-tab-pane active">
             <div class="cards">
-              <div class="card clickable-stat" onclick="switchAdminTab('users')"><h3>Users</h3><p id="registeredUsersCount">-</p></div>
-              <div class="card clickable-stat" onclick="switchAdminTab('users')"><h3>Subscribers</h3><p id="activeSubscribersCount">-</p></div>
-              <div class="card clickable-stat" onclick="openNotifPopup()"><h3>Notifications</h3><p id="sentCount">-</p></div>
-              <div class="card clickable-stat" onclick="switchAdminTab('deposits')"><h3>Deposit Approval</h3><p id="depApprovalCount">0</p></div>
-              <div class="card clickable-stat" onclick="switchAdminTab('withdrawals')"><h3>Withdraw Approval</h3><p id="wdrApprovalCount">0</p></div>
+              <div class="card clickable-stat" onclick="switchAdminTab('users')"><h3>Users</h3><p id="registeredUsersCount">…</p></div>
+              <div class="card clickable-stat" onclick="switchAdminTab('users')"><h3>Subscribers</h3><p id="activeSubscribersCount">…</p></div>
+              <div class="card clickable-stat" onclick="openNotifPopup()"><h3>Notifications</h3><p id="sentCount">…</p></div>
+              <div class="card clickable-stat" onclick="switchAdminTab('deposits')"><h3>Deposit Approval</h3><p id="depApprovalCount">…</p></div>
+              <div class="card clickable-stat" onclick="switchAdminTab('withdrawals')"><h3>Withdraw Approval</h3><p id="wdrApprovalCount">…</p></div>
             </div>
             <div id="status"></div>
             <div style="display:flex;flex-direction:column;gap:8px;">
@@ -818,7 +822,7 @@
                 <div class="admin-toggle-row">
                   <div>
                     <div class="admin-toggle-title">Deposit Balance Withdrawal</div>
-                    <div class="admin-toggle-sub" id="depositWithdrawCycleNote">AUTO • 1M lock, 2d open</div>
+                    <div class="admin-toggle-sub" id="depositWithdrawCycleNote">AUTO</div>
                   </div>
                   <div class="admin-mode-group">
                     <button type="button" class="admin-mode-btn" id="btnDepModeON" onclick="setDepositWithdrawModeSetting('ON')">ON</button>
@@ -868,14 +872,14 @@
     </nav>
   </div>
 
-  <div class="action-loader-backdrop" id="actionLoaderBackdrop"><div class="action-loader-box"><div class="nav-spinner" style="width:24px;height:24px;"></div><span id="actionLoaderText">Please wait...</span></div></div>
+  <div class="action-loader-backdrop" id="actionLoaderBackdrop"><div class="action-loader-box"><div class="nav-spinner" style="width:24px;height:24px;"></div><span id="actionLoaderText">Please wait…</span></div></div>
   <div class="modal-backdrop" id="notifModal"><div class="modal-box"><button type="button" class="modal-close-x" onclick="closeNotifPopup()">&times;</button><div class="modal-title">Send Notification</div><form id="notifForm" onsubmit="sendMessage(event)"><div class="form-group"><label for="title">Title</label><input type="text" id="title" required></div><div class="form-group"><label for="message">Message</label><textarea id="message" rows="4" required></textarea></div><div class="modal-actions"><button type="button" class="btn-outline" onclick="closeNotifPopup()">Cancel</button><button type="submit" class="btn-send" id="sendBtn" style="flex:1;">Send</button></div></form></div></div>
-  <div class="modal-backdrop" id="coinsInfoModal"><div class="coins-info-modal-box"><button type="button" class="coins-info-close" onclick="closeCoinsInfoPopup()">&times;</button><div class="coins-info-balance" id="coinsInfoBalance">🪙 0 Coins</div><div class="coins-info-summary"><div><span>Rate</span><b id="coinsInfoRate">10 = ₹1</b></div><div><span>Cash Value</span><b id="coinsInfoValue">₹0.00</b></div><div><span>Converted</span><b id="coinsInfoConverted">0 Coins</b></div><div><span>Lifetime</span><b id="coinsInfoLifetime">0 Coins</b></div><div><span>Referral Bonus</span><b id="coinsInfoRefBonus">50 Coins</b></div></div><button type="button" class="btn-convert" style="width:100%;" onclick="closeCoinsInfoPopup(); shareReferralLink();"><i class="fas fa-share-nodes"></i> Share &amp; Earn</button></div></div>
+  <div class="modal-backdrop" id="coinsInfoModal"><div class="coins-info-modal-box"><button type="button" class="coins-info-close" onclick="closeCoinsInfoPopup()">&times;</button><div class="coins-info-balance" id="coinsInfoBalance">🪙 …</div><div class="coins-info-summary"><div><span>Rate</span><b id="coinsInfoRate">…</b></div><div><span>Cash Value</span><b id="coinsInfoValue">…</b></div><div><span>Converted</span><b id="coinsInfoConverted">…</b></div><div><span>Lifetime</span><b id="coinsInfoLifetime">…</b></div><div><span>Referral Bonus</span><b id="coinsInfoRefBonus">…</b></div></div><button type="button" class="btn-convert" style="width:100%;" onclick="closeCoinsInfoPopup(); shareReferralLink();"><i class="fas fa-share-nodes"></i> Share &amp; Earn</button></div></div>
   <div class="modal-backdrop" id="scratchPopupModal"><div class="scratch-modal-box"><button type="button" class="scratch-modal-close" onclick="closeScratchPopup()">&times;</button><div class="scratch-modal-kicker">Instant Reward</div><div class="scratch-modal-title">Scratch Card</div><div class="scratch-box-wrap"><div class="scratch-card-frame vertical" id="scratchCardFrame"><div class="scratch-prize"><div class="sp-badge" id="scratchPrizeBadge">MYSTERY REWARD</div><div class="sp-coins" id="scratchPrizeCoins"><span class="sg-dots"><span></span><span></span></span></div><div class="sp-sub">Reward unlocks as you scratch</div></div><canvas id="scratchCanvas" width="240" height="300"></canvas><div class="scratch-foil-cue" id="scratchFoilCue"><i class="fas fa-hand-pointer"></i> Swipe finger</div></div><div class="scratch-progress-mini"><i id="scratchProgressBar"></i></div><div class="scratch-hint" id="scratchHintText">Rub foil to reveal</div></div><div class="modal-actions" style="margin-top:10px;"><button type="button" class="btn-outline" id="btnScratchNow" onclick="instantScratchReveal()">Scratch Now</button><button type="button" class="btn-primary hidden" id="btnScratchDone" style="background:var(--sg-accent);" onclick="claimAndGoToCoinsWallet()">Claim &amp; Done</button></div></div></div>
   <div class="modal-backdrop" id="customModal"><div class="modal-box"><div class="modal-icon info" id="modalIcon"><i class="fas fa-info"></i></div><div class="modal-title" id="modalTitle">Alert</div><div class="modal-body" id="modalBody"></div><div class="modal-actions" id="modalActions"><button class="btn-primary" onclick="closeModal()">OK</button></div></div></div>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx2LGaEb78Q-XDqZZKf4cu570_Gy5JO86A7fvW6u4nRZySKqMNRDdOQe0q37mKQp0t3jw/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyp7ClNJlkBgdGCwrzfvkVC-SVCcvX4wiOrIb65TZWCtIy72UU7oBCwi1X08kCkwucU_Q/exec";
     const SITE_URL = "https://ranjanlab.github.io/SmartGrow/";
     const PAYMENT_MERCHANT_NAME = "SmartGrow";
     const GOOGLE_CLIENT_ID = "897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com";
@@ -886,19 +890,13 @@
     let isHandlingPopstate = false;
 
     let state = {
-      tempMobile: "", session: null, adminToken: "", user: null,
-      settings: {
-        adminUpiId: "paytm.s2sqzza@pty", interestPayoutMode: "WEEKLY", monthlyInterestPercent: 10,
-        minDepositAmount: 100, minWithdrawInterest: 1, maxWithdrawInterest: 50000, withdrawChargePercent: 5,
-        interestWithdrawEnabled: true, depositWithdrawMode: "AUTO", depositWithdrawIntervalMonths: 1, depositWithdrawOpenDays: 2,
-        coinsPerRupee: 10, minCoinsConvert: 10, scratchCardNotify: true, referralCoins: 50,
-        supportEmail: "support@smartgrow.in", supportWhatsapp: ""
-      },
+      tempMobile: "", session: null, adminToken: "", user: null, dataLoaded: false,
+      settings: null,
       withdrawalControls: null,
       selectedWithdrawWallet: "interest", pendingDepositIntent: null,
       adminDeposits: [], adminWithdrawals: [], adminUsers: [], rewardsSummary: null, conversionInfo: null,
-      allTransactions: [], selectedTransaction: null, referrals: [], lifetimeEarnedCoins: 0,
-      scratchHistory: [], todayCard: null, activeScratchCard: null, scratchRevealed: false, scratchClaiming: false,
+      allTransactions: [], txLoaded: false, selectedTransaction: null, referrals: [], lifetimeEarnedCoins: null,
+      scratchHistory: [], rewardsLoaded: false, todayCard: null, activeScratchCard: null, scratchRevealed: false, scratchClaiming: false,
       bankMasked: true, currentAuthStep: "auth-step-mobile", authHistory: ["auth-step-mobile"],
       currentSection: "dashboard", prevSection: "dashboard", appHistory: ["dashboard"], appVisible: false
     };
@@ -910,9 +908,9 @@
     function getMobileDateTime() { const d = new Date(); let h = d.getHours(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear()+" | "+String(h).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+":"+String(d.getSeconds()).padStart(2,"0")+" "+ap; }
     function getVisitorId() { let id = localStorage.getItem("smartgrow_visitor_id"); if (!id) { id = "sg_"+Date.now()+"_"+Math.random().toString(36).slice(2,10); localStorage.setItem("smartgrow_visitor_id",id); } return id; }
     function getCurrentOneSignalId() { const id = String(window.sgOneSignalId||"").trim(); return (!id || id==="null" || id==="undefined" || id.length<8) ? "" : id; }
-    function showActionLoader(t) { document.getElementById("actionLoaderText").textContent = t || "Please wait..."; document.getElementById("actionLoaderBackdrop").classList.add("active"); }
+    function showActionLoader(t) { document.getElementById("actionLoaderText").textContent = t || "Please wait…"; document.getElementById("actionLoaderBackdrop").classList.add("active"); }
     function hideActionLoader() { document.getElementById("actionLoaderBackdrop").classList.remove("active"); }
-    function setBtnLoading(btn, on, txt) { if (!btn) return; if (on) { if (!btn.dataset.orig) btn.dataset.orig = btn.innerHTML; btn.disabled = true; btn.classList.add("btn-loading-pulse"); btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> '+escapeHtml(txt||"Loading..."); } else { btn.disabled = false; btn.classList.remove("btn-loading-pulse"); if (btn.dataset.orig) { btn.innerHTML = btn.dataset.orig; delete btn.dataset.orig; } } }
+    function setBtnLoading(btn, on, txt) { if (!btn) return; if (on) { if (!btn.dataset.orig) btn.dataset.orig = btn.innerHTML; btn.disabled = true; btn.classList.add("btn-loading-pulse"); btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> '+escapeHtml(txt||"Please wait…"); } else { btn.disabled = false; btn.classList.remove("btn-loading-pulse"); if (btn.dataset.orig) { btn.innerHTML = btn.dataset.orig; delete btn.dataset.orig; } } }
     function hideShimmer() { document.getElementById("shimmerLoader")?.classList.add("hidden"); }
     function toggleEye(id, btn) { const inp = document.getElementById(id), ic = btn.querySelector("i"); inp.type = inp.type==="password" ? "text" : "password"; if (ic) ic.className = inp.type==="password" ? "fas fa-eye" : "fas fa-eye-slash"; }
     function showErr(id, m) { const el = document.getElementById(id); if (el) { el.textContent = m; el.classList.add("show"); } }
@@ -926,35 +924,34 @@
       const tick = now => { const r = Math.max(0, 1-(now-start)/dur); if (bar) bar.style.transform = "scaleX("+r+")"; if (r>0) toastRafId = requestAnimationFrame(tick); };
       toastRafId = requestAnimationFrame(tick); toastTimer = setTimeout(dismissToastBanner, dur);
     }
-    function handleBackendNotificationAlert(t, b, tag, k) { if (String(tag||"").toUpperCase().includes("SCRATCH") && state.settings?.scratchCardNotify===false) return; const key = k||(t+"|"+b); if (recentBackendNotifKeys.has(key)) return; recentBackendNotifKeys.set(key, Date.now()); showToastBanner(t, b); }
+    function handleBackendNotificationAlert(t, b, tag, k) {
+      if (String(tag||"").toUpperCase().includes("SCRATCH") && state.settings && state.settings.scratchCardNotify === false) return;
+      const key = k || (t + "|" + b);
+      if (recentBackendNotifKeys.has(key)) return;
+      recentBackendNotifKeys.set(key, Date.now());
+      showToastBanner(t, b);
+      if (state.adminToken) { loadAdminData().catch(()=>{}); }
+      else if (state.session) { state.rewardsLoaded = false; refreshDashboard(true).catch(()=>{}); }
+    }
     function copyFieldValue(l, v) { const c = String(v||"").trim(); if (c && c!=="-" && navigator.clipboard?.writeText) navigator.clipboard.writeText(c).then(()=>showToastBanner(l+" Copied", c)).catch(()=>{}); }
     async function apiCall(payload) { const r = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({}, payload, { clientDateTime: getMobileDateTime() })) }); const j = await r.json(); if (j?.authError) clearSessionAndShowAuth(); if (j?.adminAuthError) lockAdminPanelUI(j.message); return j; }
-    function syncPushIdToBackend(sid) { const id = String(sid||getCurrentOneSignalId()).trim(); if (!id) return; const p = { action: "savePushId", oneSignalId: id }; let has = false; if (state.session?.mobile && state.session?.token) { p.mobile = state.session.mobile; p.token = state.session.token; has = true; } if (state.adminToken) { p.adminToken = state.adminToken; has = true; } if (has) apiCall(p).catch(()=>{}); }
+    function syncPushIdToBackend(sid) {
+      const id = String(sid||getCurrentOneSignalId()).trim(); if (!id) return;
+      const p = { action: "savePushId", oneSignalId: id }; let has = false;
+      if (state.session?.mobile && state.session?.token) { p.mobile = state.session.mobile; p.token = state.session.token; has = true; }
+      if (state.adminToken) { p.adminToken = state.adminToken; has = true; }
+      if (has) apiCall(p).catch(()=>{});
+    }
 
     function getAvailableCoinsValue_() {
-      const u = state.user || {};
-      const rs = state.rewardsSummary || {};
-      const ci = state.conversionInfo || {};
-      const candidates = [
-        rs.availableCoins,
-        rs.balanceCoins,
-        rs.coins,
-        ci.availableCoins,
-        u.availableCoins,
-        u.coinsBalance,
-        u.coins
-      ];
+      if (!state.dataLoaded || !state.user) return null;
+      const u = state.user || {}, rs = state.rewardsSummary || {}, ci = state.conversionInfo || {};
+      const candidates = [rs.availableCoins, ci.availableCoins, u.availableCoins, u.coins];
       for (let i = 0; i < candidates.length; i++) {
         const v = candidates[i];
-        if (v !== undefined && v !== null && v !== "" && !Number.isNaN(Number(v))) {
-          const n = Math.floor(Number(v));
-          if (n > 0) return n;
-        }
+        if (v !== undefined && v !== null && v !== "" && !Number.isNaN(Number(v))) return Math.max(0, Math.floor(Number(v)));
       }
-      // Fallback: if backend returned 0 on user but scratchHistory has newly scratched coins not yet reflected
-      const rawUserCoins = (u.availableCoins !== undefined && u.availableCoins !== null) ? Number(u.availableCoins) : (u.coins !== undefined && u.coins !== null ? Number(u.coins) : 0);
-      if (rawUserCoins > 0) return Math.floor(rawUserCoins);
-      return Math.max(0, Math.floor(Number(rs.availableCoins ?? ci.availableCoins ?? rawUserCoins ?? 0)));
+      return 0;
     }
 
     function isStandaloneApp() { return !!(window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone); }
@@ -1028,6 +1025,17 @@
       document.getElementById("authContainer").classList.remove("hidden"); hideShimmer();
     });
 
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && state.session && !state.adminToken && !["depositAmountPage","paymentPage"].includes(state.currentSection)) {
+        refreshDashboard(true).catch(()=>{});
+      }
+    });
+    window.addEventListener("focus", () => {
+      if (state.session && !state.adminToken && !["depositAmountPage","paymentPage"].includes(state.currentSection)) {
+        refreshDashboard(true).catch(()=>{});
+      }
+    });
+
     window.addEventListener("popstate", () => {
       isHandlingPopstate = true;
       try {
@@ -1071,7 +1079,7 @@
     });
 
     function saveSession(m, t, isTemp) { state.session = { mobile: m, token: t, isTempPin: !!isTemp }; localStorage.setItem("smartgrow_session", JSON.stringify(state.session)); }
-    function clearSessionAndShowAuth() { clearInterval(userPollTimer); clearInterval(adminPollTimer); state.session = null; state.user = null; state.adminToken = ""; state.appVisible = false; localStorage.removeItem("smartgrow_session"); document.getElementById("appContainer").classList.add("hidden"); document.getElementById("authContainer").classList.remove("hidden"); state.authHistory = ["auth-step-mobile"]; goToAuthStep("auth-step-mobile"); hideShimmer(); }
+    function clearSessionAndShowAuth() { clearInterval(userPollTimer); clearInterval(adminPollTimer); state.session = null; state.user = null; state.dataLoaded = false; state.txLoaded = false; state.rewardsLoaded = false; state.adminToken = ""; state.appVisible = false; localStorage.removeItem("smartgrow_session"); document.getElementById("appContainer").classList.add("hidden"); document.getElementById("authContainer").classList.remove("hidden"); state.authHistory = ["auth-step-mobile"]; goToAuthStep("auth-step-mobile"); hideShimmer(); }
     function goToAuthStep(id) {
       document.querySelectorAll(".auth-step").forEach(el=>el.classList.remove("active"));
       document.getElementById(id)?.classList.add("active");
@@ -1117,12 +1125,12 @@
       if (id==="admin") openAdminPanelSection(); if (id==="rewards") openRewardsPage(); if (id==="coinHistory") renderCoinHistoryPage();
     }
 
-    async function submitCheckMobile() { hideErr("errMobile"); const m = document.getElementById("authMobileInput").value.replace(/\D/g,"").slice(0,10); if (m.length!==10) return showErr("errMobile","Enter a valid 10-digit mobile number."); const btn = document.getElementById("btnCheckMobile"); setBtnLoading(btn,true,"Checking..."); try { const r = await apiCall({ action:"checkMobile", mobile:m }); if (!r.success) return showErr("errMobile",r.message); state.tempMobile = m; if (r.registered) { document.getElementById("loginWelcomeName").textContent = (r.name?"Hello "+r.name+"! ":"")+"Enter your PIN to continue."; document.getElementById("forgotPinWrap").classList.remove("show"); goToAuthStep("auth-step-login"); } else { document.getElementById("regMobDisplay1").textContent="+91 "+m; document.getElementById("regMobDisplay2").textContent="+91 "+m; goToAuthStep("auth-step-google"); } } finally { setBtnLoading(btn,false); } }
+    async function submitCheckMobile() { hideErr("errMobile"); const m = document.getElementById("authMobileInput").value.replace(/\D/g,"").slice(0,10); if (m.length!==10) return showErr("errMobile","Enter a valid 10-digit mobile number."); const btn = document.getElementById("btnCheckMobile"); setBtnLoading(btn,true,"Checking…"); try { const r = await apiCall({ action:"checkMobile", mobile:m }); if (!r.success) return showErr("errMobile",r.message); state.tempMobile = m; if (r.registered) { document.getElementById("loginWelcomeName").textContent = (r.name?"Hello "+r.name+"! ":"")+"Enter your PIN to continue."; document.getElementById("forgotPinWrap").classList.remove("show"); goToAuthStep("auth-step-login"); } else { document.getElementById("regMobDisplay1").textContent="+91 "+m; document.getElementById("regMobDisplay2").textContent="+91 "+m; goToAuthStep("auth-step-google"); } } finally { setBtnLoading(btn,false); } }
     function startGoogleFetch() { if (!window.google?.accounts?.oauth2) return goToAuthStep("auth-step-profile-edit"); const tc = google.accounts.oauth2.initTokenClient({ client_id: GOOGLE_CLIENT_ID, scope:"openid email profile", callback: async r => { if (r?.access_token) { try { const info = await (await fetch("https://www.googleapis.com/oauth2/v3/userinfo",{ headers:{ Authorization:"Bearer "+r.access_token } })).json(); if (info.name) document.getElementById("regNameInput").value=info.name; if (info.email) document.getElementById("regEmailInput").value=info.email; } catch(e){} } goToAuthStep("auth-step-profile-edit"); }}); tc.requestAccessToken({ prompt:"select_account" }); }
     function proceedToSetPin() { hideErr("errRegDetails"); if (document.getElementById("regNameInput").value.trim().length<2) return showErr("errRegDetails","Enter your full name."); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById("regEmailInput").value.trim())) return showErr("errRegDetails","Enter a valid email address."); goToAuthStep("auth-step-set-pin"); }
     function proceedToConfirmPin() { hideErr("errRegPin"); if (!/^\d{6}$/.test(document.getElementById("regPinInput").value.trim())) return showErr("errRegPin","PIN must be 6 digits."); goToAuthStep("auth-step-confirm-pin"); }
-    async function submitRegistration() { const p = document.getElementById("regPinInput").value.trim(), cp = document.getElementById("regConfirmPinInput").value.trim(); if (p!==cp) return showErr("errRegConfirmPin","PINs do not match."); const btn = document.getElementById("btnRegisterSubmit"); setBtnLoading(btn,true,"Registering..."); try { const r = await apiCall({ action:"register", mobile:state.tempMobile, name:document.getElementById("regNameInput").value.trim(), email:document.getElementById("regEmailInput").value.trim(), pin:p, referralCode:document.getElementById("regRefInput").value.trim().toUpperCase(), oneSignalId:getCurrentOneSignalId() }); if (!r.success) return showErr("errRegConfirmPin",r.message); saveSession(r.user.mobile,r.token,false); state.user=r.user; if (r.settings) state.settings=Object.assign({},state.settings,r.settings); if (r.withdrawalControls) state.withdrawalControls=r.withdrawalControls; enterAppAndLoadDashboard(); } finally { setBtnLoading(btn,false); } }
-    async function submitLogin() { const p = document.getElementById("loginPinInput").value.trim(), btn = document.getElementById("btnLoginSubmit"); setBtnLoading(btn,true,"Logging in..."); try { const r = await apiCall({ action:"login", mobile:state.tempMobile, pin:p, oneSignalId:getCurrentOneSignalId() }); if (!r.success) { showErr("errLogin",r.message); if (r.wrongPin) document.getElementById("forgotPinWrap").classList.add("show"); return; } saveSession(r.user.mobile,r.token,r.isTempPin); state.user=r.user; if (r.settings) state.settings=Object.assign({},state.settings,r.settings); if (r.withdrawalControls) state.withdrawalControls=r.withdrawalControls; syncPushIdToBackend(); enterAppAndLoadDashboard(); } finally { setBtnLoading(btn,false); } }
+    async function submitRegistration() { const p = document.getElementById("regPinInput").value.trim(), cp = document.getElementById("regConfirmPinInput").value.trim(); if (p!==cp) return showErr("errRegConfirmPin","PINs do not match."); const btn = document.getElementById("btnRegisterSubmit"); setBtnLoading(btn,true,"Registering…"); try { const r = await apiCall({ action:"register", mobile:state.tempMobile, name:document.getElementById("regNameInput").value.trim(), email:document.getElementById("regEmailInput").value.trim(), pin:p, referralCode:document.getElementById("regRefInput").value.trim().toUpperCase(), oneSignalId:getCurrentOneSignalId() }); if (!r.success) return showErr("errRegConfirmPin",r.message); saveSession(r.user.mobile,r.token,false); state.user=r.user; state.dataLoaded=true; if (r.settings) state.settings=Object.assign({},state.settings||{},r.settings); if (r.withdrawalControls) state.withdrawalControls=r.withdrawalControls; enterAppAndLoadDashboard(); } finally { setBtnLoading(btn,false); } }
+    async function submitLogin() { const p = document.getElementById("loginPinInput").value.trim(), btn = document.getElementById("btnLoginSubmit"); setBtnLoading(btn,true,"Logging in…"); try { const r = await apiCall({ action:"login", mobile:state.tempMobile, pin:p, oneSignalId:getCurrentOneSignalId() }); if (!r.success) { showErr("errLogin",r.message); if (r.wrongPin) document.getElementById("forgotPinWrap").classList.add("show"); return; } saveSession(r.user.mobile,r.token,r.isTempPin); state.user=r.user; state.dataLoaded=true; if (r.settings) state.settings=Object.assign({},state.settings||{},r.settings); if (r.withdrawalControls) state.withdrawalControls=r.withdrawalControls; syncPushIdToBackend(); enterAppAndLoadDashboard(); } finally { setBtnLoading(btn,false); } }
     async function triggerForgotPin() { const r = await apiCall({ action:"forgotPin", mobile:state.tempMobile }); if (r.success) { document.getElementById("resetEmailInfo").textContent="Reset code sent to "+r.maskedEmail; goToAuthStep("auth-step-reset-pin"); } }
     async function submitResetPin() { const o = document.getElementById("resetOtpInput").value.trim(), np = document.getElementById("resetNewPinInput").value.trim(), cp = document.getElementById("resetConfirmPinInput").value.trim(); if (np!==cp || !/^\d{6}$/.test(np)) return showErr("errResetPin","Enter a valid 6-digit PIN."); const r = await apiCall({ action:"resetPin", mobile:state.tempMobile, otp:o, newPin:np }); if (r.success) goToAuthStep("auth-step-login"); }
     function skipResetPinForLater() { goToAuthStep("auth-step-login"); }
@@ -1132,21 +1140,24 @@
       document.getElementById("authContainer").classList.add("hidden"); document.getElementById("appContainer").classList.remove("hidden"); state.appVisible = true; updateInstallButtonsVisibility(); state.appHistory = ["dashboard"]; activateSectionView("dashboard");
       renderRecentTxSkeleton();
       await refreshDashboard(false); hideShimmer();
-      clearInterval(userPollTimer); userPollTimer = setInterval(()=>{ if (!document.hidden && state.session && !state.adminToken && !["depositAmountPage","paymentPage"].includes(state.currentSection)) refreshDashboard(true).catch(()=>{}); }, 15000);
+      clearInterval(userPollTimer); userPollTimer = setInterval(()=>{ if (!document.hidden && state.session && !state.adminToken && !["depositAmountPage","paymentPage"].includes(state.currentSection)) refreshDashboard(true).catch(()=>{}); }, 25000);
     }
     function syncUserUI() {
-      const u = state.user; if (!u) return;
+      const u = state.user; if (!u || !state.dataLoaded) return;
       document.getElementById("headerGreeting").textContent = "Hi, "+(u.name||"User");
-      document.getElementById("headerCoinsCount").textContent = String(getAvailableCoinsValue_());
+      const coins = getAvailableCoinsValue_();
+      document.getElementById("headerCoinsCount").textContent = coins === null ? "…" : String(coins);
       document.getElementById("dashAvailableBal").textContent = fmtRs(u.availableBalance ?? (Number(u.interestWallet||0)+Number(u.depositWallet||0)));
-      document.getElementById("minDepositHint").textContent = "Minimum deposit: "+fmtRs(state.settings.minDepositAmount||100);
-      document.getElementById("myRefCodeDisplay").textContent = u.referralCode || "--------";
-      document.getElementById("refTotalCount").textContent = u.totalReferrals || 0;
-      document.getElementById("refLifetimeCoins").textContent = state.lifetimeEarnedCoins || u.lifetimeEarnedCoins || 0;
-      const refCoins = Number(state.settings.referralCoins || 50);
-      document.getElementById("refBonusCoinsTxt").textContent = refCoins + " Coins";
-      const dashRefTitle = document.getElementById("dashRefBannerTitle");
-      if (dashRefTitle) dashRefTitle.textContent = "Invite Friends & Earn " + refCoins + " Coins";
+      if (state.settings) {
+        document.getElementById("minDepositHint").textContent = "Minimum deposit: "+fmtRs(state.settings.minDepositAmount||100);
+        const refCoins = Number(state.settings.referralCoins ?? 0);
+        document.getElementById("refBonusCoinsTxt").textContent = refCoins + " Coins";
+        const dashRefTitle = document.getElementById("dashRefBannerTitle");
+        if (dashRefTitle) dashRefTitle.textContent = "Invite Friends & Earn " + refCoins + " Coins";
+      }
+      document.getElementById("myRefCodeDisplay").textContent = u.referralCode || "-";
+      document.getElementById("refTotalCount").textContent = String(u.totalReferrals ?? 0);
+      document.getElementById("refLifetimeCoins").textContent = String(state.lifetimeEarnedCoins ?? u.lifetimeEarnedCoins ?? 0);
       document.getElementById("tempPinBanner").classList.toggle("hidden", !state.session?.isTempPin);
       renderRewardsSummaryUI(); renderWithdrawWalletsUI(); renderWithdrawBankPreview();
     }
@@ -1157,35 +1168,49 @@
     }
     async function refreshDashboard(isSilent) {
       if (!state.session || silentSyncInFlight) return; silentSyncInFlight = true;
-      if (!isSilent && !state.allTransactions.length) renderRecentTxSkeleton();
+      if (!isSilent && !state.txLoaded) renderRecentTxSkeleton();
       try {
-        const [dRes, tRes, rRes] = await Promise.all([
+        const [dRes, tRes] = await Promise.all([
           apiCall({ action:"getDashboard", mobile:state.session.mobile, token:state.session.token, oneSignalId:getCurrentOneSignalId() }),
-          apiCall({ action:"getTransactions", mobile:state.session.mobile, token:state.session.token }),
-          apiCall({ action:"getRewardsData", mobile:state.session.mobile, token:state.session.token }).catch(()=>null)
+          apiCall({ action:"getTransactions", mobile:state.session.mobile, token:state.session.token })
         ]);
         if (!dRes.success) return;
-        state.user = Object.assign({}, state.user || {}, dRes.user || {}, rRes?.user || {});
-        if (dRes.settings) state.settings = Object.assign({}, state.settings, dRes.settings);
+        state.user = Object.assign({}, state.user || {}, dRes.user || {});
+        state.dataLoaded = true;
+        if (dRes.settings) state.settings = Object.assign({}, state.settings || {}, dRes.settings);
         if (dRes.withdrawalControls) state.withdrawalControls = dRes.withdrawalControls;
-        state.rewardsSummary = rRes?.rewardsSummary ?? dRes.rewardsSummary;
-        state.conversionInfo = rRes?.conversionInfo ?? dRes.conversionInfo;
-        state.todayCard = rRes?.todayCard ?? dRes.todayCard;
-        const hist = rRes?.history ?? dRes.scratchHistory;
-        if (Array.isArray(hist)) state.scratchHistory = hist;
+        if (dRes.rewardsSummary) state.rewardsSummary = dRes.rewardsSummary;
+        if (dRes.conversionInfo) state.conversionInfo = dRes.conversionInfo;
+        if (dRes.todayCard) state.todayCard = dRes.todayCard;
+        if (Array.isArray(dRes.scratchHistory)) { state.scratchHistory = dRes.scratchHistory; state.rewardsLoaded = true; }
         document.getElementById("headerRewardCount")?.classList.toggle("show", !!dRes.hasUnscratchedCard);
-        state.allTransactions = tRes?.success ? (tRes.transactions||[]) : (dRes.recentTransactions||[]);
+        if (tRes?.success) { state.allTransactions = tRes.transactions || []; state.txLoaded = true; }
+        else if (Array.isArray(dRes.recentTransactions)) { state.allTransactions = dRes.recentTransactions; state.txLoaded = true; }
         syncUserUI(); renderRecentDashboardTx(); renderFilteredTransactions(); if (dRes.stats) updateStatsUI(dRes.stats);
       } finally { silentSyncInFlight = false; if (!isSilent) hideShimmer(); }
     }
     function renderRecentDashboardTx() {
       const box = document.getElementById("dashRecentTxList"); if (!box) return;
+      if (!state.txLoaded) return renderRecentTxSkeleton();
       const list = (state.allTransactions||[]).slice(0, 4);
       box.innerHTML = list.length ? list.map(renderTxRowHtml).join("") : '<div class="empty-state">No recent transactions yet.</div>';
     }
 
-    function openDepositAmountPage() { state.pendingDepositIntent = null; document.getElementById("depositAmountInput").value = state.settings.minDepositAmount||100; state.prevSection = state.currentSection; activateSectionView("depositAmountPage"); }
-    async function continueToDepositQr(e) { e.preventDefault(); const amt = Number(document.getElementById("depositAmountInput").value||0), minD = Number(state.settings.minDepositAmount||100); if (!amt || amt<minD) return showModal({ type:"err", title:"Invalid Amount", note:"Minimum deposit is "+fmtRs(minD) }); const btn = document.getElementById("btnContinueDeposit"); setBtnLoading(btn,true,"Preparing QR..."); showActionLoader("Preparing QR..."); try { const r = await apiCall({ action:"createDepositIntent", mobile:state.session.mobile, token:state.session.token, amount:amt, oneSignalId:getCurrentOneSignalId() }); if (!r.success) return showModal({ type:"err", title:"Error", note:escapeHtml(r.message) }); state.pendingDepositIntent = { depositId:r.depositId, amount:amt }; openPaymentQrPage(r.depositId, amt, false); } finally { hideActionLoader(); setBtnLoading(btn,false); } }
+    function openDepositAmountPage() {
+      state.pendingDepositIntent = null;
+      document.getElementById("depositAmountInput").value = state.settings?.minDepositAmount || "";
+      document.getElementById("minDepositHint").textContent = state.settings ? ("Minimum deposit: " + fmtRs(state.settings.minDepositAmount)) : "Please wait…";
+      state.prevSection = state.currentSection;
+      activateSectionView("depositAmountPage");
+    }
+    async function continueToDepositQr(e) {
+      e.preventDefault();
+      if (!state.settings) return showModal({ type:"info", title:"Please Wait", note:"Loading deposit settings from server…" });
+      const amt = Number(document.getElementById("depositAmountInput").value||0), minD = Number(state.settings.minDepositAmount||100);
+      if (!amt || amt<minD) return showModal({ type:"err", title:"Invalid Amount", note:"Minimum deposit is "+fmtRs(minD) });
+      const btn = document.getElementById("btnContinueDeposit"); setBtnLoading(btn,true,"Preparing QR…"); showActionLoader("Preparing QR…");
+      try { const r = await apiCall({ action:"createDepositIntent", mobile:state.session.mobile, token:state.session.token, amount:amt, oneSignalId:getCurrentOneSignalId() }); if (!r.success) return showModal({ type:"err", title:"Error", note:escapeHtml(r.message) }); state.pendingDepositIntent = { depositId:r.depositId, amount:amt }; openPaymentQrPage(r.depositId, amt, false); } finally { hideActionLoader(); setBtnLoading(btn,false); }
+    }
     function openVerifyDepositFromTx(t) { if (!t) return; const amt = Math.abs(Number(t.amount || 0)); state.pendingDepositIntent = { depositId: String(t.transactionId || ""), amount: amt }; openPaymentQrPage(String(t.transactionId || ""), amt, true); }
     function openPaymentQrPage(depositId, amt, verifyOnly) {
       const isVerifyOnly = !!verifyOnly;
@@ -1195,10 +1220,12 @@
       const amtInp = document.getElementById("verifyOnlyAmountInput"); amtInp.value = fmtRs(amt); amtInp.readOnly = true;
       document.getElementById("payQrAmount").textContent = fmtRs(amt); document.getElementById("verifyIdInput").value = "";
       if (!isVerifyOnly) {
-        const upi = state.settings.adminUpiId||"paytm.s2sqzza@pty"; document.getElementById("payUpiIdText").textContent = upi;
+        const upi = state.settings?.adminUpiId || ""; document.getElementById("payUpiIdText").textContent = upi || "Please wait…";
         const img = document.getElementById("payQrImage"), ld = document.getElementById("payQrLoader"); img.style.display="none"; ld.style.display="flex";
-        const uri = "upi://pay?pa="+upi+"&pn="+encodeURIComponent(PAYMENT_MERCHANT_NAME)+"&am="+amt+"&cu=INR&tn="+encodeURIComponent(depositId);
-        img.onload = ()=>{ ld.style.display="none"; img.style.display="block"; }; img.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data="+encodeURIComponent(uri);
+        if (upi) {
+          const uri = "upi://pay?pa="+upi+"&pn="+encodeURIComponent(PAYMENT_MERCHANT_NAME)+"&am="+amt+"&cu=INR&tn="+encodeURIComponent(depositId);
+          img.onload = ()=>{ ld.style.display="none"; img.style.display="block"; }; img.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data="+encodeURIComponent(uri);
+        }
       }
       activateSectionView("paymentPage");
     }
@@ -1214,8 +1241,8 @@
       }
       navigateTo("dashboard");
     }
-    function copyPaymentUpi() { copyFieldValue("UPI ID", state.settings.adminUpiId||"paytm.s2sqzza@pty"); }
-    function sharePaymentQrSilently() { const upi = state.settings.adminUpiId||"paytm.s2sqzza@pty"; navigator.share ? navigator.share({ title:"SmartGrow UPI", text:upi }).catch(()=>{}) : copyPaymentUpi(); }
+    function copyPaymentUpi() { copyFieldValue("UPI ID", state.settings?.adminUpiId || ""); }
+    function sharePaymentQrSilently() { const upi = state.settings?.adminUpiId || ""; if (!upi) return; navigator.share ? navigator.share({ title:"SmartGrow UPI", text:upi }).catch(()=>{}) : copyPaymentUpi(); }
     async function pasteVerifyId() { try { const t = String(await navigator.clipboard.readText()||"").trim(); if (t) document.getElementById("verifyIdInput").value=t; } catch(e){} }
 
     function hasClientDuplicateDepositId(raw, ignoreDepositId) {
@@ -1234,7 +1261,7 @@
       if (!raw) return showModal({ type:"info", title:"UTR Required", note:"UTR / Reference / Transaction ID is important. Please enter an ID to verify your deposit.", buttons:[{ label:"OK", className:"btn-primary" }] });
       const intent = state.pendingDepositIntent||{};
       if (hasClientDuplicateDepositId(raw, intent.depositId)) return showModal({ type:"err", title:"Duplicate ID", note:"This UTR / Reference Number / Transaction ID has already been used." });
-      const btn = document.getElementById("btnSubmitDepositVerify"); setBtnLoading(btn,true,"Verifying..."); showActionLoader("Verifying...");
+      const btn = document.getElementById("btnSubmitDepositVerify"); setBtnLoading(btn,true,"Verifying…"); showActionLoader("Verifying…");
       try {
         const p = intent.depositId ? Object.assign({ action:"verifyDeposit", mobile:state.session.mobile, token:state.session.token, depositId:intent.depositId }, ids) : Object.assign({ action:"submitDeposit", mobile:state.session.mobile, token:state.session.token, amount:intent.amount||Number(document.getElementById("depositAmountInput").value||0), oneSignalId:getCurrentOneSignalId() }, ids);
         const r = await apiCall(p); if (!r.success) return showModal({ type:"err", title:"Verification Failed", note:escapeHtml(r.message) });
@@ -1248,29 +1275,31 @@
       state.prevSection=state.currentSection; activateSectionView("withdraw");
       if (state.session?.mobile && state.session?.token) {
         apiCall({ action:"getWithdrawalControls", mobile:state.session.mobile, token:state.session.token }).then(r => {
-          if (r?.success && r.withdrawalControls) { state.withdrawalControls = r.withdrawalControls; renderWithdrawWalletsUI(); updateWithdrawPreview(); }
+          if (r?.success && r.withdrawalControls) { state.withdrawalControls = r.withdrawalControls; if (r.settings) state.settings = Object.assign({}, state.settings||{}, r.settings); renderWithdrawWalletsUI(); updateWithdrawPreview(); }
         }).catch(()=>{});
       }
     }
     function selectWithdrawWallet(w) { state.selectedWithdrawWallet=w; renderWithdrawWalletsUI(); updateWithdrawPreview(); }
     function getWithdrawalStatus_() {
-      const wc = state.withdrawalControls || {};
-      const intOn = wc.interestWithdrawEnabled !== undefined ? !!wc.interestWithdrawEnabled : (state.settings.interestWithdrawEnabled !== false);
+      const wc = state.withdrawalControls || null;
+      if (!wc || !state.settings) return null;
+      const intOn = wc.interestWithdrawEnabled !== undefined ? !!wc.interestWithdrawEnabled : !!state.settings.interestWithdrawEnabled;
       const depMode = String(wc.depositWithdrawMode || state.settings.depositWithdrawMode || "AUTO").toUpperCase();
-      const depOn = depMode === "ON" ? true : (depMode === "OFF" ? false : (wc.depositWithdrawEffectiveEnabled !== undefined ? !!wc.depositWithdrawEffectiveEnabled : false));
+      const depOn = depMode === "ON" ? true : (depMode === "OFF" ? false : !!wc.depositWithdrawEffectiveEnabled);
       const openDate = wc.depositWithdrawUnlockStartDate || wc.depositWithdrawOpenUntilDate || "";
       return { intOn, depMode, depOn, openDate };
     }
     function renderWithdrawWalletsUI() {
-      const u = state.user||{};
-      document.getElementById("wdrInterestBal").textContent = fmtRs(u.interestWallet||0);
-      document.getElementById("wdrDepositBal").textContent = fmtRs(u.depositWallet||0);
+      const u = state.user;
+      document.getElementById("wdrInterestBal").textContent = u ? fmtRs(u.interestWallet||0) : "…";
+      document.getElementById("wdrDepositBal").textContent = u ? fmtRs(u.depositWallet||0) : "…";
       document.getElementById("walletCardInterest")?.classList.toggle("selected", state.selectedWithdrawWallet==="interest");
       document.getElementById("walletCardDeposit")?.classList.toggle("selected", state.selectedWithdrawWallet==="deposit");
-      document.getElementById("wdrSumChargeLbl").textContent = "Charge ("+(state.settings.withdrawChargePercent||0)+"%)";
+      document.getElementById("wdrSumChargeLbl").textContent = state.settings ? ("Charge ("+(state.settings.withdrawChargePercent||0)+"%)") : "Charge";
     }
     function renderWithdrawBankPreview() {
-      const b = state.user?.bank || {};
+      if (!state.user) { document.getElementById("wdrBankPreview").textContent = "Please wait…"; return; }
+      const b = state.user.bank || {};
       const acc = String(b.accountNumber || "").trim();
       const ifsc = String(b.ifsc || "").trim();
       const upi = String(b.upi || "").trim();
@@ -1288,6 +1317,13 @@
       box.classList.add("hidden"); hint.textContent=""; hint.className="inline-hint";
       banner.classList.remove("show", "auto-open"); banner.textContent = "";
 
+      if (!st) {
+        banner.textContent = "Please wait…";
+        banner.classList.add("show", "auto-open");
+        btn.disabled = true;
+        return;
+      }
+
       if (!isDep) {
         if (!st.intOn) {
           banner.textContent = "Withdrawal Unavailable";
@@ -1296,15 +1332,12 @@
           return;
         }
       } else {
-        if (st.depMode === "ON") {
-          // ON: no message, no condition
-        } else if (st.depMode === "OFF") {
+        if (st.depMode === "OFF") {
           banner.textContent = "Withdrawal Unavailable";
           banner.classList.add("show");
           btn.disabled = true;
           return;
-        } else {
-          // AUTO: DD-MM-YYYY
+        } else if (st.depMode === "AUTO") {
           banner.textContent = st.openDate ? ("Please Wait Withdrawal Open " + st.openDate) : "Please Wait Withdrawal Open";
           banner.classList.add("show", "auto-open");
           if (!st.depOn) { btn.disabled = true; return; }
@@ -1312,39 +1345,96 @@
       }
 
       if (!amt||amt<=0) { btn.disabled=true; return; }
-      const chPct = Number(state.settings.withdrawChargePercent||0), chAmt = Math.round(amt*chPct)/100;
+      const chPct = Number(state.settings?.withdrawChargePercent||0), chAmt = Math.round(amt*chPct)/100;
       document.getElementById("wdrSumAmt").textContent=fmtRs(amt); document.getElementById("wdrSumCharge").textContent="- "+fmtRs(chAmt); document.getElementById("wdrSumNet").textContent=fmtRoundRs(Math.max(0,amt-chAmt)); box.classList.remove("hidden");
       const avail = isDep ? Number(state.user?.depositWallet||0) : Number(state.user?.interestWallet||0);
       if (amt > avail) { hint.textContent="Max available: "+fmtRs(avail); hint.className="inline-hint err show"; btn.disabled=true; return; }
       hint.textContent="Eligible for withdrawal"; hint.className="inline-hint show"; btn.disabled=false;
     }
     async function submitWithdrawal() {
-      const amt = Number(document.getElementById("wdrAmountInput").value||0), btn = document.getElementById("btnSubmitWithdraw"); setBtnLoading(btn,true,"Processing..."); showActionLoader("Processing...");
+      const amt = Number(document.getElementById("wdrAmountInput").value||0), btn = document.getElementById("btnSubmitWithdraw"); setBtnLoading(btn,true,"Processing…"); showActionLoader("Processing…");
       try {
         const r = await apiCall({ action:"requestWithdrawal", mobile:state.session.mobile, token:state.session.token, wallet:state.selectedWithdrawWallet, amount:amt, oneSignalId:getCurrentOneSignalId() });
         if (!r.success) return showModal({ type:r.needBank?"info":"err", title:"Withdrawal", note:escapeHtml(r.message) });
-        state.user=r.user; syncUserUI(); updateWithdrawPreview(); await refreshDashboard(true); showModal({ type:"ok", title:"Requested", note:escapeHtml(r.message) });
+        state.user=r.user; state.dataLoaded=true; syncUserUI(); updateWithdrawPreview(); await refreshDashboard(true); showModal({ type:"ok", title:"Requested", note:escapeHtml(r.message) });
       } finally { hideActionLoader(); setBtnLoading(btn,false); }
     }
 
     async function openRewardsPage() {
       activateSectionView("rewards"); renderRewardsSummaryUI(); renderScratchGridUI();
       if (!state.session?.mobile || !state.session?.token) return;
-      try { const r = await apiCall({ action:"getRewardsData", mobile:state.session.mobile, token:state.session.token }); if (r.success) { state.user=Object.assign({},state.user||{},r.user||{}); state.rewardsSummary=r.rewardsSummary; state.conversionInfo=r.conversionInfo; state.todayCard=r.todayCard; state.scratchHistory=r.history||[]; document.getElementById("headerCoinsCount").textContent=String(getAvailableCoinsValue_()); renderRewardsSummaryUI(); renderScratchGridUI(); } } catch (e) {}
+      try {
+        const r = await apiCall({ action:"getRewardsData", mobile:state.session.mobile, token:state.session.token });
+        if (r.success) {
+          state.user=Object.assign({},state.user||{},r.user||{});
+          state.dataLoaded=true;
+          if (r.settings) state.settings=Object.assign({},state.settings||{},r.settings);
+          state.rewardsSummary=r.rewardsSummary; state.conversionInfo=r.conversionInfo; state.todayCard=r.todayCard;
+          state.scratchHistory=r.history||[]; state.rewardsLoaded=true;
+          document.getElementById("headerCoinsCount").textContent=String(getAvailableCoinsValue_());
+          renderRewardsSummaryUI(); renderScratchGridUI();
+        }
+      } catch (e) {}
     }
-    function renderRewardsSummaryUI() { const coins=getAvailableCoinsValue_(), rate=Math.max(1,Number(state.settings.coinsPerRupee||10)), minC=Math.max(1,Number(state.settings.minCoinsConvert||10)); document.getElementById("rewardCoinsSummary").textContent=coins+" = ₹"+(coins/rate).toFixed(2); document.getElementById("rewardRatePill").textContent="🪙 "+rate+"=₹1"; document.getElementById("rewardLifetimeTotal").textContent=state.rewardsSummary?.lifetimeTotalCoins??coins; document.getElementById("convertProgressFill").style.width=Math.min(100,Math.round((coins/minC)*100))+"%"; document.getElementById("convertStatusNote").textContent=coins>=minC?"Ready to convert":("Need "+(minC-coins)+" more Coins"); }
-    function openCoinsInfoPopup() { const u=state.user||{}, coins=getAvailableCoinsValue_(), rate=Number(state.settings.coinsPerRupee||10); document.getElementById("coinsInfoBalance").textContent="🪙 "+coins+" Coins"; document.getElementById("coinsInfoRate").textContent=rate+" = ₹1"; document.getElementById("coinsInfoValue").textContent="₹"+(coins/rate).toFixed(2); document.getElementById("coinsInfoConverted").textContent=(u.convertedCoins||0)+" Coins"; document.getElementById("coinsInfoLifetime").textContent=(state.rewardsSummary?.lifetimeTotalCoins??coins)+" Coins"; document.getElementById("coinsInfoRefBonus").textContent=(state.settings.referralCoins||50)+" Coins"; document.getElementById("coinsInfoModal").classList.add("active"); pushNavHistoryState("modal", "coinsInfoModal"); }
+    function renderRewardsSummaryUI() {
+      if (!state.dataLoaded || !state.rewardsSummary || !state.settings) {
+        document.getElementById("rewardCoinsSummary").textContent = "Please wait…";
+        document.getElementById("rewardRatePill").textContent = "…";
+        document.getElementById("rewardLifetimeTotal").textContent = "…";
+        document.getElementById("convertStatusNote").textContent = "Please wait…";
+        return;
+      }
+      const coins = getAvailableCoinsValue_() ?? 0;
+      const rate = Math.max(1, Number(state.conversionInfo?.coinsPerRupee ?? state.settings.coinsPerRupee ?? 10));
+      const minC = Math.max(1, Number(state.conversionInfo?.minCoinsConvert ?? state.settings.minCoinsConvert ?? 10));
+      document.getElementById("rewardCoinsSummary").textContent = coins + " = ₹" + (coins/rate).toFixed(2);
+      document.getElementById("rewardRatePill").textContent = "🪙 " + rate + "=₹1";
+      document.getElementById("rewardLifetimeTotal").textContent = String(state.rewardsSummary.lifetimeTotalCoins ?? 0);
+      document.getElementById("convertProgressFill").style.width = Math.min(100, Math.round((coins/minC)*100)) + "%";
+      document.getElementById("convertStatusNote").textContent = coins >= minC ? "Ready to convert" : ("Need " + (minC-coins) + " more Coins");
+    }
+    function openCoinsInfoPopup() {
+      if (!state.dataLoaded || !state.rewardsSummary || !state.settings) return;
+      const u = state.user||{}, coins = getAvailableCoinsValue_() ?? 0, rate = Number(state.conversionInfo?.coinsPerRupee ?? state.settings.coinsPerRupee ?? 10);
+      document.getElementById("coinsInfoBalance").textContent = "🪙 " + coins + " Coins";
+      document.getElementById("coinsInfoRate").textContent = rate + " = ₹1";
+      document.getElementById("coinsInfoValue").textContent = "₹" + (coins/rate).toFixed(2);
+      document.getElementById("coinsInfoConverted").textContent = (u.convertedCoins ?? state.rewardsSummary.convertedCoins ?? 0) + " Coins";
+      document.getElementById("coinsInfoLifetime").textContent = (state.rewardsSummary.lifetimeTotalCoins ?? 0) + " Coins";
+      document.getElementById("coinsInfoRefBonus").textContent = (state.settings.referralCoins ?? 0) + " Coins";
+      document.getElementById("coinsInfoModal").classList.add("active");
+      pushNavHistoryState("modal", "coinsInfoModal");
+    }
     function closeCoinsInfoPopup() { document.getElementById("coinsInfoModal").classList.remove("active"); }
-    async function convertCoinsToCash() { const btn=document.getElementById("btnConvertCoins"); setBtnLoading(btn,true,"Converting..."); try { const r=await apiCall({ action:"convertCoins", mobile:state.session.mobile, token:state.session.token }); if (!r.success) return showModal({ type:"info", title:"Coins", note:escapeHtml(r.message) }); state.user=Object.assign({},state.user||{},r.user||{}); state.rewardsSummary=r.rewardsSummary; state.conversionInfo=r.conversionInfo; syncUserUI(); await refreshDashboard(true); showModal({ type:"ok", title:"Converted!", note:escapeHtml(r.message) }); } finally { setBtnLoading(btn,false); } }
-    function renderScratchGridUI() { const box=document.getElementById("scratchCardsGrid"); if (!box) return; const cards=(state.scratchHistory||[]).slice(); box.innerHTML=cards.length?'<div class="scratch-grid">'+cards.map(c=>String(c.status).toUpperCase()==="UNSCRATCHED"?'<div class="scratch-tile unscratched" onclick="openScratchPopup(\''+escapeHtml(c.cardId)+'\')"><div class="st-icon-circle"><i class="fas fa-hand-pointer"></i></div><div class="st-tile-title">Scratch Turn</div><span class="st-tile-pill">Tap to Scratch</span></div>':'<div class="scratch-tile scratched"><div class="st-icon-circle"><i class="fas fa-coins"></i></div><div class="st-tile-title">🪙 +'+Number(c.rewardCoins||0)+'</div><span class="st-tile-pill">Scratched</span></div>').join("")+'</div>':'<div class="empty-state">No scratch cards yet.</div>'; }
+    async function convertCoinsToCash() { const btn=document.getElementById("btnConvertCoins"); setBtnLoading(btn,true,"Converting…"); try { const r=await apiCall({ action:"convertCoins", mobile:state.session.mobile, token:state.session.token }); if (!r.success) return showModal({ type:"info", title:"Coins", note:escapeHtml(r.message) }); state.user=Object.assign({},state.user||{},r.user||{}); state.rewardsSummary=r.rewardsSummary; state.conversionInfo=r.conversionInfo; syncUserUI(); await refreshDashboard(true); showModal({ type:"ok", title:"Converted!", note:escapeHtml(r.message) }); } finally { setBtnLoading(btn,false); } }
+    function renderScratchGridUI() {
+      const box = document.getElementById("scratchCardsGrid"); if (!box) return;
+      if (!state.rewardsLoaded) { box.innerHTML = '<div class="inline-wait"><div class="nav-spinner" style="width:20px;height:20px;"></div><span>Please wait…</span></div>'; return; }
+      const cards = (state.scratchHistory||[]).slice();
+      box.innerHTML = cards.length ? '<div class="scratch-grid">' + cards.map(c => String(c.status).toUpperCase() === "UNSCRATCHED"
+        ? '<div class="scratch-tile unscratched" onclick="openScratchPopup(\''+escapeHtml(c.cardId)+'\')"><div class="st-icon-circle"><i class="fas fa-hand-pointer"></i></div><div class="st-tile-title">Scratch Turn</div><span class="st-tile-pill">Tap to Scratch</span></div>'
+        : '<div class="scratch-tile scratched"><div class="st-icon-circle"><i class="fas fa-coins"></i></div><div class="st-tile-title">🪙 +' + Number(c.rewardCoins||0) + '</div><span class="st-tile-pill">Scratched</span></div>').join("") + '</div>'
+        : '<div class="empty-state">No scratch cards yet.</div>';
+    }
     function openScratchPopup(id) { const card=(state.scratchHistory||[]).find(c=>String(c.cardId)===String(id)); if (!card) return; state.activeScratchCard=card; state.scratchRevealed=false; state.scratchClaiming=false; document.getElementById("scratchPrizeCoins").innerHTML='<span class="sg-dots"><span></span><span></span></span>'; document.getElementById("scratchCanvas").classList.remove("hidden"); document.getElementById("btnScratchNow").classList.remove("hidden"); document.getElementById("btnScratchDone").classList.add("hidden"); document.getElementById("scratchPopupModal").classList.add("active"); pushNavHistoryState("modal", "scratchPopupModal"); setupScratchCanvas(); }
     function closeScratchPopup() { document.getElementById("scratchPopupModal").classList.remove("active"); }
     function claimAndGoToCoinsWallet() { closeScratchPopup(); renderRewardsSummaryUI(); renderScratchGridUI(); }
     function setupScratchCanvas() { const canvas=document.getElementById("scratchCanvas"), ctx=canvas.getContext("2d"); ctx.globalCompositeOperation="source-over"; ctx.fillStyle="#94a3b8"; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.fillStyle="#0f172a"; ctx.font="900 20px sans-serif"; ctx.textAlign="center"; ctx.fillText("SCRATCH HERE",canvas.width/2,canvas.height/2); let dr=false; const er=e=>{ if(!dr||state.scratchRevealed)return; const r=canvas.getBoundingClientRect(),p=e.touches?.[0]||e; ctx.globalCompositeOperation="destination-out"; ctx.beginPath(); ctx.arc((p.clientX-r.left)*(canvas.width/r.width),(p.clientY-r.top)*(canvas.height/r.height),28,0,Math.PI*2); ctx.fill(); claimScratchCardReward(); }; canvas.onmousedown=e=>{dr=true;er(e);}; canvas.onmousemove=er; window.onmouseup=()=>dr=false; canvas.ontouchstart=e=>{dr=true;er(e);}; canvas.ontouchmove=er; canvas.ontouchend=()=>dr=false; }
     async function instantScratchReveal() { const c=document.getElementById("scratchCanvas"); c.getContext("2d").clearRect(0,0,c.width,c.height); await claimScratchCardReward(); }
-    async function claimScratchCardReward() { const card=state.activeScratchCard; if(!card||state.scratchClaiming)return; state.scratchClaiming=true; const r=await apiCall({ action:"scratchCard", mobile:state.session.mobile, token:state.session.token, cardId:card.cardId, oneSignalId:getCurrentOneSignalId() }); if(!r.success){closeScratchPopup();return;} state.scratchRevealed=true; state.scratchHistory=r.history||[]; state.user=Object.assign({},state.user||{},r.user||{}); if(r.rewardsSummary)state.rewardsSummary=r.rewardsSummary; if(r.conversionInfo)state.conversionInfo=r.conversionInfo; document.getElementById("scratchPrizeCoins").textContent="🪙 +"+r.rewardCoins+" Coins"; document.getElementById("scratchCanvas").classList.add("hidden"); document.getElementById("btnScratchNow").classList.add("hidden"); document.getElementById("btnScratchDone").classList.remove("hidden"); syncUserUI(); renderScratchGridUI(); refreshDashboard(true); }
+    async function claimScratchCardReward() { const card=state.activeScratchCard; if(!card||state.scratchClaiming)return; state.scratchClaiming=true; const r=await apiCall({ action:"scratchCard", mobile:state.session.mobile, token:state.session.token, cardId:card.cardId, oneSignalId:getCurrentOneSignalId() }); if(!r.success){closeScratchPopup();return;} state.scratchRevealed=true; state.scratchHistory=r.history||[]; state.rewardsLoaded=true; state.user=Object.assign({},state.user||{},r.user||{}); if(r.rewardsSummary)state.rewardsSummary=r.rewardsSummary; if(r.conversionInfo)state.conversionInfo=r.conversionInfo; document.getElementById("scratchPrizeCoins").textContent="🪙 +"+r.rewardCoins+" Coins"; document.getElementById("scratchCanvas").classList.add("hidden"); document.getElementById("btnScratchNow").classList.add("hidden"); document.getElementById("btnScratchDone").classList.remove("hidden"); syncUserUI(); renderScratchGridUI(); refreshDashboard(true); }
     function openCoinHistoryPage() { navigateTo("coinHistory"); renderCoinHistoryPage(); }
-    function renderCoinHistoryPage() { document.getElementById("coinHistoryLifetimeVal").textContent=state.rewardsSummary?.lifetimeTotalCoins??getAvailableCoinsValue_(); const items=(state.allTransactions||[]).filter(t=>["SCRATCH_COIN","REFERRAL_BONUS","COIN_CONVERT"].includes(String(t.type||"").toUpperCase())); document.getElementById("coinHistoryCountBadge").textContent=items.length+" Entries"; document.getElementById("coinHistoryList").innerHTML=items.length?items.map(c=>'<div class="tx-item" onclick="openTxDetail(\''+escapeHtml(c.transactionId)+'\')"><div class="tx-left"><div class="tx-title">'+escapeHtml(c.title)+'</div><div class="tx-meta">'+escapeHtml(c.dateTime)+'</div></div><div class="tx-right"><div class="tx-amt-row"><div class="tx-amt-coin">🪙 '+(Number(c.coinsChange)>0?"+":"")+Number(c.coinsChange||0)+'</div><i class="fas fa-chevron-right tx-chev"></i></div></div></div>').join(""):'<div class="empty-state">No coin history yet.</div>'; }
+    function renderCoinHistoryPage() {
+      const box = document.getElementById("coinHistoryList");
+      document.getElementById("coinHistoryLifetimeVal").textContent = state.rewardsSummary?.lifetimeTotalCoins ?? "…";
+      if (!state.txLoaded) {
+        document.getElementById("coinHistoryCountBadge").textContent = "Syncing";
+        box.innerHTML = '<div class="inline-wait"><div class="nav-spinner" style="width:20px;height:20px;"></div><span>Please wait…</span></div>';
+        return;
+      }
+      const items = (state.allTransactions||[]).filter(t=>["SCRATCH_COIN","REFERRAL_BONUS","COIN_CONVERT"].includes(String(t.type||"").toUpperCase()));
+      document.getElementById("coinHistoryCountBadge").textContent = items.length + " Entries";
+      box.innerHTML = items.length ? items.map(c=>'<div class="tx-item" onclick="openTxDetail(\''+escapeHtml(c.transactionId)+'\')"><div class="tx-left"><div class="tx-title">'+escapeHtml(c.title)+'</div><div class="tx-meta">'+escapeHtml(c.dateTime)+'</div></div><div class="tx-right"><div class="tx-amt-row"><div class="tx-amt-coin">🪙 '+(Number(c.coinsChange)>0?"+":"")+Number(c.coinsChange||0)+'</div><i class="fas fa-chevron-right tx-chev"></i></div></div></div>').join("") : '<div class="empty-state">No coin history yet.</div>';
+    }
 
     function getTxListStatusBadgeHtml(status) { const s = String(status || "").trim(), l = s.toLowerCase(); if (l === "completed" || l === "complete" || l === "approved") return ""; if (l === "unverified") return '<span class="status-badge st-unverified">Unverified</span>'; if (l === "pending" || l === "process" || l === "prosess") return '<span class="status-badge st-pending">Pending</span>'; if (l === "rejected" || l === "failed") return '<span class="status-badge st-rejected">' + escapeHtml(s) + '</span>'; return '<span class="status-badge st-pending">' + escapeHtml(s) + '</span>'; }
     function getTxLeftLabel(t) {
@@ -1369,8 +1459,20 @@
       return '<div class="tx-item" onclick="openTxDetail(\'' + escapeHtml(t.transactionId) + '\')"><div class="tx-left"><div class="tx-title">' + escapeHtml(getTxLeftLabel(t)) + '</div><div class="tx-meta">' + escapeHtml(wLabel) + (t.dateTime ? (" • " + escapeHtml(t.dateTime)) : "") + '</div></div><div class="tx-right"><div class="tx-amt-row">' + amtHtml + '<i class="fas fa-chevron-right tx-chev"></i></div>' + getTxListStatusBadgeHtml(t.status) + '</div></div>';
     }
     function clearTxSearch() { document.getElementById("txSearchInput").value=""; renderFilteredTransactions(); }
-    async function loadAllTransactions() { renderFilteredTransactions(); const r=await apiCall({ action:"getTransactions", mobile:state.session.mobile, token:state.session.token }); if(r.success){ state.allTransactions=r.transactions||[]; renderFilteredTransactions(); renderRecentDashboardTx(); } }
-    function renderFilteredTransactions() { const q=String(document.getElementById("txSearchInput")?.value||"").trim().toLowerCase(); document.getElementById("btnClearTxSearch")?.classList.toggle("hidden",!q); const list=(state.allTransactions||[]).filter(t=>!q||JSON.stringify(t).toLowerCase().includes(q)); document.getElementById("fullTxList").innerHTML=list.length?list.map(renderTxRowHtml).join(""):'<div class="empty-state">No transactions.</div>'; }
+    async function loadAllTransactions() {
+      if (!state.txLoaded) document.getElementById("fullTxList").innerHTML = '<div class="inline-wait"><div class="nav-spinner" style="width:20px;height:20px;"></div><span>Please wait…</span></div>';
+      else renderFilteredTransactions();
+      const r = await apiCall({ action:"getTransactions", mobile:state.session.mobile, token:state.session.token });
+      if (r.success) { state.allTransactions = r.transactions || []; state.txLoaded = true; renderFilteredTransactions(); renderRecentDashboardTx(); }
+    }
+    function renderFilteredTransactions() {
+      const box = document.getElementById("fullTxList"); if (!box) return;
+      if (!state.txLoaded) { box.innerHTML = '<div class="inline-wait"><div class="nav-spinner" style="width:20px;height:20px;"></div><span>Please wait…</span></div>'; return; }
+      const q = String(document.getElementById("txSearchInput")?.value||"").trim().toLowerCase();
+      document.getElementById("btnClearTxSearch")?.classList.toggle("hidden",!q);
+      const list = (state.allTransactions||[]).filter(t=>!q||JSON.stringify(t).toLowerCase().includes(q));
+      box.innerHTML = list.length ? list.map(renderTxRowHtml).join("") : '<div class="empty-state">No transactions.</div>';
+    }
     function openTxDetail(id) { state.selectedTransaction=(state.allTransactions||[]).find(t=>t.transactionId===id); navigateTo("transactionDetail"); }
     function getTransactionDetailMessage_(tp, stL) {
       const isSuccess = (stL === "completed" || stL === "complete" || stL === "approved");
@@ -1429,18 +1531,26 @@
         '</div>' + verifyActionHtml;
     }
 
-    async function loadReferralsPage() { const r=await apiCall({ action:"getReferrals", mobile:state.session.mobile, token:state.session.token }); if(r.success){ state.referrals=r.referrals||[]; state.lifetimeEarnedCoins=r.lifetimeEarnedCoins||0; syncUserUI(); document.getElementById("refListCountBadge").textContent=state.referrals.length+" Joined"; document.getElementById("referredUsersList").innerHTML=state.referrals.length?state.referrals.map(x=>'<div class="ref-user-card"><div class="ref-user-info"><div class="ref-user-name">'+escapeHtml(x.name)+' <span class="ref-earned-pill">+'+x.earnedCoins+' Coins</span></div><div class="ref-user-meta">+91 '+escapeHtml(x.mobile)+'</div></div>'+(x.whatsappUrl?'<a class="wa-redirect-btn" href="'+escapeHtml(x.whatsappUrl)+'" target="_blank"><i class="fab fa-whatsapp"></i></a>':'')+'</div>').join(""):'<div class="empty-state">No referrals yet.</div>'; } }
+    async function loadReferralsPage() {
+      document.getElementById("referredUsersList").innerHTML = '<div class="inline-wait"><div class="nav-spinner" style="width:20px;height:20px;"></div><span>Please wait…</span></div>';
+      const r = await apiCall({ action:"getReferrals", mobile:state.session.mobile, token:state.session.token });
+      if (r.success) {
+        state.referrals = r.referrals || []; state.lifetimeEarnedCoins = r.lifetimeEarnedCoins ?? 0; syncUserUI();
+        document.getElementById("refListCountBadge").textContent = state.referrals.length + " Joined";
+        document.getElementById("referredUsersList").innerHTML = state.referrals.length ? state.referrals.map(x=>'<div class="ref-user-card"><div class="ref-user-info"><div class="ref-user-name">'+escapeHtml(x.name)+' <span class="ref-earned-pill">+'+x.earnedCoins+' Coins</span></div><div class="ref-user-meta">+91 '+escapeHtml(x.mobile)+'</div></div>'+(x.whatsappUrl?'<a class="wa-redirect-btn" href="'+escapeHtml(x.whatsappUrl)+'" target="_blank"><i class="fab fa-whatsapp"></i></a>':'')+'</div>').join("") : '<div class="empty-state">No referrals yet.</div>';
+      }
+    }
     function getRefShareUrl() { return SITE_URL+"?ref="+encodeURIComponent(state.user?.referralCode||""); }
     function copyReferralLink() { copyFieldValue("Referral Link", getRefShareUrl()); }
     function shareReferralLink() { const t="Join SmartGrow with code "+(state.user?.referralCode||"")+": "+getRefShareUrl(); navigator.share?navigator.share({title:"SmartGrow",text:t}).catch(()=>{}):copyFieldValue("Referral Link",t); }
 
-    function renderProfileUI() { const u=state.user; if(!u)return; document.getElementById("profName").textContent=u.name; document.getElementById("profMobile").textContent="+91 "+u.mobile; document.getElementById("profEmail").textContent=u.email; const b=u.bank||{}, has=!!(b.accountNumber&&b.ifsc); document.getElementById("bankEditForm").classList.add("hidden"); document.getElementById("bankCardView").classList.toggle("hidden",!has); document.getElementById("bankEmptyView").classList.toggle("hidden",has); if(has){ document.getElementById("bcBankName").textContent=b.bankName.toUpperCase(); document.getElementById("bcHolderName").textContent=b.accountName; document.getElementById("bcIFSC").textContent=b.ifsc; document.getElementById("bcUPI").textContent=b.upi||"-"; document.getElementById("bcAccNum").textContent=state.bankMasked?("•••• "+b.accountNumber.slice(-4)):b.accountNumber; } }
+    function renderProfileUI() { const u=state.user; if(!u||!state.dataLoaded)return; document.getElementById("profName").textContent=u.name; document.getElementById("profMobile").textContent="+91 "+u.mobile; document.getElementById("profEmail").textContent=u.email; const b=u.bank||{}, has=!!(b.accountNumber&&b.ifsc); document.getElementById("bankEditForm").classList.add("hidden"); document.getElementById("bankCardView").classList.toggle("hidden",!has); document.getElementById("bankEmptyView").classList.toggle("hidden",has); if(has){ document.getElementById("bcBankName").textContent=b.bankName.toUpperCase(); document.getElementById("bcHolderName").textContent=b.accountName; document.getElementById("bcIFSC").textContent=b.ifsc; document.getElementById("bcUPI").textContent=b.upi||"-"; document.getElementById("bcAccNum").textContent=state.bankMasked?("•••• "+b.accountNumber.slice(-4)):b.accountNumber; } }
     function toggleBankMask() { state.bankMasked=!state.bankMasked; renderProfileUI(); }
     function openBankEditForm() { const b=state.user?.bank||{}; document.getElementById("bfHolder").value=b.accountName||""; document.getElementById("bfBank").value=b.bankName||""; document.getElementById("bfAcc").value=b.accountNumber||""; document.getElementById("bfIFSC").value=b.ifsc||""; document.getElementById("bfUPI").value=b.upi||""; document.getElementById("bankCardView").classList.add("hidden"); document.getElementById("bankEmptyView").classList.add("hidden"); document.getElementById("bankEditForm").classList.remove("hidden"); }
     function cancelBankEdit() { renderProfileUI(); }
-    async function submitBankDetails(e) { e.preventDefault(); const btn=document.getElementById("btnSaveBank"); setBtnLoading(btn,true,"Saving..."); try { const r=await apiCall({ action:"saveBankDetails", mobile:state.session.mobile, token:state.session.token, accountName:document.getElementById("bfHolder").value.trim(), bankName:document.getElementById("bfBank").value.trim(), accountNumber:document.getElementById("bfAcc").value.trim(), ifsc:document.getElementById("bfIFSC").value.trim().toUpperCase(), upi:document.getElementById("bfUPI").value.trim(), oneSignalId:getCurrentOneSignalId() }); if(r.success){state.user=r.user;renderProfileUI();showModal({type:"ok",title:"Saved!",note:escapeHtml(r.message)});} } finally { setBtnLoading(btn,false); } }
-    async function submitChangePin(e) { e.preventDefault(); const op=document.getElementById("cpOldPin").value.trim(), np=document.getElementById("cpNewPin").value.trim(), cp=document.getElementById("cpConfirmPin").value.trim(); if(np!==cp)return showModal({type:"err",title:"PIN",note:"PINs do not match."}); const btn=document.getElementById("btnChangePin"); setBtnLoading(btn,true,"Updating..."); try { const r=await apiCall({ action:"changePin", mobile:state.session.mobile, token:state.session.token, oldPin:op, newPin:np }); if(r.success){document.getElementById("changePinForm").reset();showModal({type:"ok",title:"Updated!",note:escapeHtml(r.message)});} } finally { setBtnLoading(btn,false); } }
-    function renderSupportUI() { const em=state.settings.supportEmail||"support@smartgrow.in"; document.getElementById("supEmailText").textContent=em; document.getElementById("supEmailLink").href="mailto:"+em; const wa=state.settings.supportWhatsapp||"", el=document.getElementById("supWaLink"); if(wa){el.href="https://wa.me/"+wa.replace(/\D/g,"");el.classList.remove("hidden");}else el.classList.add("hidden"); }
+    async function submitBankDetails(e) { e.preventDefault(); const btn=document.getElementById("btnSaveBank"); setBtnLoading(btn,true,"Saving…"); try { const r=await apiCall({ action:"saveBankDetails", mobile:state.session.mobile, token:state.session.token, accountName:document.getElementById("bfHolder").value.trim(), bankName:document.getElementById("bfBank").value.trim(), accountNumber:document.getElementById("bfAcc").value.trim(), ifsc:document.getElementById("bfIFSC").value.trim().toUpperCase(), upi:document.getElementById("bfUPI").value.trim(), oneSignalId:getCurrentOneSignalId() }); if(r.success){state.user=r.user;renderProfileUI();showModal({type:"ok",title:"Saved!",note:escapeHtml(r.message)});} } finally { setBtnLoading(btn,false); } }
+    async function submitChangePin(e) { e.preventDefault(); const op=document.getElementById("cpOldPin").value.trim(), np=document.getElementById("cpNewPin").value.trim(), cp=document.getElementById("cpConfirmPin").value.trim(); if(np!==cp)return showModal({type:"err",title:"PIN",note:"PINs do not match."}); const btn=document.getElementById("btnChangePin"); setBtnLoading(btn,true,"Updating…"); try { const r=await apiCall({ action:"changePin", mobile:state.session.mobile, token:state.session.token, oldPin:op, newPin:np }); if(r.success){document.getElementById("changePinForm").reset();showModal({type:"ok",title:"Updated!",note:escapeHtml(r.message)});} } finally { setBtnLoading(btn,false); } }
+    function renderSupportUI() { const em=state.settings?.supportEmail||""; document.getElementById("supEmailText").textContent=em||"Please wait…"; document.getElementById("supEmailLink").href=em?("mailto:"+em):"#"; const wa=state.settings?.supportWhatsapp||"", el=document.getElementById("supWaLink"); if(wa){el.href="https://wa.me/"+wa.replace(/\D/g,"");el.classList.remove("hidden");}else el.classList.add("hidden"); }
 
     function openAdminPanelSection() { clearInterval(adminPollTimer); lockAdminPanelUI(""); }
     function exitAdminPanel() { handleAdminLogout(); navigateTo("dashboard"); }
@@ -1448,21 +1558,22 @@
     function handleAdminLogout() { clearInterval(adminPollTimer); if(state.adminToken)apiCall({action:"adminLogout",adminToken:state.adminToken}).catch(()=>{}); lockAdminPanelUI(""); }
     function switchAdminTab(k) { document.querySelectorAll(".admin-nav-btn").forEach(b=>b.classList.remove("active")); document.querySelectorAll(".admin-tab-pane").forEach(p=>p.classList.remove("active")); document.getElementById("anav-"+k)?.classList.add("active"); document.getElementById("atab-"+k)?.classList.add("active"); }
     function updateStatsUI(d) { if(!d)return; if(d.registeredUsers!==undefined)document.getElementById("registeredUsersCount").textContent=d.registeredUsers; if(d.activeSubscribers!==undefined)document.getElementById("activeSubscribersCount").textContent=d.activeSubscribers; if(d.notificationsSent!==undefined)document.getElementById("sentCount").textContent=d.notificationsSent; }
-    async function submitAdminLogin(e) { e.preventDefault(); const btn=document.getElementById("btnAdminSignIn"); setBtnLoading(btn,true,"Signing in..."); try { const r=await apiCall({ action:"adminLogin", adminUserId:document.getElementById("adminLoginUserId").value.trim(), adminPassword:document.getElementById("adminLoginPassword").value.trim(), oneSignalId:getCurrentOneSignalId() }); if(!r.success)return showErr("errAdminLogin",r.message); state.adminToken=r.adminToken; syncPushIdToBackend(); document.getElementById("adminLoginGate").classList.add("hidden"); document.getElementById("adminProtectedContent").classList.remove("hidden"); document.getElementById("btnAdminLock").classList.remove("hidden"); applyAdminResponse(r); adminPollTimer=setInterval(()=>{if(!document.hidden&&state.adminToken)loadAdminData().catch(()=>{});},15000); } finally { setBtnLoading(btn,false); } }
-    async function loadAdminData() { const r=await apiCall({ action:"getAdminData", adminToken:state.adminToken }); if(r.success)applyAdminResponse(r); }
-    function applyAdminResponse(r) { if(r.stats)updateStatsUI(r.stats); if(r.settings){state.settings=Object.assign({},state.settings,r.settings);fillAdminSettingsForm(r.settings);syncUserUI();} if(r.withdrawalControls)state.withdrawalControls=r.withdrawalControls; if(Array.isArray(r.deposits)){state.adminDeposits=r.deposits;renderAdminDeposits();} if(Array.isArray(r.withdrawals)){state.adminWithdrawals=r.withdrawals;renderAdminWithdrawals();} if(Array.isArray(r.users)){state.adminUsers=r.users;renderAdminUsersList(r.users);} document.getElementById("depApprovalCount").textContent=(state.adminDeposits||[]).filter(d=>String(d.status).toLowerCase()==="pending").length; document.getElementById("wdrApprovalCount").textContent=(state.adminWithdrawals||[]).filter(w=>String(w.status).toLowerCase()==="pending").length; }
+    async function submitAdminLogin(e) { e.preventDefault(); const btn=document.getElementById("btnAdminSignIn"); setBtnLoading(btn,true,"Signing in…"); try { const r=await apiCall({ action:"adminLogin", adminUserId:document.getElementById("adminLoginUserId").value.trim(), adminPassword:document.getElementById("adminLoginPassword").value.trim(), oneSignalId:getCurrentOneSignalId() }); if(!r.success)return showErr("errAdminLogin",r.message); state.adminToken=r.adminToken; syncPushIdToBackend(); document.getElementById("adminLoginGate").classList.add("hidden"); document.getElementById("adminProtectedContent").classList.remove("hidden"); document.getElementById("btnAdminLock").classList.remove("hidden"); applyAdminResponse(r); adminPollTimer=setInterval(()=>{if(!document.hidden&&state.adminToken)loadAdminData().catch(()=>{});},20000); } finally { setBtnLoading(btn,false); } }
+    async function loadAdminData() { const r=await apiCall({ action:"getAdminData", adminToken:state.adminToken, oneSignalId:getCurrentOneSignalId() }); if(r.success)applyAdminResponse(r); }
+    function applyAdminResponse(r) { if(r.stats)updateStatsUI(r.stats); if(r.settings){state.settings=Object.assign({},state.settings||{},r.settings);fillAdminSettingsForm(r.settings);syncUserUI();} if(r.withdrawalControls)state.withdrawalControls=r.withdrawalControls; if(Array.isArray(r.deposits)){state.adminDeposits=r.deposits;renderAdminDeposits();} if(Array.isArray(r.withdrawals)){state.adminWithdrawals=r.withdrawals;renderAdminWithdrawals();} if(Array.isArray(r.users)){state.adminUsers=r.users;renderAdminUsersList(r.users);} document.getElementById("depApprovalCount").textContent=(state.adminDeposits||[]).filter(d=>String(d.status).toLowerCase()==="pending").length; document.getElementById("wdrApprovalCount").textContent=(state.adminWithdrawals||[]).filter(w=>String(w.status).toLowerCase()==="pending").length; }
     function renderAdminUsersList(list) { document.getElementById("adminUsersResultList").innerHTML=list.length?list.map(u=>'<div class="user-detail-card"><div class="udc-head"><div><div class="udc-name">'+escapeHtml(u.name)+'</div><div class="udc-sub">+91 '+escapeHtml(u.mobile)+'</div></div><span class="tenure-badge">'+escapeHtml(u.referralCode)+'</span></div><div class="udc-grid"><div class="udc-metric"><span>Available</span><strong>'+fmtRs(u.availableBalance)+'</strong></div><div class="udc-metric"><span>Earning / Deposit</span><strong>'+fmtRs(u.interestWallet)+' / '+fmtRs(u.depositWallet)+'</strong></div><div class="udc-metric"><span>Total Dep / Wdr</span><strong>'+fmtRs(u.totalDeposit)+' / '+fmtRs(u.totalWithdrawal)+'</strong></div><div class="udc-metric"><span>Coins</span><strong>'+(u.availableCoins||0)+' / '+(u.convertedCoins||0)+'</strong></div></div></div>').join(""):'<div class="empty-state">No users found.</div>'; }
     async function searchAdminUsers(e) { e.preventDefault(); const btn=document.getElementById("btnAdminSearch"); setBtnLoading(btn,true,""); try { const r=await apiCall({ action:"searchUsers", adminToken:state.adminToken, query:document.getElementById("adminUserSearchInput").value.trim() }); if(r.success)renderAdminUsersList(r.users||[]); } finally { setBtnLoading(btn,false); } }
 
     function confirmAdminAction(title, rows, decision, onConfirm) { showModal({ type: "info", title: title, rows: rows, note: decision === "APPROVED" ? "Approving will update the wallet and send a push alert." : "Rejecting will decline this request.", buttons: [{ label: "Cancel", className: "btn-outline" }, { label: decision === "APPROVED" ? "Confirm Approve" : "Confirm Reject", className: "btn-primary", onClick: onConfirm }] }); }
     function renderAdminDeposits() { const box=document.getElementById("adminDepositRequestsList"), list=state.adminDeposits||[]; box.innerHTML=list.length?list.map(d=>{ const isP=String(d.status).toLowerCase()==="pending", refVal=d.displayRef||d.utr||d.referenceNumber||d.transactionId||"-", userId=d.userId||d.mobile||"-", dt=d.dateTime||d.createdAt||"-", stL=String(d.status||"").toLowerCase(), stCls=(stL==="completed"||stL==="approved")?"st-approved":((stL==="rejected"||stL==="failed")?"st-rejected":(stL==="unverified"?"st-unverified":"st-pending")); return '<div class="wdr-admin-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><b>'+escapeHtml(d.userName||"User")+' • '+escapeHtml(userId)+'</b><span class="status-badge '+stCls+'">'+escapeHtml(getStatusLabel(d.status))+'</span></div><div style="font-size:17px;font-weight:800;color:#0f172a;margin:6px 0;">'+fmtRs(d.amount)+'</div><div class="tx-meta" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span>UTR: <b>'+escapeHtml(refVal)+'</b></span>'+(refVal!=="-"?('<button type="button" class="copy-id-btn" onclick="copyFieldValue(\'UTR\',\''+escapeHtml(refVal)+'\')"><i class="fas fa-copy"></i> Copy</button>'):'')+'</div><div class="tx-meta">'+escapeHtml(dt)+'</div>'+(isP?('<div class="wdr-admin-actions"><button class="btn-sm btn-approve" onclick="confirmAdminAction(\'Confirm Deposit Approve\',[{label:\'User\',value:\''+escapeHtml(d.userName||"User")+' • '+escapeHtml(userId)+'\'},{label:\'Amount\',value:\''+fmtRs(d.amount)+'\'},{label:\'UTR\',value:\''+escapeHtml(refVal)+'\'}],\'APPROVED\',()=>processDeposit(\''+escapeHtml(d.depositId)+'\',\'APPROVED\'))">Approve</button><button class="btn-sm btn-reject" onclick="confirmAdminAction(\'Confirm Deposit Reject\',[{label:\'User\',value:\''+escapeHtml(d.userName||"User")+' • '+escapeHtml(userId)+'\'},{label:\'Amount\',value:\''+fmtRs(d.amount)+'\'}],\'REJECTED\',()=>processDeposit(\''+escapeHtml(d.depositId)+'\',\'REJECTED\'))">Reject</button></div>'):'')+'</div>'; }).join(""):'<div class="empty-state">No deposit requests.</div>'; }
-    async function processDeposit(id,dec) { showActionLoader("Processing..."); try { const r=await apiCall({ action:"processDepositRequest", adminToken:state.adminToken, depositId:id, decision:dec }); if(r.success){state.adminDeposits=r.deposits||[];renderAdminDeposits();showModal({type:"ok",title:"Updated",note:escapeHtml(r.message)});} } finally { hideActionLoader(); } }
+    async function processDeposit(id,dec) { showActionLoader("Processing…"); try { const r=await apiCall({ action:"processDepositRequest", adminToken:state.adminToken, depositId:id, decision:dec }); if(r.success){state.adminDeposits=r.deposits||[];renderAdminDeposits();showModal({type:"ok",title:"Updated",note:escapeHtml(r.message)});} } finally { hideActionLoader(); } }
     function renderAdminWithdrawals() { const box=document.getElementById("adminWithdrawalsList"), list=state.adminWithdrawals||[]; box.innerHTML=list.length?list.map(w=>{ const isP=String(w.status).toLowerCase()==="pending", userId=w.userId||w.mobile||"-", txId=w.transactionId||"-", stL=String(w.status||"").toLowerCase(), stCls=(stL==="completed"||stL==="approved")?"st-approved":((stL==="rejected"||stL==="failed")?"st-rejected":(stL==="unverified"?"st-unverified":"st-pending")); return '<div class="wdr-admin-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><b>'+escapeHtml(w.userName||"User")+' • '+escapeHtml(userId)+'</b><span class="status-badge '+stCls+'">'+escapeHtml(getStatusLabel(w.status))+'</span></div><div style="font-size:17px;font-weight:800;color:#0f172a;margin:6px 0;">'+fmtRs(w.amount)+'</div><div class="tx-meta" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span>Txn ID: <b>'+escapeHtml(txId)+'</b></span>'+(txId!=="-"?('<button type="button" class="copy-id-btn" onclick="copyFieldValue(\'Txn ID\',\''+escapeHtml(txId)+'\')"><i class="fas fa-copy"></i> Copy</button>'):'')+'</div><div class="tx-meta">'+(w.dateTime||"-")+' • '+(w.walletSource||"")+' • Net: '+fmtRs(w.netAmount)+'</div>'+(isP?('<div class="wdr-admin-actions"><button class="btn-sm btn-approve" onclick="confirmAdminAction(\'Confirm Withdrawal Approve\',[{label:\'User\',value:\''+escapeHtml(w.userName||"User")+' • '+escapeHtml(userId)+'\'},{label:\'Amount\',value:\''+fmtRs(w.amount)+'\'},{label:\'Net\',value:\''+fmtRs(w.netAmount)+'\'}],\'APPROVED\',()=>processWithdrawal(\''+escapeHtml(txId)+'\',\'APPROVED\'))">Approve</button><button class="btn-sm btn-reject" onclick="confirmAdminAction(\'Confirm Withdrawal Reject\',[{label:\'User\',value:\''+escapeHtml(w.userName||"User")+' • '+escapeHtml(userId)+'\'},{label:\'Amount\',value:\''+fmtRs(w.amount)+'\'}],\'REJECTED\',()=>processWithdrawal(\''+escapeHtml(txId)+'\',\'REJECTED\'))">Reject</button></div>'):'')+'</div>'; }).join(""):'<div class="empty-state">No withdrawals.</div>'; }
-    async function processWithdrawal(id,dec) { showActionLoader("Processing..."); try { const r=await apiCall({ action:"processWithdrawal", adminToken:state.adminToken, transactionId:id, decision:dec }); if(r.success){state.adminWithdrawals=r.withdrawals||[];renderAdminWithdrawals();showModal({type:"ok",title:"Updated",note:escapeHtml(r.message)});} } finally { hideActionLoader(); } }
+    async function processWithdrawal(id,dec) { showActionLoader("Processing…"); try { const r=await apiCall({ action:"processWithdrawal", adminToken:state.adminToken, transactionId:id, decision:dec }); if(r.success){state.adminWithdrawals=r.withdrawals||[];renderAdminWithdrawals();showModal({type:"ok",title:"Updated",note:escapeHtml(r.message)});} } finally { hideActionLoader(); } }
 
-    function renderInterestWithdrawToggleUI_() { const on = state.settings.interestWithdrawEnabled !== false; const btn = document.getElementById("btnInterestWithdrawToggle"); if (btn) { btn.textContent = on ? "ON" : "OFF"; btn.className = "admin-toggle-btn " + (on ? "on" : "off"); } }
-    function toggleInterestWithdrawSetting() { state.settings.interestWithdrawEnabled = !(state.settings.interestWithdrawEnabled !== false); renderInterestWithdrawToggleUI_(); }
+    function renderInterestWithdrawToggleUI_() { const on = state.settings?.interestWithdrawEnabled !== false; const btn = document.getElementById("btnInterestWithdrawToggle"); if (btn) { btn.textContent = on ? "ON" : "OFF"; btn.className = "admin-toggle-btn " + (on ? "on" : "off"); } }
+    function toggleInterestWithdrawSetting() { if (!state.settings) return; state.settings.interestWithdrawEnabled = !(state.settings.interestWithdrawEnabled !== false); renderInterestWithdrawToggleUI_(); }
     function setDepositWithdrawModeSetting(mode) {
+      if (!state.settings) state.settings = {};
       const m = ["ON","OFF","AUTO"].includes(String(mode).toUpperCase()) ? String(mode).toUpperCase() : "AUTO";
       state.settings.depositWithdrawMode = m;
       document.getElementById("btnDepModeON")?.classList.toggle("active", m === "ON");
@@ -1472,13 +1583,13 @@
     }
     function onDepositIntervalChange() {
       const sel = document.getElementById("setDepositWithdrawInterval");
-      if (sel) state.settings.depositWithdrawIntervalMonths = Number(sel.value) || 1;
+      if (sel && state.settings) state.settings.depositWithdrawIntervalMonths = Number(sel.value) || 1;
       updateDepositCycleNote();
     }
     function updateDepositCycleNote() {
-      const m = String(state.settings.depositWithdrawMode || "AUTO").toUpperCase();
-      const months = Number(document.getElementById("setDepositWithdrawInterval")?.value || state.settings.depositWithdrawIntervalMonths || 1);
-      const openDays = Math.max(1, Math.min(30, Number(document.getElementById("setDepositWithdrawOpenDays")?.value || state.settings.depositWithdrawOpenDays || 2)));
+      const m = String(state.settings?.depositWithdrawMode || "AUTO").toUpperCase();
+      const months = Number(document.getElementById("setDepositWithdrawInterval")?.value || state.settings?.depositWithdrawIntervalMonths || 1);
+      const openDays = Math.max(1, Math.min(30, Number(document.getElementById("setDepositWithdrawOpenDays")?.value || state.settings?.depositWithdrawOpenDays || 2)));
       const note = document.getElementById("depositWithdrawCycleNote");
       if (note) note.textContent = m === "AUTO" ? ("AUTO • " + months + "M lock, " + openDays + "d open") : ("Manual " + m);
     }
@@ -1486,36 +1597,36 @@
     function fillAdminSettingsForm(s) {
       document.getElementById("setAdminUpiId").value=s.adminUpiId||"";
       document.getElementById("setInterestPayoutMode").value=String(s.interestPayoutMode||"WEEKLY").toUpperCase()==="MONTHLY"?"MONTHLY":"WEEKLY";
-      document.getElementById("setMonthlyInterest").value=s.monthlyInterestPercent??10;
-      document.getElementById("setMinDeposit").value=s.minDepositAmount??100;
-      document.getElementById("setMinWithdrawInterest").value=s.minWithdrawInterest??1;
-      document.getElementById("setMaxWithdrawInterest").value=s.maxWithdrawInterest??50000;
-      document.getElementById("setWithdrawCharge").value=s.withdrawChargePercent??5;
-      state.settings.interestWithdrawEnabled = s.interestWithdrawEnabled !== false;
+      document.getElementById("setMonthlyInterest").value=s.monthlyInterestPercent ?? 0;
+      document.getElementById("setMinDeposit").value=s.minDepositAmount ?? 100;
+      document.getElementById("setMinWithdrawInterest").value=s.minWithdrawInterest ?? 1;
+      document.getElementById("setMaxWithdrawInterest").value=s.maxWithdrawInterest ?? 50000;
+      document.getElementById("setWithdrawCharge").value=s.withdrawChargePercent ?? 0;
+      if (state.settings) state.settings.interestWithdrawEnabled = s.interestWithdrawEnabled !== false;
       renderInterestWithdrawToggleUI_();
       const depMode = ["ON","OFF","AUTO"].includes(String(s.depositWithdrawMode||"").toUpperCase()) ? String(s.depositWithdrawMode).toUpperCase() : "AUTO";
       const validMonths = [1,2,3,5,6,12].includes(Number(s.depositWithdrawIntervalMonths)) ? Number(s.depositWithdrawIntervalMonths) : 1;
       const openDays = Math.max(1, Math.min(30, Number(s.depositWithdrawOpenDays) || 2));
       const intSel = document.getElementById("setDepositWithdrawInterval");
       if (intSel) intSel.value = String(validMonths);
-      state.settings.depositWithdrawIntervalMonths = validMonths;
+      if (state.settings) state.settings.depositWithdrawIntervalMonths = validMonths;
       document.getElementById("setDepositWithdrawOpenDays").value = String(openDays);
       setDepositWithdrawModeSetting(depMode);
-      document.getElementById("setReferralCoins").value=s.referralCoins??50;
-      document.getElementById("setMinCoinsConvert").value=s.minCoinsConvert??10;
-      document.getElementById("setCoinsPerRupee").value=s.coinsPerRupee??10;
+      document.getElementById("setReferralCoins").value=s.referralCoins ?? 0;
+      document.getElementById("setMinCoinsConvert").value=s.minCoinsConvert ?? 10;
+      document.getElementById("setCoinsPerRupee").value=s.coinsPerRupee ?? 10;
       document.getElementById("setAdminUserId").value=s.adminUserId||"";
       document.getElementById("setAdminPassword").value=s.adminPassword||"";
       const btn=document.getElementById("btnScratchNotifyToggle"), on=s.scratchCardNotify!==false;
       btn.textContent=on?"ON":"OFF"; btn.className="admin-toggle-btn "+(on?"on":"off");
     }
-    function toggleScratchNotifySetting() { const n=!(state.settings.scratchCardNotify!==false); state.settings.scratchCardNotify=n; const btn=document.getElementById("btnScratchNotifyToggle"); btn.textContent=n?"ON":"OFF"; btn.className="admin-toggle-btn "+(n?"on":"off"); }
+    function toggleScratchNotifySetting() { if (!state.settings) return; const n=!(state.settings.scratchCardNotify!==false); state.settings.scratchCardNotify=n; const btn=document.getElementById("btnScratchNotifyToggle"); btn.textContent=n?"ON":"OFF"; btn.className="admin-toggle-btn "+(n?"on":"off"); }
     async function saveAdminSettings(e) {
-      e.preventDefault(); const btn=document.getElementById("btnSaveSettings"); setBtnLoading(btn,true,"Saving..."); showActionLoader("Saving...");
+      e.preventDefault(); const btn=document.getElementById("btnSaveSettings"); setBtnLoading(btn,true,"Saving…"); showActionLoader("Saving…");
       try {
         const months = Number(document.getElementById("setDepositWithdrawInterval").value || 1);
         const openDays = Math.max(1, Math.min(30, Number(document.getElementById("setDepositWithdrawOpenDays").value || 2)));
-        const depMode = String(state.settings.depositWithdrawMode || "AUTO").toUpperCase();
+        const depMode = String(state.settings?.depositWithdrawMode || "AUTO").toUpperCase();
         const r=await apiCall({
           action:"updateSettings", adminToken:state.adminToken,
           adminUpiId:document.getElementById("setAdminUpiId").value.trim(),
@@ -1525,25 +1636,25 @@
           minWithdrawInterest:Number(document.getElementById("setMinWithdrawInterest").value),
           maxWithdrawInterest:Number(document.getElementById("setMaxWithdrawInterest").value),
           withdrawChargePercent:Number(document.getElementById("setWithdrawCharge").value),
-          interestWithdrawEnabled:(state.settings.interestWithdrawEnabled!==false)?"ON":"OFF",
+          interestWithdrawEnabled:(state.settings?.interestWithdrawEnabled!==false)?"ON":"OFF",
           depositWithdrawMode:depMode, depositWithdrawIntervalMonths:months, depositWithdrawOpenDays:openDays,
           referralCoins:Number(document.getElementById("setReferralCoins").value),
           minCoinsConvert:Number(document.getElementById("setMinCoinsConvert").value),
           coinsPerRupee:Number(document.getElementById("setCoinsPerRupee").value),
-          scratchCardNotify:(state.settings.scratchCardNotify!==false)?"ON":"OFF",
+          scratchCardNotify:(state.settings?.scratchCardNotify!==false)?"ON":"OFF",
           adminUserId:document.getElementById("setAdminUserId").value.trim(),
           adminPassword:document.getElementById("setAdminPassword").value.trim()
         });
         const st=document.getElementById("settingsStatus"); st.style.display="block"; st.className=r.success?"success":"error"; st.textContent=r.message||"";
-        if(r.settings){state.settings=Object.assign({},state.settings,r.settings);fillAdminSettingsForm(state.settings);syncUserUI();}
-        if(r.withdrawalControls){state.withdrawalControls=r.withdrawalControls;renderWithdrawWalletsUI();}
+        if(r.settings){state.settings=Object.assign({},state.settings||{},r.settings);fillAdminSettingsForm(state.settings);syncUserUI();}
+        if(r.withdrawalControls){state.withdrawalControls=r.withdrawalControls;renderWithdrawWalletsUI();updateWithdrawPreview();}
       } finally { hideActionLoader(); setBtnLoading(btn,false); }
     }
     function openNotifPopup() { document.getElementById("notifModal").classList.add("active"); pushNavHistoryState("modal", "notifModal"); }
     function closeNotifPopup() { document.getElementById("notifModal").classList.remove("active"); }
-    async function sendMessage(e) { e.preventDefault(); if(notifSending)return; notifSending=true; const btn=document.getElementById("sendBtn"); setBtnLoading(btn,true,"Sending..."); try { const r=await apiCall({ action:"sendNotification", adminToken:state.adminToken, title:document.getElementById("title").value.trim(), message:document.getElementById("message").value.trim() }); if(r.success){closeNotifPopup();updateStatsUI(r);showToastBanner("Sent",r.message);} } finally { notifSending=false; setBtnLoading(btn,false); } }
-    async function triggerScratchCardAlertFromAdmin() { const btn=document.getElementById("btnSendScratchAlert"); setBtnLoading(btn,true,"Sending..."); try { const r=await apiCall({ action:"sendScratchCardNotification", adminToken:state.adminToken }); showToastBanner("Scratch Alert",r.message||"Done"); } finally { setBtnLoading(btn,false); } }
-    async function triggerInterestRunFromAdmin() { const btn=document.getElementById("btnRunInterestNow"); setBtnLoading(btn,true,"Crediting..."); try { const r=await apiCall({ action:"runDepositInterest", adminToken:state.adminToken }); showToastBanner("Interest Credited","Users: "+(r.creditedUsers||0)+" • ₹"+Number(r.totalInterestCredited||0).toFixed(2)); } finally { setBtnLoading(btn,false); } }
+    async function sendMessage(e) { e.preventDefault(); if(notifSending)return; notifSending=true; const btn=document.getElementById("sendBtn"); setBtnLoading(btn,true,"Sending…"); try { const r=await apiCall({ action:"sendNotification", adminToken:state.adminToken, title:document.getElementById("title").value.trim(), message:document.getElementById("message").value.trim() }); if(r.success){closeNotifPopup();updateStatsUI(r);showToastBanner("Sent",r.message);} } finally { notifSending=false; setBtnLoading(btn,false); } }
+    async function triggerScratchCardAlertFromAdmin() { const btn=document.getElementById("btnSendScratchAlert"); setBtnLoading(btn,true,"Sending…"); try { const r=await apiCall({ action:"sendScratchCardNotification", adminToken:state.adminToken }); showToastBanner("Scratch Alert",r.message||"Done"); } finally { setBtnLoading(btn,false); } }
+    async function triggerInterestRunFromAdmin() { const btn=document.getElementById("btnRunInterestNow"); setBtnLoading(btn,true,"Crediting…"); try { const r=await apiCall({ action:"runDepositInterest", adminToken:state.adminToken }); showToastBanner("Interest Credited","Users: "+(r.creditedUsers||0)+" • ₹"+Number(r.totalInterestCredited||0).toFixed(2)); } finally { setBtnLoading(btn,false); } }
   </script>
 </body>
 </html>
