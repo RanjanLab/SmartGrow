@@ -47,6 +47,12 @@
       OneSignal.Notifications?.addEventListener?.("foregroundWillDisplay", function(event) {
         try {
           const n = event?.notification; if (!n) return;
+          const audience = String(n.additionalData?.audience || "").toLowerCase();
+          const targetMob = String(n.additionalData?.mobile || "").replace(/\D/g, "").slice(-10);
+          const curMob = String(window.state?.session?.mobile || "").replace(/\D/g, "").slice(-10);
+          const isAdminLoggedIn = !!window.state?.adminToken;
+          if (audience === "admin" && !isAdminLoggedIn) return;
+          if (audience === "user" && targetMob && curMob && targetMob !== curMob) return;
           const tag = String(n.additionalData?.notifType || n.additionalData?.alertType || "onesignal_fg");
           const key = String(n.notificationId || (n.title + "|" + n.body + "|" + tag));
           if (typeof handleBackendNotificationAlert === "function") handleBackendNotificationAlert(n.title || "SmartGrow", n.body || "", tag, key);
@@ -879,7 +885,7 @@
   <div class="modal-backdrop" id="customModal"><div class="modal-box"><div class="modal-icon info" id="modalIcon"><i class="fas fa-info"></i></div><div class="modal-title" id="modalTitle">Alert</div><div class="modal-body" id="modalBody"></div><div class="modal-actions" id="modalActions"><button class="btn-primary" onclick="closeModal()">OK</button></div></div></div>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxYdE_zZclTWvhXRwGTfgNAnivyC0dopxNsoi68kHEeoSfh5pLDCi0UuRyCL5JJvarJSw/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz6Qr-sCx5H2a2Iq0LXN-uWyg94646aYqtKsB8YZaePSOXqRDM4DLba2QOqmmmKPCTqVA/exec";
     const SITE_URL = "https://ranjanlab.github.io/SmartGrow/";
     const PAYMENT_MERCHANT_NAME = "SmartGrow";
     const GOOGLE_CLIENT_ID = "897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com";
@@ -900,6 +906,7 @@
       bankMasked: true, currentAuthStep: "auth-step-mobile", authHistory: ["auth-step-mobile"],
       currentSection: "dashboard", prevSection: "dashboard", appHistory: ["dashboard"], appVisible: false
     };
+    window.state = state;
 
     function escapeHtml(s) { return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
     function fmtRs(n) { return "₹" + Number(n||0).toFixed(2); }
