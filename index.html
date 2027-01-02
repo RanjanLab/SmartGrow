@@ -848,7 +848,7 @@
             <div class="admin-box">
               <form id="adminSettingsForm" onsubmit="saveAdminSettings(event)">
                 <div class="form-group"><label for="setAdminUpiId">Admin UPI ID</label><input type="text" id="setAdminUpiId" required></div>
-                <div class="form-group"><label for="setInterestPayoutMode">Interest Cycle</label><select id="setInterestPayoutMode"><option value="WEEKLY">WEEKLY</option><option value="MONTHLY">MONTHLY</option></select></div>
+                <div class="form-group"><label for="setInterestPayoutMode">Interest Cycle</label><select id="setInterestPayoutMode"><option value="DAILY">DAILY</option><option value="WEEKLY">WEEKLY</option><option value="MONTHLY">MONTHLY</option></select></div>
                 <div class="form-group"><label for="setMonthlyInterest">Monthly Interest %</label><input type="number" id="setMonthlyInterest" min="0" step="any" required></div>
                 <div class="form-group"><label for="setMinDeposit">Min Deposit (₹)</label><input type="number" id="setMinDeposit" min="1" required></div>
                 <div class="form-group"><label for="setMinWithdrawInterest">Min Interest Withdraw (₹)</label><input type="number" id="setMinWithdrawInterest" min="1" required></div>
@@ -923,7 +923,7 @@
   <div class="modal-backdrop" id="customModal"><div class="modal-box"><div class="modal-icon info" id="modalIcon"><i class="fas fa-info"></i></div><div class="modal-title" id="modalTitle">Alert</div><div class="modal-body" id="modalBody"></div><div class="modal-actions" id="modalActions"><button class="btn-primary" onclick="closeModal()">OK</button></div></div></div>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwlTp7mnvPpXbkghJiTFK6yqZk-ZkwM_nZXaC-3aNaFZ41lDB-B_H0qb-iWxQH8ERblag/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxWXiqCiYVuwHAdbeVxyEmRFXPiKTF7I-P6q87t3EoiPrvcPZ6AnqREFq9ajasAfQtRvQ/exec";
     const SITE_URL = "https://ranjanlab.github.io/SmartGrow/";
     const PAYMENT_MERCHANT_NAME = "SmartGrow";
     const GOOGLE_CLIENT_ID = "897016653713-4ss203ndanfrb2uiomclcrit3hhhh0a7.apps.googleusercontent.com";
@@ -1560,7 +1560,7 @@
       if (tp === "DEPOSIT") return "Deposit";
       if (tp === "WITHDRAWAL") return "Withdrawal";
       if (tp === "COIN_CONVERT") return "Coins Converted";
-      if (tp === "WEEKLY_INTEREST" || tp === "MONTHLY_INTEREST") return "Interest";
+      if (tp === "DAILY_INTEREST" || tp === "WEEKLY_INTEREST" || tp === "MONTHLY_INTEREST") return "Interest";
       if (tp === "SCRATCH_COIN") return "Scratch Reward";
       if (tp === "REFERRAL_BONUS") return "Referral Bonus";
       return String(t.title || tp || "Transaction");
@@ -1570,7 +1570,7 @@
       let amtHtml = "";
       if (tp === "SCRATCH_COIN" || tp === "REFERRAL_BONUS") amtHtml = '<div class="tx-amt-coin">' + coinSvgHtml("") + ' ' + (Number(t.coinsChange) >= 0 ? "+" : "") + Number(t.coinsChange || 0) + ' Coins</div>';
       else if (tp === "COIN_CONVERT") amtHtml = '<div class="tx-amt-pos">+' + fmtRs(Math.abs(Number(t.amount || 0))) + '</div>';
-      else if (tp === "WEEKLY_INTEREST" || tp === "MONTHLY_INTEREST") amtHtml = '<div class="tx-amt-pos">+' + fmtRs(Math.abs(Number(t.amount || 0))) + '</div>';
+      else if (tp === "DAILY_INTEREST" || tp === "WEEKLY_INTEREST" || tp === "MONTHLY_INTEREST") amtHtml = '<div class="tx-amt-pos">+' + fmtRs(Math.abs(Number(t.amount || 0))) + '</div>';
       else if (tp === "WITHDRAWAL") amtHtml = '<div class="tx-amt-neg">-' + fmtRs(Math.abs(Number(t.amount || 0))) + '</div>';
       else amtHtml = '<div class="tx-amt-black">' + fmtRs(Math.abs(Number(t.amount || 0))) + '</div>';
       const wLabel = String(t.wallet || "").toLowerCase() === "interest wallet" ? "Earning Wallet" : (t.wallet || "");
@@ -1594,7 +1594,7 @@
     function openTxDetail(id) { state.selectedTransaction=(state.allTransactions||[]).find(t=>t.transactionId===id); navigateTo("transactionDetail"); }
     function getTransactionDetailMessage_(tp, stL) {
       const isSuccess = (stL === "completed" || stL === "complete" || stL === "approved");
-      const base = tp === "DEPOSIT" ? "Deposit" : (tp === "WITHDRAWAL" ? "Withdrawal" : (tp === "COIN_CONVERT" ? "Coins Converted" : ((tp === "WEEKLY_INTEREST" || tp === "MONTHLY_INTEREST") ? "Interest Credited" : (tp === "SCRATCH_COIN" || tp === "REFERRAL_BONUS") ? "Coins Credited" : "Transaction")));
+      const base = tp === "DEPOSIT" ? "Deposit" : (tp === "WITHDRAWAL" ? "Withdrawal" : (tp === "COIN_CONVERT" ? "Coins Converted" : ((tp === "DAILY_INTEREST" || tp === "WEEKLY_INTEREST" || tp === "MONTHLY_INTEREST") ? "Interest Credited" : (tp === "SCRATCH_COIN" || tp === "REFERRAL_BONUS") ? "Coins Credited" : "Transaction")));
       if (isSuccess) return base + " Successful";
       if (stL === "unverified") return base + " Unverified";
       if (stL === "rejected" || stL === "failed") return base + " Rejected";
@@ -1714,7 +1714,8 @@
 
     function fillAdminSettingsForm(s) {
       document.getElementById("setAdminUpiId").value=s.adminUpiId||"";
-      document.getElementById("setInterestPayoutMode").value=String(s.interestPayoutMode||"WEEKLY").toUpperCase()==="MONTHLY"?"MONTHLY":"WEEKLY";
+      const payoutMode = String(s.interestPayoutMode||"WEEKLY").toUpperCase();
+      document.getElementById("setInterestPayoutMode").value = ["DAILY","WEEKLY","MONTHLY"].includes(payoutMode) ? payoutMode : "WEEKLY";
       document.getElementById("setMonthlyInterest").value=s.monthlyInterestPercent ?? 0;
       document.getElementById("setMinDeposit").value=s.minDepositAmount ?? 100;
       document.getElementById("setMinWithdrawInterest").value=s.minWithdrawInterest ?? 1;
