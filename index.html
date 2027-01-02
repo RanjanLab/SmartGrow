@@ -21,8 +21,14 @@
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
-  <!-- Crash guard before SDK loads -->
+  <!-- Capture beforeinstallprompt as early as possible -->
   <script>
+    window.__sgDeferredInstall = null;
+    window.addEventListener("beforeinstallprompt", function(e) {
+      e.preventDefault();
+      window.__sgDeferredInstall = e;
+      if (typeof updateInstallButtonsVisibility === "function") updateInstallButtonsVisibility();
+    });
     window.addEventListener("error", function(e) {
       if (e && (e.message || "").toLowerCase().includes("onesignal")) {
         e.preventDefault && e.preventDefault();
@@ -92,9 +98,7 @@
       --sg-card-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
       --sg-header-h: calc(58px + env(safe-area-inset-top, 0px)); --sg-bnav-h: calc(64px + env(safe-area-inset-bottom, 0px));
     }
-    @supports (height: 100dvh) {
-      :root { --sg-vh: 100dvh; }
-    }
+    @supports (height: 100dvh) { :root { --sg-vh: 100dvh; } }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; scrollbar-width: none; -ms-overflow-style: none; }
     *::-webkit-scrollbar { display: none; width: 0; height: 0; }
     input, textarea, select { user-select: text; -webkit-user-select: text; }
@@ -522,7 +526,7 @@
       <div class="shimmer-hero-card">
         <div class="shimmer-box" style="width:140px;height:13px;margin-bottom:10px;"></div>
         <div class="tx-skel-row"><div class="tx-skel-left"><div class="shimmer-box tx-skel-line" style="width:65%;"></div><div class="shimmer-box tx-skel-line" style="width:40%;"></div></div><div class="shimmer-box tx-skel-line" style="width:60px;height:16px;"></div></div>
-        <div class="tx-skel-row"><div class="tx-skel-left"><div class="shimmer-box tx-skel-line" style="width:58%;"></div><div class="shimmer-box tx-skel-line" style="width:35%;"></div></div><div class="tx-skel-box tx-skel-line" style="width:60px;height:16px;"></div></div>
+        <div class="tx-skel-row"><div class="tx-skel-left"><div class="shimmer-box tx-skel-line" style="width:58%;"></div><div class="shimmer-box tx-skel-line" style="width:35%;"></div></div><div class="shimmer-box tx-skel-line" style="width:60px;height:16px;"></div></div>
       </div>
     </div>
     <div class="shimmer-bnav"><div class="shimmer-box" style="height:26px;"></div><div class="shimmer-box" style="height:26px;"></div><div class="shimmer-box" style="height:26px;"></div><div class="shimmer-box" style="height:26px;"></div></div>
@@ -926,7 +930,6 @@
 
     let toastTimer = null, toastRafId = null, adminPollTimer = null, userPollTimer = null, silentSyncInFlight = false, notifSending = false;
     const recentBackendNotifKeys = new Map();
-    let deferredInstallPrompt = null;
     let isHandlingPopstate = false;
 
     let state = {
@@ -1020,23 +1023,23 @@
     function updateInstallButtonsVisibility() { const inst = isStandaloneApp(); document.documentElement.classList.toggle("sg-installed", inst); document.querySelectorAll(".auth-download-btn,.header-install-btn").forEach(b=>b.classList.toggle("hidden",inst)); }
     async function triggerPwaInstall() {
       if (isStandaloneApp()) return;
-      if (deferredInstallPrompt) {
+      const promptEvt = window.__sgDeferredInstall;
+      if (promptEvt && typeof promptEvt.prompt === "function") {
+        window.__sgDeferredInstall = null;
         try {
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          if (choice?.outcome === "accepted") updateInstallButtonsVisibility();
+          promptEvt.prompt();
+          const choice = await promptEvt.userChoice;
+          if (choice && choice.outcome === "accepted") updateInstallButtonsVisibility();
         } catch (e) {}
-        deferredInstallPrompt = null;
         return;
       }
       if (isIosDevice_()) {
-        showModal({ type: "info", title: "Install on iPhone / iPad", note: "Safari me Share button (↑) tap karein aur phir 'Add to Home Screen' chunein." });
+        showModal({ type: "info", title: "Install on iPhone / iPad", note: "Safari me Share button (↑) tap karein aur 'Add to Home Screen' chunein." });
         return;
       }
-      showModal({ type: "info", title: "Install SmartGrow", note: "Chrome menu (⋮) me jaakar 'Install app' ya 'Add to Home screen' tap karein." });
+      showModal({ type: "info", title: "Install SmartGrow", note: "Chrome menu (⋮) me jaakar 'Install app' tap karein. Agar 'This app cannot be installed' aaye to manifest.json me 192x192 & 512x512 PNG icons check karein." });
     }
-    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; updateInstallButtonsVisibility(); });
-    window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; updateInstallButtonsVisibility(); showToastBanner("SmartGrow Installed", "App home screen par add ho gaya hai."); });
+    window.addEventListener("appinstalled", () => { window.__sgDeferredInstall = null; updateInstallButtonsVisibility(); showToastBanner("SmartGrow Installed", "App home screen par install ho gaya hai."); });
 
     function makeBrandIconDataUrl_(size) {
       try {
