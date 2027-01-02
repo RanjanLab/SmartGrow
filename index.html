@@ -239,7 +239,8 @@
       gap: 14px;
       background: linear-gradient(180deg, var(--sg-primary-dark) 0%, var(--sg-primary-dark) 82px, var(--sg-bg) 82px, var(--sg-bg) 100%);
     }
-    #depositAmountPage.section.active, #paymentPage.section.active { display: flex; flex-direction: column; overflow-y: auto; padding-top: 4px; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+    #depositAmountPage.section.active, #paymentPage.section.active { display: flex; flex-direction: column; overflow-y: auto; padding-top: 0; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+    #paymentPage .page-bar, #depositAmountPage .page-bar { padding: 0 0 8px; margin-bottom: 8px; }
     #transactions.section.active { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 14px; }
     #transactions .page-bar { position: relative; z-index: 4; background: transparent; padding: 4px 0 8px; margin-bottom: 0; flex-shrink: 0; }
     .tx-search-sticky { position: relative; z-index: 5; background: transparent; padding: 4px 0 12px; flex-shrink: 0; }
@@ -304,12 +305,12 @@
     .qr-pay-amount { font-size: 34px; font-weight: 800; color: #0f172a; line-height: 1.1; letter-spacing: -0.5px; }
     .qr-frame { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 204px; height: 204px; padding: 10px; background: #fff; border: 1px solid var(--sg-border); border-radius: 14px; margin: 0 auto 12px; box-shadow: var(--sg-card-shadow); }
     .qr-frame img { width: 182px; height: 182px; display: none; object-fit: contain; }
-    .qr-upi-text { font-size: 14.5px; font-weight: 800; margin-bottom: 12px; overflow-wrap: anywhere; color: #0f172a; }
-    .qr-action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .qr-action-btn { background: #fff; color: var(--sg-primary-dark); border: 1px solid var(--sg-border); border-radius: 11px; padding: 10px 12px; font-size: 13.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-shadow: var(--sg-card-shadow); }
+    .qr-upi-row { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; max-width: 100%; }
+    .qr-upi-text { font-size: 15px; font-weight: 800; overflow-wrap: anywhere; color: #0f172a; }
+    .qr-upi-copy-btn { width: 32px; height: 32px; border-radius: 9px; border: 1px solid #bfdbfe; background: var(--sg-blue-tint); color: var(--sg-primary-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; flex-shrink: 0; }
+    .qr-action-row { display: flex; justify-content: center; margin-bottom: 10px; }
+    .qr-action-btn { min-width: 180px; background: #fff; color: var(--sg-primary-dark); border: 1px solid var(--sg-border); border-radius: 11px; padding: 11px 18px; font-size: 14px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; box-shadow: var(--sg-card-shadow); }
     .qr-loader { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--sg-muted); font-size: 12.5px; font-weight: 700; }
-    .upi-apps-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-    .upi-app-pill { font-size: 11.5px; font-weight: 700; color: var(--sg-primary-dark); background: var(--sg-blue-tint); padding: 4px 10px; border-radius: 20px; }
     .qr-helper-note { font-size: 13px; color: var(--sg-muted); font-weight: 600; margin-top: 4px; line-height: 1.35; }
     .utr-form-card { background: var(--sg-surface); border: 1px solid var(--sg-border); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: var(--sg-card-shadow); }
     .utr-input-wrap { position: relative; display: flex; align-items: center; }
@@ -697,9 +698,11 @@
             <div class="qr-pay-amount" id="payQrAmount">…</div>
           </div>
           <div class="qr-frame"><div class="qr-loader" id="payQrLoader"><div class="nav-spinner"></div><span>Generating QR...</span></div><img id="payQrImage" src="" alt="UPI QR Code" crossorigin="anonymous"></div>
-          <div class="qr-upi-text" id="payUpiIdText">Please wait…</div>
-          <div class="qr-action-row"><button type="button" class="qr-action-btn" onclick="copyPaymentUpi()"><i class="fas fa-copy"></i> Copy UPI ID</button><button type="button" class="qr-action-btn" id="btnSharePaymentQr" onclick="sharePaymentQrSilently()"><i class="fas fa-share-nodes"></i> Share QR</button></div>
-          <div class="upi-apps-strip"><span class="upi-app-pill">PhonePe</span><span class="upi-app-pill">Google Pay</span><span class="upi-app-pill">Paytm</span><span class="upi-app-pill">BHIM UPI</span></div>
+          <div class="qr-upi-row">
+            <span class="qr-upi-text" id="payUpiIdText">Please wait…</span>
+            <button type="button" class="qr-upi-copy-btn" onclick="copyPaymentUpi()" title="Copy UPI ID" aria-label="Copy UPI ID"><i class="fas fa-copy"></i></button>
+          </div>
+          <div class="qr-action-row"><button type="button" class="qr-action-btn" id="btnSharePaymentQr" onclick="sharePaymentQrSilently()"><i class="fas fa-share-nodes"></i> Pay</button></div>
           <p class="qr-helper-note">Enter any one available: UTR, Reference Number, or Transaction ID.</p>
         </div>
         <div class="utr-form-card">
