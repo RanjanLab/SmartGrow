@@ -17,42 +17,69 @@
   <link id="sgFaviconIcon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230b2768'/%3E%3Cstop offset='52%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%2315803d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='176' fill='none' stroke='%23facc15' stroke-width='22'/%3E%3Cpath d='M178 168h156M178 228h156M248 168c58 0 58 106-70 106l96 74' fill='none' stroke='%23ffffff' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link id="sgAppleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230b2768'/%3E%3Cstop offset='52%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%2315803d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23bg)'/%3E%3Ccircle cx='256' cy='256' r='176' fill='none' stroke='%23facc15' stroke-width='22'/%3E%3Cpath d='M178 168h156M178 228h156M248 168c58 0 58 106-70 106l96 74' fill='none' stroke='%23ffffff' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 
+  <!-- Crash guard before SDK loads -->
+  <script>
+    window.addEventListener("error", function(e) {
+      if (e && (e.message || "").toLowerCase().includes("onesignal")) {
+        e.preventDefault && e.preventDefault();
+      }
+    });
+    window.addEventListener("unhandledrejection", function(e) {
+      var msg = String(e && e.reason && (e.reason.message || e.reason) || "").toLowerCase();
+      if (msg.includes("onesignal") || msg.includes("push") || msg.includes("serviceworker")) {
+        e.preventDefault && e.preventDefault();
+      }
+    });
+  </script>
+
   <!-- ONESIGNAL SDK INTEGRATION (SERVER PUSH ONLY) -->
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" async defer></script>
   <script>
     window.sgOneSignalId = "";
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.init({
-        appId: "d17a0b69-d2c9-4575-aff8-db59cf9a8110",
-        serviceWorkerParam: { scope: "/SmartGrow/" },
-        serviceWorkerPath: "/SmartGrow/OneSignalSDKWorker.js",
-        allowLocalhostAsSecureOrigin: true,
-        promptOptions: { slidedown: { prompts: [{ type: "push", autoPrompt: true, text: { actionMessage: "Subscribe to receive SmartGrow alerts!", acceptButton: "Allow", cancelButton: "Cancel" }, delay: { pageViews: 1, timeDelay: 0 } }] } }
-      });
-      function captureAndSyncPushId() {
+      try {
+        if (!OneSignal || typeof OneSignal.init !== "function") return;
+        await OneSignal.init({
+          appId: "d17a0b69-d2c9-4575-aff8-db59cf9a8110",
+          serviceWorkerParam: { scope: "/SmartGrow/" },
+          serviceWorkerPath: "/SmartGrow/OneSignalSDKWorker.js",
+          allowLocalhostAsSecureOrigin: true,
+          promptOptions: { slidedown: { prompts: [{ type: "push", autoPrompt: false, text: { actionMessage: "Subscribe to receive SmartGrow alerts!", acceptButton: "Allow", cancelButton: "Cancel" }, delay: { pageViews: 1, timeDelay: 0 } }] } }
+        });
+        function captureAndSyncPushId() {
+          try {
+            const id = (OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.id || "").trim();
+            if (id && id !== "null" && id !== "undefined" && id.length >= 8) {
+              window.sgOneSignalId = id;
+              if (typeof syncPushIdToBackend === "function") syncPushIdToBackend(id);
+            }
+          } catch (e) {}
+        }
+        captureAndSyncPushId();
+        try { OneSignal.User && OneSignal.User.PushSubscription && OneSignal.User.PushSubscription.addEventListener && OneSignal.User.PushSubscription.addEventListener("change", captureAndSyncPushId); } catch (e) {}
         try {
-          const id = (OneSignal.User?.PushSubscription?.id || "").trim();
-          if (id && id !== "null" && id !== "undefined" && id.length >= 8) {
-            window.sgOneSignalId = id;
-            if (typeof syncPushIdToBackend === "function") syncPushIdToBackend(id);
-          }
+          OneSignal.Notifications && OneSignal.Notifications.addEventListener && OneSignal.Notifications.addEventListener("foregroundWillDisplay", function(event) {
+            try {
+              const n = event && event.notification; if (!n) return;
+              const tag = String((n.additionalData && n.additionalData.notifType) || "onesignal_fg");
+              const key = String(n.notificationId || (n.title + "|" + n.body + "|" + tag));
+              if (typeof handleBackendNotificationAlert === "function") handleBackendNotificationAlert(n.title || "SmartGrow", n.body || "", tag, key);
+            } catch (e) {}
+          });
         } catch (e) {}
-      }
-      captureAndSyncPushId();
-      OneSignal.User?.PushSubscription?.addEventListener?.("change", captureAndSyncPushId);
-      OneSignal.Notifications?.addEventListener?.("foregroundWillDisplay", function(event) {
-        try {
-          const n = event?.notification; if (!n) return;
-          const tag = String(n.additionalData?.notifType || "onesignal_fg");
-          const key = String(n.notificationId || (n.title + "|" + n.body + "|" + tag));
-          if (typeof handleBackendNotificationAlert === "function") handleBackendNotificationAlert(n.title || "SmartGrow", n.body || "", tag, key);
-        } catch (e) {}
-      });
-      if (!OneSignal.User?.PushSubscription?.optedIn) { try { await OneSignal.Slidedown.promptPush({ force: true }); } catch (e) {} }
+        setTimeout(async function() {
+          try {
+            if (OneSignal.User && OneSignal.User.PushSubscription && !OneSignal.User.PushSubscription.optedIn && OneSignal.Slidedown && OneSignal.Slidedown.promptPush) {
+              await OneSignal.Slidedown.promptPush();
+            }
+          } catch (e) {}
+        }, 2500);
+      } catch (e) {}
     });
   </script>
 
@@ -68,13 +95,17 @@
     @supports (height: 100dvh) {
       :root { --sg-vh: 100dvh; }
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Color Emoji", "Apple Color Emoji", sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; scrollbar-width: none; -ms-overflow-style: none; }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; scrollbar-width: none; -ms-overflow-style: none; }
     *::-webkit-scrollbar { display: none; width: 0; height: 0; }
     input, textarea, select { user-select: text; -webkit-user-select: text; }
     html, body { background: #ffffff; color: var(--sg-ink); width: 100%; min-height: var(--sg-vh); overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom, 0px); }
     body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: #ffffff; z-index: 9999; pointer-events: none; }
     .hidden { display: none !important; }
     .copy-id-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 7px; border: 1px solid #bfdbfe; background: var(--sg-blue-tint); color: var(--sg-primary-dark); font-size: 11px; font-weight: 800; cursor: pointer; }
+
+    .sg-coin-svg { width: 16px; height: 16px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+    .sg-coin-svg.lg { width: 22px; height: 22px; vertical-align: -4px; }
+    .sg-coin-svg.xl { width: 28px; height: 28px; vertical-align: -5px; }
 
     .sg-toast { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%) translateY(-160%); width: calc(100% - 24px); max-width: 520px; background: #fff; border: 1px solid var(--sg-border); border-left: 4px solid var(--sg-primary); border-radius: 14px; padding: 11px 12px 13px; z-index: 4200; transition: transform 0.24s ease; overflow: hidden; box-shadow: var(--sg-card-shadow); }
     .sg-toast.show { transform: translateX(-50%) translateY(0); }
@@ -169,10 +200,9 @@
     .header-title { font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
     .header-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
     .header-icon-btn { width: 32px; height: 32px; border-radius: 999px; background: rgba(255,255,255,0.18); border: none; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; cursor: pointer; flex-shrink: 0; }
-    .header-pill-btn { height: 32px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
+    .header-pill-btn { height: 32px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
     .header-coin-wrap { position: relative; display: inline-flex; order: 99; flex-shrink: 0; }
-    .header-coin-pill { background: #fff; border: none; color: var(--sg-primary-dark); gap: 4px; padding: 0 10px; min-width: 58px; justify-content: center; }
-    .header-coin-emoji { font-size: 14px; line-height: 1; display: inline-flex; align-items: center; flex-shrink: 0; }
+    .header-coin-pill { background: #fff; border: none; color: var(--sg-primary-dark); gap: 4px; padding: 0 10px; min-width: 60px; justify-content: center; }
     .header-coin-num { font-size: 12px; font-weight: 800; color: var(--sg-primary-dark); flex-shrink: 0; }
     .header-reward-count { position: absolute; top: -3px; right: -2px; width: 10px; height: 10px; border-radius: 999px; background: var(--sg-red); border: 2px solid #fff; display: none; }
     .header-reward-count.show { display: inline-block; }
@@ -181,8 +211,7 @@
       .header-inner { padding: 0 10px; gap: 6px; }
       .header-title { font-size: 15.5px; max-width: 118px; }
       .header-icon-btn { width: 30px; height: 30px; }
-      .header-coin-pill { padding: 0 8px; min-width: 52px; gap: 3px; }
-      .header-coin-emoji { font-size: 13.5px; }
+      .header-coin-pill { padding: 0 8px; min-width: 54px; gap: 3px; }
       .header-coin-num { font-size: 11px; }
     }
 
@@ -295,7 +324,7 @@
     .convert-status-note { margin-top: 6px; font-size: 12.5px; font-weight: 700; text-align: center; }
     .coins-info-modal-box { background: #fff; color: var(--sg-ink); width: 100%; max-width: 340px; border-radius: 16px; padding: 18px 16px; text-align: center; position: relative; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16); }
     .coins-info-close { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--sg-surface-alt); font-weight: 800; cursor: pointer; }
-    .coins-info-balance { font-size: 29px; font-weight: 800; color: var(--sg-primary); margin: 6px 0; }
+    .coins-info-balance { font-size: 29px; font-weight: 800; color: var(--sg-primary); margin: 6px 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .coins-info-summary { background: var(--sg-surface-alt); border-radius: 12px; padding: 9px 11px; margin: 10px 0 14px; font-size: 13px; text-align: left; }
     .coins-info-summary div { display: flex; justify-content: space-between; padding: 3px 0; }
     .lifetime-hero-card { background: linear-gradient(135deg,#16a34a,#15803d); color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 10px; text-align: center; box-shadow: var(--sg-card-shadow); }
@@ -309,7 +338,7 @@
     .st-icon-circle { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 19px; margin-bottom: 6px; }
     .scratch-tile.unscratched .st-icon-circle { background: rgba(255,255,255,0.22); color: #facc15; }
     .scratch-tile.scratched .st-icon-circle { background: var(--sg-green-tint); color: var(--sg-accent); }
-    .st-tile-title { font-size: 15px; font-weight: 800; }
+    .st-tile-title { font-size: 15px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
     .scratch-tile.scratched .st-tile-title { color: #166534; font-size: 17.5px; }
     .st-tile-pill { margin-top: 6px; font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 12px; }
     .scratch-tile.unscratched .st-tile-pill { background: #facc15; color: #0f172a; }
@@ -323,7 +352,7 @@
     .scratch-card-frame.vertical { position: relative; width: 240px; height: 300px; max-width: 100%; border-radius: 16px; overflow: hidden; background: radial-gradient(circle at top,#fff 0%,#f0fdf4 68%,#dcfce7 100%); border: 2px solid #facc15; display: flex; align-items: center; justify-content: center; }
     .scratch-prize { padding: 14px; text-align: center; }
     .scratch-prize .sp-badge { font-size: 11px; font-weight: 800; color: #166534; background: #fff; padding: 3px 10px; border-radius: 999px; }
-    .scratch-prize .sp-coins { font-size: 36px; font-weight: 800; color: var(--sg-primary-dark); margin: 10px 0 4px; }
+    .scratch-prize .sp-coins { font-size: 36px; font-weight: 800; color: var(--sg-primary-dark); margin: 10px 0 4px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .scratch-prize .sp-sub { font-size: 12.5px; font-weight: 700; color: #15803d; }
     #scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; z-index: 2; }
     .scratch-foil-cue { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; pointer-events: none; padding: 6px 12px; border-radius: 999px; background: rgba(15,23,42,0.85); color: #facc15; font-size: 12px; font-weight: 800; white-space: nowrap; }
@@ -374,7 +403,7 @@
     .tx-chev { font-size: 10.5px; color: #94a3b8; font-weight: 800; }
     .tx-amt-pos { font-size: 14px; font-weight: 800; color: var(--sg-accent); }
     .tx-amt-neg { font-size: 14px; font-weight: 800; color: var(--sg-red); }
-    .tx-amt-black, .tx-amt-coin { font-size: 14px; font-weight: 800; color: var(--sg-ink); }
+    .tx-amt-black, .tx-amt-coin { font-size: 14px; font-weight: 800; color: var(--sg-ink); display: inline-flex; align-items: center; gap: 4px; }
     .status-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 800; padding: 1px 6.5px; border-radius: 10px; }
     .st-completed, .st-approved, .st-scratched { background: var(--sg-green-tint); color: #166534; }
     .st-unverified { background: #eff6ff; color: #1d4ed8; }
@@ -493,7 +522,7 @@
       <div class="shimmer-hero-card">
         <div class="shimmer-box" style="width:140px;height:13px;margin-bottom:10px;"></div>
         <div class="tx-skel-row"><div class="tx-skel-left"><div class="shimmer-box tx-skel-line" style="width:65%;"></div><div class="shimmer-box tx-skel-line" style="width:40%;"></div></div><div class="shimmer-box tx-skel-line" style="width:60px;height:16px;"></div></div>
-        <div class="tx-skel-row"><div class="tx-skel-left"><div class="shimmer-box tx-skel-line" style="width:58%;"></div><div class="shimmer-box tx-skel-line" style="width:35%;"></div></div><div class="shimmer-box tx-skel-line" style="width:60px;height:16px;"></div></div>
+        <div class="tx-skel-row"><div class="tx-skel-left"><div class="shimmer-box tx-skel-line" style="width:58%;"></div><div class="shimmer-box tx-skel-line" style="width:35%;"></div></div><div class="tx-skel-box tx-skel-line" style="width:60px;height:16px;"></div></div>
       </div>
     </div>
     <div class="shimmer-bnav"><div class="shimmer-box" style="height:26px;"></div><div class="shimmer-box" style="height:26px;"></div><div class="shimmer-box" style="height:26px;"></div><div class="shimmer-box" style="height:26px;"></div></div>
@@ -586,7 +615,7 @@
           <button type="button" class="header-icon-btn header-install-btn" onclick="triggerPwaInstall()" title="Install App"><i class="fas fa-download"></i></button>
           <div class="header-coin-wrap">
             <span class="header-reward-count" id="headerRewardCount"></span>
-            <button type="button" class="header-pill-btn header-coin-pill" onclick="openRewardsPage()" title="Available Coins"><span class="header-coin-emoji" aria-hidden="true">🪙</span><span class="header-coin-num" id="headerCoinsCount">…</span></button>
+            <button type="button" class="header-pill-btn header-coin-pill" onclick="openRewardsPage()" title="Available Coins"><span class="sg-coin-mount" data-size=""></span><span class="header-coin-num" id="headerCoinsCount">…</span></button>
           </div>
         </div>
       </div>
@@ -678,7 +707,7 @@
       <div id="rewards" class="section">
         <div class="page-bar"><button class="back-btn" onclick="goBackApp()"><i class="fas fa-chevron-left"></i></button><h2>Coins Wallet</h2><div class="page-bar-actions"><button type="button" class="history-link-btn" onclick="openCoinHistoryPage()"><i class="fas fa-clock-rotate-left"></i> Coins History</button></div></div>
         <div class="coins-card" onclick="openCoinsInfoPopup()">
-          <div class="coins-top-row"><div><div class="c-lbl">Available Coins</div><div class="c-val"><span aria-hidden="true">🪙</span> <span id="rewardCoinsSummary">Please wait…</span></div></div><div class="coins-rate-pill" id="rewardRatePill">…</div></div>
+          <div class="coins-top-row"><div><div class="c-lbl">Available Coins</div><div class="c-val"><span class="sg-coin-mount" data-size="lg"></span> <span id="rewardCoinsSummary">Please wait…</span></div></div><div class="coins-rate-pill" id="rewardRatePill">…</div></div>
           <div class="coins-action-row" onclick="event.stopPropagation()"><button class="btn-convert" id="btnConvertCoins" onclick="convertCoinsToCash()"><i class="fas fa-wallet"></i> Get Cash</button><div class="lifetime-inline-pill"><span class="li-lbl">Lifetime</span> <span class="li-val" id="rewardLifetimeTotal">…</span></div></div>
           <div class="convert-progress-box"><div class="convert-progress-track"><div class="convert-progress-fill" id="convertProgressFill"></div></div><div class="convert-status-note" id="convertStatusNote">Please wait…</div></div>
         </div>
@@ -885,7 +914,7 @@
 
   <div class="action-loader-backdrop" id="actionLoaderBackdrop"><div class="action-loader-box"><div class="nav-spinner" style="width:24px;height:24px;"></div><span id="actionLoaderText">Please wait…</span></div></div>
   <div class="modal-backdrop" id="notifModal"><div class="modal-box"><button type="button" class="modal-close-x" onclick="closeNotifPopup()">&times;</button><div class="modal-title">Send Notification</div><form id="notifForm" onsubmit="sendMessage(event)"><div class="form-group"><label for="title">Title</label><input type="text" id="title" required></div><div class="form-group"><label for="message">Message</label><textarea id="message" rows="4" required></textarea></div><div class="modal-actions"><button type="button" class="btn-outline" onclick="closeNotifPopup()">Cancel</button><button type="submit" class="btn-send" id="sendBtn" style="flex:1;">Send</button></div></form></div></div>
-  <div class="modal-backdrop" id="coinsInfoModal"><div class="coins-info-modal-box"><button type="button" class="coins-info-close" onclick="closeCoinsInfoPopup()">&times;</button><div class="coins-info-balance" id="coinsInfoBalance">🪙 …</div><div class="coins-info-summary"><div><span>Rate</span><b id="coinsInfoRate">…</b></div><div><span>Cash Value</span><b id="coinsInfoValue">…</b></div><div><span>Converted</span><b id="coinsInfoConverted">…</b></div><div><span>Lifetime</span><b id="coinsInfoLifetime">…</b></div><div><span>Referral Bonus</span><b id="coinsInfoRefBonus">…</b></div></div><button type="button" class="btn-convert" style="width:100%;" onclick="closeCoinsInfoPopup(); shareReferralLink();"><i class="fas fa-share-nodes"></i> Share &amp; Earn</button></div></div>
+  <div class="modal-backdrop" id="coinsInfoModal"><div class="coins-info-modal-box"><button type="button" class="coins-info-close" onclick="closeCoinsInfoPopup()">&times;</button><div class="coins-info-balance"><span class="sg-coin-mount" data-size="xl"></span> <span id="coinsInfoBalance">…</span></div><div class="coins-info-summary"><div><span>Rate</span><b id="coinsInfoRate">…</b></div><div><span>Cash Value</span><b id="coinsInfoValue">…</b></div><div><span>Converted</span><b id="coinsInfoConverted">…</b></div><div><span>Lifetime</span><b id="coinsInfoLifetime">…</b></div><div><span>Referral Bonus</span><b id="coinsInfoRefBonus">…</b></div></div><button type="button" class="btn-convert" style="width:100%;" onclick="closeCoinsInfoPopup(); shareReferralLink();"><i class="fas fa-share-nodes"></i> Share &amp; Earn</button></div></div>
   <div class="modal-backdrop" id="scratchPopupModal"><div class="scratch-modal-box"><button type="button" class="scratch-modal-close" onclick="closeScratchPopup()">&times;</button><div class="scratch-modal-kicker">Instant Reward</div><div class="scratch-modal-title">Scratch Card</div><div class="scratch-box-wrap"><div class="scratch-card-frame vertical" id="scratchCardFrame"><div class="scratch-prize"><div class="sp-badge" id="scratchPrizeBadge">MYSTERY REWARD</div><div class="sp-coins" id="scratchPrizeCoins"><span class="sg-dots"><span></span><span></span></span></div><div class="sp-sub">Reward unlocks as you scratch</div></div><canvas id="scratchCanvas" width="240" height="300"></canvas><div class="scratch-foil-cue" id="scratchFoilCue"><i class="fas fa-hand-pointer"></i> Swipe finger</div></div><div class="scratch-progress-mini"><i id="scratchProgressBar"></i></div><div class="scratch-hint" id="scratchHintText">Rub foil to reveal</div></div><div class="modal-actions" style="margin-top:10px;"><button type="button" class="btn-outline" id="btnScratchNow" onclick="instantScratchReveal()">Scratch Now</button><button type="button" class="btn-primary hidden" id="btnScratchDone" style="background:var(--sg-accent);" onclick="claimAndGoToCoinsWallet()">Claim &amp; Done</button></div></div></div>
   <div class="modal-backdrop" id="customModal"><div class="modal-box"><div class="modal-icon info" id="modalIcon"><i class="fas fa-info"></i></div><div class="modal-title" id="modalTitle">Alert</div><div class="modal-body" id="modalBody"></div><div class="modal-actions" id="modalActions"><button class="btn-primary" onclick="closeModal()">OK</button></div></div></div>
 
@@ -899,7 +928,6 @@
     const recentBackendNotifKeys = new Map();
     let deferredInstallPrompt = null;
     let isHandlingPopstate = false;
-    let sgManifestBlobUrl = null;
 
     let state = {
       tempMobile: "", session: null, adminToken: "", user: null, dataLoaded: false,
@@ -913,12 +941,23 @@
       currentSection: "dashboard", prevSection: "dashboard", appHistory: ["dashboard"], appVisible: false
     };
 
+    function coinSvgHtml(sizeClass) {
+      const cls = sizeClass ? ("sg-coin-svg " + sizeClass) : "sg-coin-svg";
+      return '<svg class="' + cls + '" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.6"/><circle cx="12" cy="12" r="7.3" fill="none" stroke="#fef08a" stroke-width="1.2"/><text x="12" y="15.8" text-anchor="middle" font-size="11.2" font-weight="900" fill="#854d0e" font-family="sans-serif">C</text></svg>';
+    }
+    function hydrateCoinMounts() {
+      document.querySelectorAll(".sg-coin-mount").forEach(function(el) {
+        const sz = el.getAttribute("data-size") || "";
+        if (!el.dataset.ready) { el.innerHTML = coinSvgHtml(sz); el.dataset.ready = "1"; }
+      });
+    }
+
     function escapeHtml(s) { return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
     function fmtRs(n) { return "₹" + Number(n||0).toFixed(2); }
     function fmtRoundRs(n) { return "₹" + Math.round(Number(n||0)); }
     function getStatusLabel(status) { const s = String(status || "Pending").trim(), l = s.toLowerCase(); if (l === "completed" || l === "complete" || l === "approved") return "Successful"; return s; }
     function getMobileDateTime() { const d = new Date(); let h = d.getHours(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear()+" | "+String(h).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+":"+String(d.getSeconds()).padStart(2,"0")+" "+ap; }
-    function getVisitorId() { let id = localStorage.getItem("smartgrow_visitor_id"); if (!id) { id = "sg_"+Date.now()+"_"+Math.random().toString(36).slice(2,10); localStorage.setItem("smartgrow_visitor_id",id); } return id; }
+    function getVisitorId() { let id = localStorage.getItem("smartgrow_visitor_id"); if (!id) { id = "sg_"+Date.now()+"_"+Math.random().toString(36).slice(2,10); try { localStorage.setItem("smartgrow_visitor_id",id); } catch(e){} } return id; }
     function getCurrentOneSignalId() { const id = String(window.sgOneSignalId||"").trim(); return (!id || id==="null" || id==="undefined" || id.length<8) ? "" : id; }
     function showActionLoader(t) { document.getElementById("actionLoaderText").textContent = t || "Please wait…"; document.getElementById("actionLoaderBackdrop").classList.add("active"); }
     function hideActionLoader() { document.getElementById("actionLoaderBackdrop").classList.remove("active"); }
@@ -946,7 +985,17 @@
       else if (state.session) { state.rewardsLoaded = false; refreshDashboard(true).catch(()=>{}); }
     }
     function copyFieldValue(l, v) { const c = String(v||"").trim(); if (c && c!=="-" && navigator.clipboard?.writeText) navigator.clipboard.writeText(c).then(()=>showToastBanner(l+" Copied", c)).catch(()=>{}); }
-    async function apiCall(payload) { const r = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({}, payload, { clientDateTime: getMobileDateTime() })) }); const j = await r.json(); if (j?.authError) clearSessionAndShowAuth(); if (j?.adminAuthError) lockAdminPanelUI(j.message); return j; }
+    async function apiCall(payload) {
+      try {
+        const r = await fetch(APPS_SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({}, payload, { clientDateTime: getMobileDateTime() })) });
+        const j = await r.json();
+        if (j && j.authError) clearSessionAndShowAuth();
+        if (j && j.adminAuthError) lockAdminPanelUI(j.message);
+        return j || { success: false };
+      } catch (e) {
+        return { success: false, message: "Network error. Please retry." };
+      }
+    }
     function syncPushIdToBackend(sid) {
       const id = String(sid||getCurrentOneSignalId()).trim(); if (!id) return;
       const p = { action: "savePushId", oneSignalId: id }; let has = false;
@@ -981,78 +1030,59 @@
         return;
       }
       if (isIosDevice_()) {
-        showModal({
-          type: "info",
-          title: "Install on iPhone / iPad",
-          note: "Safari me Share button (↑) tap karein aur phir 'Add to Home Screen' chunein."
-        });
+        showModal({ type: "info", title: "Install on iPhone / iPad", note: "Safari me Share button (↑) tap karein aur phir 'Add to Home Screen' chunein." });
         return;
       }
-      showModal({
-        type: "info",
-        title: "Install SmartGrow",
-        note: "Browser menu (⋮) me jaakar 'Install app' ya 'Add to Home screen' tap karein."
-      });
+      showModal({ type: "info", title: "Install SmartGrow", note: "Chrome menu (⋮) me jaakar 'Install app' ya 'Add to Home screen' tap karein." });
     }
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; updateInstallButtonsVisibility(); });
     window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; updateInstallButtonsVisibility(); showToastBanner("SmartGrow Installed", "App home screen par add ho gaya hai."); });
 
     function makeBrandIconDataUrl_(size) {
-      const c = document.createElement("canvas");
-      c.width = size; c.height = size;
-      const ctx = c.getContext("2d");
-      const g = ctx.createLinearGradient(0, 0, size, size);
-      g.addColorStop(0, "#0b2768");
-      g.addColorStop(0.55, "#1d4ed8");
-      g.addColorStop(1, "#15803d");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, size, size);
-      ctx.beginPath();
-      ctx.arc(size / 2, size / 2, size * 0.343, 0, Math.PI * 2);
-      ctx.lineWidth = Math.max(4, size * 0.043);
-      ctx.strokeStyle = "#facc15";
-      ctx.stroke();
-      ctx.fillStyle = "#fff";
-      ctx.font = "900 " + Math.round(size * 0.44) + "px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("₹", size / 2, size * 0.523);
-      return c.toDataURL("image/png");
+      try {
+        const c = document.createElement("canvas");
+        c.width = size; c.height = size;
+        const ctx = c.getContext("2d");
+        if (!ctx) return "";
+        const g = ctx.createLinearGradient(0, 0, size, size);
+        g.addColorStop(0, "#0b2768");
+        g.addColorStop(0.55, "#1d4ed8");
+        g.addColorStop(1, "#15803d");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, size, size);
+        ctx.beginPath();
+        ctx.arc(size / 2, size / 2, size * 0.343, 0, Math.PI * 2);
+        ctx.lineWidth = Math.max(4, size * 0.043);
+        ctx.strokeStyle = "#facc15";
+        ctx.stroke();
+        ctx.fillStyle = "#fff";
+        ctx.font = "900 " + Math.round(size * 0.44) + "px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("₹", size / 2, size * 0.523);
+        return c.toDataURL("image/png");
+      } catch (e) { return ""; }
     }
 
     (function initLogoAndPwa() {
+      hydrateCoinMounts();
       const url512 = makeBrandIconDataUrl_(512);
       const url192 = makeBrandIconDataUrl_(192);
-      document.querySelectorAll(".sg-brand-logo-img").forEach(i => i.src = url512);
-      const tl = document.getElementById("sgToastLogo"); if (tl) tl.src = url512;
-      const fav = document.getElementById("sgFaviconIcon"); if (fav) { fav.type = "image/png"; fav.href = url192; }
-      const apl = document.getElementById("sgAppleIcon"); if (apl) apl.href = url192;
-
-      const ml = document.getElementById("sgManifestLink");
-      const manifest = {
-        id: "/SmartGrow/",
-        name: "SmartGrow - Smart Earning",
-        short_name: "SmartGrow",
-        start_url: "/SmartGrow/",
-        scope: "/SmartGrow/",
-        display: "standalone",
-        display_override: ["standalone", "minimal-ui"],
-        orientation: "portrait",
-        background_color: "#ffffff",
-        theme_color: "#ffffff",
-        icons: [
-          { src: url192, sizes: "192x192", type: "image/png", purpose: "any" },
-          { src: url192, sizes: "192x192", type: "image/png", purpose: "maskable" },
-          { src: url512, sizes: "512x512", type: "image/png", purpose: "any" },
-          { src: url512, sizes: "512x512", type: "image/png", purpose: "maskable" }
-        ]
-      };
-      if (ml) {
-        if (sgManifestBlobUrl) URL.revokeObjectURL(sgManifestBlobUrl);
-        sgManifestBlobUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
-        ml.href = sgManifestBlobUrl;
+      if (url512) {
+        document.querySelectorAll(".sg-brand-logo-img").forEach(i => i.src = url512);
+        const tl = document.getElementById("sgToastLogo"); if (tl) tl.src = url512;
       }
-      if ("serviceWorker" in navigator) navigator.serviceWorker.register("/SmartGrow/OneSignalSDKWorker.js", { scope: "/SmartGrow/" }).catch(()=>{});
+      if (url192) {
+        const fav = document.getElementById("sgFaviconIcon"); if (fav) { fav.type = "image/png"; fav.href = url192; }
+        const apl = document.getElementById("sgAppleIcon"); if (apl) apl.href = url192;
+      }
+      window.addEventListener("load", function() {
+        try {
+          if ("serviceWorker" in navigator && location.protocol === "https:") {
+            navigator.serviceWorker.register("/SmartGrow/OneSignalSDKWorker.js", { scope: "/SmartGrow/" }).catch(function(){});
+          }
+        } catch (e) {}
+      });
     })();
 
     function renderRecentTxSkeleton() {
@@ -1096,12 +1126,13 @@
     function closeModal() { document.getElementById("customModal").classList.remove("active"); }
 
     window.addEventListener("DOMContentLoaded", () => {
+      hydrateCoinMounts();
       updateInstallButtonsVisibility(); renderRecentTxSkeleton();
       if (window.history?.replaceState) {
         try { window.history.replaceState({ sg: true, mode: "init", view: "auth-step-mobile" }, "", window.location.href); } catch (e) {}
       }
       const ref = new URLSearchParams(window.location.search).get("ref");
-      if (ref) { document.getElementById("regRefInput").value = ref.trim().toUpperCase(); localStorage.setItem("smartgrow_pending_ref", ref.trim().toUpperCase()); }
+      if (ref) { document.getElementById("regRefInput").value = ref.trim().toUpperCase(); try { localStorage.setItem("smartgrow_pending_ref", ref.trim().toUpperCase()); } catch(e){} }
       apiCall({ action: "arrival", visitorId: getVisitorId() }).then(updateStatsUI).catch(()=>{});
       try { const s = JSON.parse(localStorage.getItem("smartgrow_session")||"null"); if (s?.mobile && s?.token) { state.session = s; enterAppAndLoadDashboard(); return; } } catch(e){}
       document.getElementById("authContainer").classList.remove("hidden"); hideShimmer();
@@ -1160,8 +1191,8 @@
       }
     });
 
-    function saveSession(m, t, isTemp) { state.session = { mobile: m, token: t, isTempPin: !!isTemp }; localStorage.setItem("smartgrow_session", JSON.stringify(state.session)); }
-    function clearSessionAndShowAuth() { clearInterval(userPollTimer); clearInterval(adminPollTimer); state.session = null; state.user = null; state.dataLoaded = false; state.txLoaded = false; state.rewardsLoaded = false; state.adminToken = ""; state.appVisible = false; localStorage.removeItem("smartgrow_session"); document.getElementById("appContainer").classList.add("hidden"); document.getElementById("authContainer").classList.remove("hidden"); state.authHistory = ["auth-step-mobile"]; goToAuthStep("auth-step-mobile"); hideShimmer(); }
+    function saveSession(m, t, isTemp) { state.session = { mobile: m, token: t, isTempPin: !!isTemp }; try { localStorage.setItem("smartgrow_session", JSON.stringify(state.session)); } catch(e){} }
+    function clearSessionAndShowAuth() { clearInterval(userPollTimer); clearInterval(adminPollTimer); state.session = null; state.user = null; state.dataLoaded = false; state.txLoaded = false; state.rewardsLoaded = false; state.adminToken = ""; state.appVisible = false; try { localStorage.removeItem("smartgrow_session"); } catch(e){} document.getElementById("appContainer").classList.add("hidden"); document.getElementById("authContainer").classList.remove("hidden"); state.authHistory = ["auth-step-mobile"]; goToAuthStep("auth-step-mobile"); hideShimmer(); }
     function goToAuthStep(id) {
       document.querySelectorAll(".auth-step").forEach(el=>el.classList.remove("active"));
       document.getElementById(id)?.classList.add("active");
@@ -1219,7 +1250,7 @@
     function confirmLogout() { toggleMenu(); showModal({ type:"info", title:"Log Out?", note:"Are you sure you want to log out?", buttons:[{ label:"Cancel", className:"btn-outline" },{ label:"Logout", className:"btn-primary", onClick:clearSessionAndShowAuth }] }); }
 
     async function enterAppAndLoadDashboard() {
-      document.getElementById("authContainer").classList.add("hidden"); document.getElementById("appContainer").classList.remove("hidden"); state.appVisible = true; updateInstallButtonsVisibility(); state.appHistory = ["dashboard"]; activateSectionView("dashboard");
+      document.getElementById("authContainer").classList.add("hidden"); document.getElementById("appContainer").classList.remove("hidden"); state.appVisible = true; hydrateCoinMounts(); updateInstallButtonsVisibility(); state.appHistory = ["dashboard"]; activateSectionView("dashboard");
       renderRecentTxSkeleton();
       await refreshDashboard(false); hideShimmer();
       clearInterval(userPollTimer); userPollTimer = setInterval(()=>{ if (!document.hidden && state.session && !state.adminToken && !["depositAmountPage","paymentPage"].includes(state.currentSection)) refreshDashboard(true).catch(()=>{}); }, 25000);
@@ -1241,6 +1272,7 @@
       document.getElementById("refTotalCount").textContent = String(u.totalReferrals ?? 0);
       document.getElementById("refLifetimeCoins").textContent = String(state.lifetimeEarnedCoins ?? u.lifetimeEarnedCoins ?? 0);
       document.getElementById("tempPinBanner").classList.toggle("hidden", !state.session?.isTempPin);
+      hydrateCoinMounts();
       renderRewardsSummaryUI(); renderWithdrawWalletsUI(); renderWithdrawBankPreview();
     }
     async function refreshDashboardBalance(btn) {
@@ -1443,7 +1475,7 @@
     }
 
     async function openRewardsPage() {
-      activateSectionView("rewards"); renderRewardsSummaryUI(); renderScratchGridUI();
+      activateSectionView("rewards"); hydrateCoinMounts(); renderRewardsSummaryUI(); renderScratchGridUI();
       if (!state.session?.mobile || !state.session?.token) return;
       try {
         const r = await apiCall({ action:"getRewardsData", mobile:state.session.mobile, token:state.session.token });
@@ -1470,7 +1502,7 @@
       const rate = Math.max(1, Number(state.conversionInfo?.coinsPerRupee ?? state.settings.coinsPerRupee ?? 10));
       const minC = Math.max(1, Number(state.conversionInfo?.minCoinsConvert ?? state.settings.minCoinsConvert ?? 10));
       document.getElementById("rewardCoinsSummary").textContent = coins + " = ₹" + (coins/rate).toFixed(2);
-      document.getElementById("rewardRatePill").textContent = "🪙 " + rate + "=₹1";
+      document.getElementById("rewardRatePill").innerHTML = coinSvgHtml("") + " " + rate + "=₹1";
       document.getElementById("rewardLifetimeTotal").textContent = String(state.rewardsSummary.lifetimeTotalCoins ?? 0);
       document.getElementById("convertProgressFill").style.width = Math.min(100, Math.round((coins/minC)*100)) + "%";
       document.getElementById("convertStatusNote").textContent = coins >= minC ? "Ready to convert" : ("Need " + (minC-coins) + " more Coins");
@@ -1478,12 +1510,13 @@
     function openCoinsInfoPopup() {
       if (!state.dataLoaded || !state.rewardsSummary || !state.settings) return;
       const u = state.user||{}, coins = getAvailableCoinsValue_() ?? 0, rate = Number(state.conversionInfo?.coinsPerRupee ?? state.settings.coinsPerRupee ?? 10);
-      document.getElementById("coinsInfoBalance").textContent = "🪙 " + coins + " Coins";
+      document.getElementById("coinsInfoBalance").textContent = coins + " Coins";
       document.getElementById("coinsInfoRate").textContent = rate + " = ₹1";
       document.getElementById("coinsInfoValue").textContent = "₹" + (coins/rate).toFixed(2);
       document.getElementById("coinsInfoConverted").textContent = (u.convertedCoins ?? state.rewardsSummary.convertedCoins ?? 0) + " Coins";
       document.getElementById("coinsInfoLifetime").textContent = (state.rewardsSummary.lifetimeTotalCoins ?? 0) + " Coins";
       document.getElementById("coinsInfoRefBonus").textContent = (state.settings.referralCoins ?? 0) + " Coins";
+      hydrateCoinMounts();
       document.getElementById("coinsInfoModal").classList.add("active");
       pushNavHistoryState("modal", "coinsInfoModal");
     }
@@ -1495,7 +1528,7 @@
       const cards = (state.scratchHistory||[]).slice();
       box.innerHTML = cards.length ? '<div class="scratch-grid">' + cards.map(c => String(c.status).toUpperCase() === "UNSCRATCHED"
         ? '<div class="scratch-tile unscratched" onclick="openScratchPopup(\''+escapeHtml(c.cardId)+'\')"><div class="st-icon-circle"><i class="fas fa-hand-pointer"></i></div><div class="st-tile-title">Scratch Turn</div><span class="st-tile-pill">Tap to Scratch</span></div>'
-        : '<div class="scratch-tile scratched"><div class="st-icon-circle"><i class="fas fa-coins"></i></div><div class="st-tile-title">🪙 +' + Number(c.rewardCoins||0) + '</div><span class="st-tile-pill">Scratched</span></div>').join("") + '</div>'
+        : '<div class="scratch-tile scratched"><div class="st-icon-circle"><i class="fas fa-coins"></i></div><div class="st-tile-title">' + coinSvgHtml("") + ' +' + Number(c.rewardCoins||0) + '</div><span class="st-tile-pill">Scratched</span></div>').join("") + '</div>'
         : '<div class="empty-state">No scratch cards yet.</div>';
     }
     function openScratchPopup(id) { const card=(state.scratchHistory||[]).find(c=>String(c.cardId)===String(id)); if (!card) return; state.activeScratchCard=card; state.scratchRevealed=false; state.scratchClaiming=false; document.getElementById("scratchPrizeCoins").innerHTML='<span class="sg-dots"><span></span><span></span></span>'; document.getElementById("scratchCanvas").classList.remove("hidden"); document.getElementById("btnScratchNow").classList.remove("hidden"); document.getElementById("btnScratchDone").classList.add("hidden"); document.getElementById("scratchPopupModal").classList.add("active"); pushNavHistoryState("modal", "scratchPopupModal"); setupScratchCanvas(); }
@@ -1503,7 +1536,7 @@
     function claimAndGoToCoinsWallet() { closeScratchPopup(); renderRewardsSummaryUI(); renderScratchGridUI(); }
     function setupScratchCanvas() { const canvas=document.getElementById("scratchCanvas"), ctx=canvas.getContext("2d"); ctx.globalCompositeOperation="source-over"; ctx.fillStyle="#94a3b8"; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.fillStyle="#0f172a"; ctx.font="900 20px sans-serif"; ctx.textAlign="center"; ctx.fillText("SCRATCH HERE",canvas.width/2,canvas.height/2); let dr=false; const er=e=>{ if(!dr||state.scratchRevealed)return; const r=canvas.getBoundingClientRect(),p=e.touches?.[0]||e; ctx.globalCompositeOperation="destination-out"; ctx.beginPath(); ctx.arc((p.clientX-r.left)*(canvas.width/r.width),(p.clientY-r.top)*(canvas.height/r.height),28,0,Math.PI*2); ctx.fill(); claimScratchCardReward(); }; canvas.onmousedown=e=>{dr=true;er(e);}; canvas.onmousemove=er; window.onmouseup=()=>dr=false; canvas.ontouchstart=e=>{dr=true;er(e);}; canvas.ontouchmove=er; canvas.ontouchend=()=>dr=false; }
     async function instantScratchReveal() { const c=document.getElementById("scratchCanvas"); c.getContext("2d").clearRect(0,0,c.width,c.height); await claimScratchCardReward(); }
-    async function claimScratchCardReward() { const card=state.activeScratchCard; if(!card||state.scratchClaiming)return; state.scratchClaiming=true; const r=await apiCall({ action:"scratchCard", mobile:state.session.mobile, token:state.session.token, cardId:card.cardId, oneSignalId:getCurrentOneSignalId() }); if(!r.success){closeScratchPopup();return;} state.scratchRevealed=true; state.scratchHistory=r.history||[]; state.rewardsLoaded=true; state.user=Object.assign({},state.user||{},r.user||{}); if(r.rewardsSummary)state.rewardsSummary=r.rewardsSummary; if(r.conversionInfo)state.conversionInfo=r.conversionInfo; document.getElementById("scratchPrizeCoins").textContent="🪙 +"+r.rewardCoins+" Coins"; document.getElementById("scratchCanvas").classList.add("hidden"); document.getElementById("btnScratchNow").classList.add("hidden"); document.getElementById("btnScratchDone").classList.remove("hidden"); syncUserUI(); renderScratchGridUI(); refreshDashboard(true); }
+    async function claimScratchCardReward() { const card=state.activeScratchCard; if(!card||state.scratchClaiming)return; state.scratchClaiming=true; const r=await apiCall({ action:"scratchCard", mobile:state.session.mobile, token:state.session.token, cardId:card.cardId, oneSignalId:getCurrentOneSignalId() }); if(!r.success){closeScratchPopup();return;} state.scratchRevealed=true; state.scratchHistory=r.history||[]; state.rewardsLoaded=true; state.user=Object.assign({},state.user||{},r.user||{}); if(r.rewardsSummary)state.rewardsSummary=r.rewardsSummary; if(r.conversionInfo)state.conversionInfo=r.conversionInfo; document.getElementById("scratchPrizeCoins").innerHTML = coinSvgHtml("lg") + " +" + Number(r.rewardCoins || 0) + " Coins"; document.getElementById("scratchCanvas").classList.add("hidden"); document.getElementById("btnScratchNow").classList.add("hidden"); document.getElementById("btnScratchDone").classList.remove("hidden"); syncUserUI(); renderScratchGridUI(); refreshDashboard(true); }
     function openCoinHistoryPage() { navigateTo("coinHistory"); renderCoinHistoryPage(); }
     function renderCoinHistoryPage() {
       const box = document.getElementById("coinHistoryList");
@@ -1515,7 +1548,7 @@
       }
       const items = (state.allTransactions||[]).filter(t=>["SCRATCH_COIN","REFERRAL_BONUS","COIN_CONVERT"].includes(String(t.type||"").toUpperCase()));
       document.getElementById("coinHistoryCountBadge").textContent = items.length + " Entries";
-      box.innerHTML = items.length ? items.map(c=>'<div class="tx-item" onclick="openTxDetail(\''+escapeHtml(c.transactionId)+'\')"><div class="tx-left"><div class="tx-title">'+escapeHtml(c.title)+'</div><div class="tx-meta">'+escapeHtml(c.dateTime)+'</div></div><div class="tx-right"><div class="tx-amt-row"><div class="tx-amt-coin">🪙 '+(Number(c.coinsChange)>0?"+":"")+Number(c.coinsChange||0)+'</div><i class="fas fa-chevron-right tx-chev"></i></div></div></div>').join("") : '<div class="empty-state">No coin history yet.</div>';
+      box.innerHTML = items.length ? items.map(c=>'<div class="tx-item" onclick="openTxDetail(\''+escapeHtml(c.transactionId)+'\')"><div class="tx-left"><div class="tx-title">'+escapeHtml(c.title)+'</div><div class="tx-meta">'+escapeHtml(c.dateTime)+'</div></div><div class="tx-right"><div class="tx-amt-row"><div class="tx-amt-coin">' + coinSvgHtml("") + ' '+(Number(c.coinsChange)>0?"+":"")+Number(c.coinsChange||0)+'</div><i class="fas fa-chevron-right tx-chev"></i></div></div></div>').join("") : '<div class="empty-state">No coin history yet.</div>';
     }
 
     function getTxListStatusBadgeHtml(status) { const s = String(status || "").trim(), l = s.toLowerCase(); if (l === "completed" || l === "complete" || l === "approved") return ""; if (l === "unverified") return '<span class="status-badge st-unverified">Unverified</span>'; if (l === "pending" || l === "process" || l === "prosess") return '<span class="status-badge st-pending">Pending</span>'; if (l === "rejected" || l === "failed") return '<span class="status-badge st-rejected">' + escapeHtml(s) + '</span>'; return '<span class="status-badge st-pending">' + escapeHtml(s) + '</span>'; }
@@ -1532,7 +1565,7 @@
     function renderTxRowHtml(t) {
       const tp = String(t.type || "").toUpperCase();
       let amtHtml = "";
-      if (tp === "SCRATCH_COIN" || tp === "REFERRAL_BONUS") amtHtml = '<div class="tx-amt-coin">🪙 ' + (Number(t.coinsChange) >= 0 ? "+" : "") + Number(t.coinsChange || 0) + ' Coins</div>';
+      if (tp === "SCRATCH_COIN" || tp === "REFERRAL_BONUS") amtHtml = '<div class="tx-amt-coin">' + coinSvgHtml("") + ' ' + (Number(t.coinsChange) >= 0 ? "+" : "") + Number(t.coinsChange || 0) + ' Coins</div>';
       else if (tp === "COIN_CONVERT") amtHtml = '<div class="tx-amt-pos">+' + fmtRs(Math.abs(Number(t.amount || 0))) + '</div>';
       else if (tp === "WEEKLY_INTEREST" || tp === "MONTHLY_INTEREST") amtHtml = '<div class="tx-amt-pos">+' + fmtRs(Math.abs(Number(t.amount || 0))) + '</div>';
       else if (tp === "WITHDRAWAL") amtHtml = '<div class="tx-amt-neg">-' + fmtRs(Math.abs(Number(t.amount || 0))) + '</div>';
@@ -1585,9 +1618,9 @@
       const isUnverifiedDeposit = isDeposit && (isUnverified || !String(t.details || "").match(/UTR|Ref|Txn/i));
 
       const topLabel = isCoinReward ? "Coins" : "Amount";
-      const topValue = isCoinReward
-        ? ("🪙 " + Math.abs(Number(t.coinsChange || 0)) + " Coins")
-        : fmtRs(Math.abs(Number(t.amount || 0)));
+      const topValueHtml = isCoinReward
+        ? (coinSvgHtml("lg") + " " + Math.abs(Number(t.coinsChange || 0)) + " Coins")
+        : escapeHtml(fmtRs(Math.abs(Number(t.amount || 0))));
       const msgText = getTransactionDetailMessage_(tp, stL);
       const walletDisplay = tp === "COIN_CONVERT"
         ? "Earning Wallet"
@@ -1600,7 +1633,7 @@
       document.getElementById("txDetailCard").innerHTML =
         '<div class="tx-detail-hero">' +
           '<div class="tx-detail-kicker">' + escapeHtml(topLabel) + '</div>' +
-          '<div class="tx-detail-amt" style="color:var(--sg-ink);"><span>' + escapeHtml(topValue) + '</span>' + tickHtml + '</div>' +
+          '<div class="tx-detail-amt" style="color:var(--sg-ink);"><span>' + topValueHtml + '</span>' + tickHtml + '</div>' +
           '<div class="tx-detail-msg ' + stateCls + '">' + escapeHtml(msgText) + '</div>' +
           '<div class="tx-detail-time">' + escapeHtml(t.dateTime || "-") + '</div>' +
         '</div>' +
