@@ -58,14 +58,17 @@
 
   <style>
     :root {
-      --sg-vh: 100dvh; --sg-bg: #f5f7fa; --sg-surface: #ffffff; --sg-surface-alt: #f8fafc;
+      --sg-vh: 100vh; --sg-bg: #f5f7fa; --sg-surface: #ffffff; --sg-surface-alt: #f8fafc;
       --sg-ink: #0f172a; --sg-muted: #475569; --sg-primary: #2563eb; --sg-primary-dark: #1d4ed8;
       --sg-blue-tint: #eff6ff; --sg-accent: #16a34a; --sg-green-bg: #f0fdf4; --sg-green-tint: #dcfce7;
       --sg-red: #dc2626; --sg-red-bg: #fef2f2; --sg-red-tint: #fee2e2; --sg-border: #e2e8f0;
       --sg-card-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
       --sg-header-h: calc(58px + env(safe-area-inset-top, 0px)); --sg-bnav-h: calc(64px + env(safe-area-inset-bottom, 0px));
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; scrollbar-width: none; -ms-overflow-style: none; }
+    @supports (height: 100dvh) {
+      :root { --sg-vh: 100dvh; }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Color Emoji", "Apple Color Emoji", sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; scrollbar-width: none; -ms-overflow-style: none; }
     *::-webkit-scrollbar { display: none; width: 0; height: 0; }
     input, textarea, select { user-select: text; -webkit-user-select: text; }
     html, body { background: #ffffff; color: var(--sg-ink); width: 100%; min-height: var(--sg-vh); overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom, 0px); }
@@ -160,19 +163,28 @@
     #appContainer.admin-fullscreen .main-content { height: calc(var(--sg-vh) - env(safe-area-inset-top, 0px)); padding-bottom: 20px; }
 
     header { background: var(--sg-primary-dark); height: var(--sg-header-h); padding-top: env(safe-area-inset-top, 0px); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; border-bottom: none; }
-    .header-inner { height: 58px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; }
-    .header-left { display: flex; align-items: center; min-width: 0; flex: 1; }
-    .hamburger { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; font-size: 19px; cursor: pointer; margin-right: 8px; color: #fff; }
-    .header-title { font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+    .header-inner { height: 58px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+    .header-left { display: flex; align-items: center; min-width: 0; flex: 1 1 auto; }
+    .hamburger { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; font-size: 19px; cursor: pointer; margin-right: 6px; color: #fff; flex-shrink: 0; }
+    .header-title { font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
     .header-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
-    .header-icon-btn { width: 30px; height: 30px; border-radius: 999px; background: rgba(255,255,255,0.18); border: none; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; cursor: pointer; }
-    .header-pill-btn { height: 30px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; }
-    .header-share-pill { background: rgba(255,255,255,0.18); border: none; color: #fff; }
-    .header-coin-wrap { position: relative; display: inline-flex; order: 99; }
-    .header-coin-pill { background: #fff; border: none; color: var(--sg-primary-dark); gap: 4px; padding: 0 11px; }
-    .header-coin-num { font-size: 12.5px; font-weight: 800; color: var(--sg-primary-dark); }
+    .header-icon-btn { width: 32px; height: 32px; border-radius: 999px; background: rgba(255,255,255,0.18); border: none; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; cursor: pointer; flex-shrink: 0; }
+    .header-pill-btn { height: 32px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; flex-shrink: 0; }
+    .header-coin-wrap { position: relative; display: inline-flex; order: 99; flex-shrink: 0; }
+    .header-coin-pill { background: #fff; border: none; color: var(--sg-primary-dark); gap: 4px; padding: 0 10px; min-width: 58px; justify-content: center; }
+    .header-coin-emoji { font-size: 14px; line-height: 1; display: inline-flex; align-items: center; flex-shrink: 0; }
+    .header-coin-num { font-size: 12px; font-weight: 800; color: var(--sg-primary-dark); flex-shrink: 0; }
     .header-reward-count { position: absolute; top: -3px; right: -2px; width: 10px; height: 10px; border-radius: 999px; background: var(--sg-red); border: 2px solid #fff; display: none; }
     .header-reward-count.show { display: inline-block; }
+
+    @media (max-width: 360px) {
+      .header-inner { padding: 0 10px; gap: 6px; }
+      .header-title { font-size: 15.5px; max-width: 118px; }
+      .header-icon-btn { width: 30px; height: 30px; }
+      .header-coin-pill { padding: 0 8px; min-width: 52px; gap: 3px; }
+      .header-coin-emoji { font-size: 13.5px; }
+      .header-coin-num { font-size: 11px; }
+    }
 
     .sidebar { position: fixed; top: var(--sg-header-h); left: -265px; width: 265px; height: calc(var(--sg-vh) - var(--sg-header-h) - env(safe-area-inset-bottom, 0px)); background: #fff; transition: left 0.24s ease; z-index: 999; display: flex; flex-direction: column; padding-top: 6px; box-shadow: 6px 0 22px rgba(15, 23, 42, 0.1); }
     .sidebar.active { left: 0; }
@@ -229,7 +241,7 @@
     .dash-ref-badge { display: inline-flex; align-items: center; gap: 4px; background: #facc15; color: #0f172a; font-size: 9.5px; font-weight: 800; padding: 1.5px 7px; border-radius: 999px; text-transform: uppercase; margin-bottom: 2px; }
     .dash-ref-title { font-size: 14.5px; font-weight: 800; line-height: 1.15; }
     .dash-ref-sub { font-size: 11px; color: #dbeafe; font-weight: 600; margin-top: 2px; }
-    .dash-ref-btn { background: #fff; color: var(--sg-primary-dark); border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; }
+    .dash-ref-btn { background: #fff; color: var(--sg-primary-dark); border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex-shrink: 0; }
 
     .btn-show-more { background: var(--sg-blue-tint); color: var(--sg-primary-dark); border: none; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 
@@ -572,10 +584,9 @@
         </div>
         <div class="header-actions">
           <button type="button" class="header-icon-btn header-install-btn" onclick="triggerPwaInstall()" title="Install App"><i class="fas fa-download"></i></button>
-          <button type="button" class="header-pill-btn header-share-pill" onclick="shareReferralLink()"><i class="fas fa-share-nodes"></i><span>Share</span></button>
           <div class="header-coin-wrap">
             <span class="header-reward-count" id="headerRewardCount"></span>
-            <button type="button" class="header-pill-btn header-coin-pill" onclick="openRewardsPage()" title="Available Coins"><span aria-hidden="true">🪙</span><span class="header-coin-num" id="headerCoinsCount">…</span></button>
+            <button type="button" class="header-pill-btn header-coin-pill" onclick="openRewardsPage()" title="Available Coins"><span class="header-coin-emoji" aria-hidden="true">🪙</span><span class="header-coin-num" id="headerCoinsCount">…</span></button>
           </div>
         </div>
       </div>
@@ -617,7 +628,7 @@
             <div class="dash-ref-title" id="dashRefBannerTitle">Invite Friends &amp; Earn Coins</div>
             <div class="dash-ref-sub">Share your referral code and collect rewards</div>
           </div>
-          <button type="button" class="dash-ref-btn" onclick="event.stopPropagation(); shareReferralLink();">Invite <i class="fas fa-chevron-right"></i></button>
+          <button type="button" class="dash-ref-btn" onclick="event.stopPropagation(); shareReferralLink();"><i class="fas fa-share-nodes"></i> Share</button>
         </div>
 
         <div class="panel-card">
@@ -888,6 +899,7 @@
     const recentBackendNotifKeys = new Map();
     let deferredInstallPrompt = null;
     let isHandlingPopstate = false;
+    let sgManifestBlobUrl = null;
 
     let state = {
       tempMobile: "", session: null, adminToken: "", user: null, dataLoaded: false,
@@ -955,21 +967,91 @@
     }
 
     function isStandaloneApp() { return !!(window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone); }
+    function isIosDevice_() { return /iphone|ipad|ipod/i.test(navigator.userAgent || ""); }
     function updateInstallButtonsVisibility() { const inst = isStandaloneApp(); document.documentElement.classList.toggle("sg-installed", inst); document.querySelectorAll(".auth-download-btn,.header-install-btn").forEach(b=>b.classList.toggle("hidden",inst)); }
-    async function triggerPwaInstall() { if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); try { await deferredInstallPrompt.userChoice; } catch(e){} deferredInstallPrompt = null; return; } showModal({ type: "info", title: "Install SmartGrow", note: "Select Install App from your browser menu." }); }
+    async function triggerPwaInstall() {
+      if (isStandaloneApp()) return;
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice?.outcome === "accepted") updateInstallButtonsVisibility();
+        } catch (e) {}
+        deferredInstallPrompt = null;
+        return;
+      }
+      if (isIosDevice_()) {
+        showModal({
+          type: "info",
+          title: "Install on iPhone / iPad",
+          note: "Safari me Share button (↑) tap karein aur phir 'Add to Home Screen' chunein."
+        });
+        return;
+      }
+      showModal({
+        type: "info",
+        title: "Install SmartGrow",
+        note: "Browser menu (⋮) me jaakar 'Install app' ya 'Add to Home screen' tap karein."
+      });
+    }
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; updateInstallButtonsVisibility(); });
+    window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; updateInstallButtonsVisibility(); showToastBanner("SmartGrow Installed", "App home screen par add ho gaya hai."); });
+
+    function makeBrandIconDataUrl_(size) {
+      const c = document.createElement("canvas");
+      c.width = size; c.height = size;
+      const ctx = c.getContext("2d");
+      const g = ctx.createLinearGradient(0, 0, size, size);
+      g.addColorStop(0, "#0b2768");
+      g.addColorStop(0.55, "#1d4ed8");
+      g.addColorStop(1, "#15803d");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, size, size);
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size * 0.343, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(4, size * 0.043);
+      ctx.strokeStyle = "#facc15";
+      ctx.stroke();
+      ctx.fillStyle = "#fff";
+      ctx.font = "900 " + Math.round(size * 0.44) + "px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("₹", size / 2, size * 0.523);
+      return c.toDataURL("image/png");
+    }
 
     (function initLogoAndPwa() {
-      const c = document.createElement("canvas"); c.width = 512; c.height = 512; const ctx = c.getContext("2d");
-      const g = ctx.createLinearGradient(0,0,512,512); g.addColorStop(0,"#0b2768"); g.addColorStop(0.55,"#1d4ed8"); g.addColorStop(1,"#15803d");
-      ctx.fillStyle = g; ctx.fillRect(0,0,512,512); ctx.beginPath(); ctx.arc(256,256,176,0,Math.PI*2); ctx.lineWidth=22; ctx.strokeStyle="#facc15"; ctx.stroke();
-      ctx.fillStyle="#fff"; ctx.font="900 225px sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("₹",256,268);
-      const url = c.toDataURL("image/png");
-      document.querySelectorAll(".sg-brand-logo-img").forEach(i=>i.src=url);
-      const tl = document.getElementById("sgToastLogo"); if (tl) tl.src = url;
+      const url512 = makeBrandIconDataUrl_(512);
+      const url192 = makeBrandIconDataUrl_(192);
+      document.querySelectorAll(".sg-brand-logo-img").forEach(i => i.src = url512);
+      const tl = document.getElementById("sgToastLogo"); if (tl) tl.src = url512;
+      const fav = document.getElementById("sgFaviconIcon"); if (fav) { fav.type = "image/png"; fav.href = url192; }
+      const apl = document.getElementById("sgAppleIcon"); if (apl) apl.href = url192;
+
       const ml = document.getElementById("sgManifestLink");
-      const manifest = { id: "/SmartGrow/", name: "SmartGrow", short_name: "SmartGrow", start_url: "/SmartGrow/", scope: "/SmartGrow/", display: "standalone", background_color: "#ffffff", theme_color: "#ffffff", icons: [{ src: url, sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
-      if (ml) ml.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+      const manifest = {
+        id: "/SmartGrow/",
+        name: "SmartGrow - Smart Earning",
+        short_name: "SmartGrow",
+        start_url: "/SmartGrow/",
+        scope: "/SmartGrow/",
+        display: "standalone",
+        display_override: ["standalone", "minimal-ui"],
+        orientation: "portrait",
+        background_color: "#ffffff",
+        theme_color: "#ffffff",
+        icons: [
+          { src: url192, sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: url192, sizes: "192x192", type: "image/png", purpose: "maskable" },
+          { src: url512, sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: url512, sizes: "512x512", type: "image/png", purpose: "maskable" }
+        ]
+      };
+      if (ml) {
+        if (sgManifestBlobUrl) URL.revokeObjectURL(sgManifestBlobUrl);
+        sgManifestBlobUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+        ml.href = sgManifestBlobUrl;
+      }
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("/SmartGrow/OneSignalSDKWorker.js", { scope: "/SmartGrow/" }).catch(()=>{});
     })();
 
